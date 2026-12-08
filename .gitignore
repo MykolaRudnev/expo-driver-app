@@ -35,3 +35,7 @@ yarn-error.*
 # Claude local settings
 .claude/settings.local.json
 .kotlin/
+
+# Playwright
+playwright-report/
+test-results/
