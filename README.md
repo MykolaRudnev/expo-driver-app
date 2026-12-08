@@ -5,6 +5,20 @@ kiedy następny serwis i co nadchodzi. Dane są lokalne (`src/data/*.json`), bez
 Na dole stoi szuflada „Notatka mechanika”: losowa porada (nigdy ta sama dwa razy z rzędu),
 rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.
 
+## Jak to wygląda
+
+Zrzuty z emulatora Androida. Kierowca ma w garażu trzy auta i przełącza je zakładkami u góry albo przesuwając palcem w bok.
+
+| 1. Wszystko pod kontrolą | 2. Serwis po terminie |
+|---|---|
+| <img src="docs/screens/1-ekran-glowny.png" width="260" alt="Ekran główny: Octavia, następny serwis za 2340 km"> | <img src="docs/screens/2-po-terminie.png" width="260" alt="Yaris: czerwona naklejka, serwis po terminie"> |
+| Pierwsza linijka odpowiada na pytanie „czy coś jest nie tak?”. Duża naklejka mówi, kiedy następny serwis: za tyle kilometrów albo do tej daty, co nastąpi wcześniej. Niżej lista tego, co nadchodzi. | Gdy termin minął, naklejka i ikony robią się czerwone, a lista zaczyna się od najpilniejszej rzeczy. Status jest też opisany słowem i ikoną, nie tylko kolorem. |
+| **3. Notatka mechanika** | **4. Nowe auto, brak historii** |
+| <img src="docs/screens/3-notatka-mechanika.png" width="260" alt="Szuflada: porada, rysunek auta i wykres kilometrów"> | <img src="docs/screens/4-brak-historii.png" width="260" alt="Fabia: pusty stan bez historii serwisowej"> |
+| Pomarańczowy pasek na dole wysuwa się w górę. W środku jest nowa porada przy każdym otwarciu, rysunek auta i wykres: ile jeździsz miesięcznie i za ile miesięcy wypada serwis. Telefon delikatnie wibruje przy otwarciu i zamknięciu. | Gdy auto nie ma jeszcze żadnego serwisu, ekran nie jest pusty, tylko mówi, co się stanie: pierwsza wizyta ustawi przypomnienie. |
+
+Pełne nagranie działania jest w sekcji [Wideo](#wideo).
+
 Stos: Expo + React Native + TypeScript, Reanimated, Gesture Handler, @gorhom/bottom-sheet,
 expo-haptics, react-native-svg.
 

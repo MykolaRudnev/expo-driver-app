@@ -13860,3 +13860,475 @@ git push
 ```
 
 Na screenshocie widać też koszt sesji ($37.42) i zużycie tokenów. Jeśli nie chcesz tego pokazywać rekruterowi, przytnij obrazek do kafelka „agent time” przed pushem.
+
+### 🧑 Mikki · 2026-12-08 22:26:25
+
+<bash-input>git push</bash-input><bash-stdout>Everything up-to-date</bash-stdout><bash-stderr></bash-stderr>
+
+### 🤖 Claude · 2026-12-08 22:26:28
+
+**🔧 Bash**
+```json
+{"command": "git fetch -q origin && git status -sb | head -5 && git log --format='%h %an <%ae> %s' -3 origin/main && ls docs/ai-session 2>&1 | head", "description": "Check push state and new README section"}
+```
+
+### ↩️ · 2026-12-08 22:26:30
+
+<details><summary>wynik narzędzia</summary>
+
+```
+## main...origin/main
+2e43fbb Mykola Rudnev <rudnevmykola@gmail.com> docs: full AI session export (readable + raw Claude Code logs)
+493950c Mykola Rudnev <rudnevmykola@gmail.com> docs: README keeps only agent time, adds session screenshot
+d3617cc Mykola Rudnev <rudnevmykola@gmail.com> docs: README in Polish (run, tests, decisions, AI workflow, video, next steps)
+README.md
+SESSION.md
+raw
+subagents
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:26:33
+
+**🔧 Bash**
+```json
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer/docs/ai-session && du -sh . && grep -rIl -i \"huber\\.de\" . | head; grep -rIoE \"(sk-ant-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[A-Za-z0-9-]{10,})\" . | head", "description": "Scan session export for work email and secrets"}
+```
+
+### ↩️ · 2026-12-08 22:26:33
+
+<details><summary>wynik narzędzia</summary>
+
+```
+26M	.
+SESSION.md
+raw/829be530-73cd-48c3-9164-667109ad6cc8.jsonl
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:26:36
+
+**🔧 Bash**
+```json
+{"command": "grep -oiE \".{0,40}huber\\.de.{0,20}\" SESSION.md | sort | uniq -c | head -5; grep -oi \"huber\\.de\" raw/*.jsonl | wc -l", "description": "Show where the work email appears"}
+```
+
+### ↩️ · 2026-12-08 22:26:36
+
+<details><summary>wynik narzędzia</summary>
+
+```
+      1      23 RudnevMykola <Mykola.Rudnev@huber.de>
+      1    - Stare commity z huber.de zostały tylko w lok
+      1  {"content": "Set git identity, rewrite huber.de authors", "status":
+      1 23 starsze commity miały `Mykola.Rudnev@huber.de`. Przepisałem autor
+      1 `. Jeśli są commity ze służbowym mailem huber.de, przepisz autora na
+21
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:26:41
+
+`Everything up-to-date` jest w porządku. Twój commit z eksportem sesji (`2e43fbb`) i mój commit z README (`493950c`) są już na GitHubie, a lokalny `main` zgadza się z `origin/main`.
+
+Jest jednak jedna rzecz do sprawdzenia: eksport sesji w `docs/ai-session/` jest teraz publiczny i zawiera Twój służbowy mail. Commity mają już prywatny adres, ale `Mykola.Rudnev@huber.de` dalej widać w treści rozmowy:
+- w `SESSION.md`: wynik `git log` z 23 starymi commitami i moja odpowiedź, w której go cytuję;
+- w `raw/829be530-….jsonl`: 21 wystąpień.
+
+Kluczy API ani tokenów w eksporcie nie znalazłem.
+
+Jeśli chcesz to ukryć, mogę podmienić adres w obu plikach na `[służbowy e-mail]` i zrobić nowy commit. Nie usunie to adresu z historii gita na GitHubie; do tego trzeba by przepisać historię i zrobić force push.
+
+### 🧑 Mikki · 2026-12-08 22:29:12
+
+Jedna mała rzecz, która byłaby przydatna. Dodaj proszę do repo screenshot samego projektu. Do instrukcji po prostu trzeba trochę rozszerzyć, żeby tam były obrazki. Oprócz tego, że jest tak workflow, widać, że agent ile była sesja, ile było wrzucone, ale przydałoby się mieć jakieś obrazki dla bardziej lepszej prezentacji w readme, żeby osoba mniej techniczna też rozumiała, o co chodzi tam, a nie tylko osoba, która będzie sprawdzała dokładny kod. I też ten ostatni vlog zakomituj, żeby był widoczny.
+
+### 🤖 Claude · 2026-12-08 22:29:18
+
+**🔧 mcp__ccd_turn__update_plan**
+```json
+{"items": [{"content": "Check existing screenshots and session export", "status": "in_progress"}, {"content": "Capture fresh app screenshots", "status": "pending"}, {"content": "Add illustrated section to README", "status": "pending"}, {"content": "Refresh session log export", "status": "pending"}, {"content": "Commit", "status": "pending"}], "scope": "continuation"}
+```
+
+### ↩️ · 2026-12-08 22:29:18
+
+<details><summary>wynik narzędzia</summary>
+
+```
+Plan shown (5 steps).
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:29:19
+
+**🔧 Bash**
+```json
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer && ls -la docs docs/ai-session docs/ai-session/raw docs/ai-session/subagents | head -40; cat docs/ai-session/README.md; head -30 docs/ai-session/SESSION.md; adb devices 2>&1; git log --format='%h %s' -3 -- docs/ai-session", "description": "Inspect docs, session export, emulator"}
+```
+
+### ↩️ · 2026-12-08 22:29:20
+
+<details><summary>wynik narzędzia</summary>
+
+```
+docs:
+total 1116
+drwxrwxr-x  3 miki miki   4096 Dec  8 23:21 .
+drwxrwxr-x 15 miki miki   4096 Dec  8 23:19 ..
+-rw-rw-r--  1 miki miki  11374 Dec  8 22:54 ARCHITECTURE.md
+-rw-rw-r--  1 miki miki  12922 Dec  8 17:54 DESIGN.md
+-rw-r--r--  1 miki miki 198437 Dec  8 23:18 agent-session.png
+drwxrwxr-x  4 miki miki   4096 Dec  8 23:22 ai-session
+-rw-rw-r--  1 miki miki 137631 Dec  8 17:14 rev3-cars.png
+-rw-rw-r--  1 miki miki 227142 Dec  8 17:14 rev3-home-pl.png
+-rw-rw-r--  1 miki miki 167745 Dec  8 17:07 rev3-settings.png
+-rw-rw-r--  1 miki miki 207640 Dec  8 17:07 rev3-tab-transition.png
+-rw-rw-r--  1 miki miki 154213 Dec  8 17:55 stage4.png
+
+docs/ai-session:
+total 840
+drwxrwxr-x 4 miki miki   4096 Dec  8 23:22 .
+drwxrwxr-x 3 miki miki   4096 Dec  8 23:21 ..
+-rw-rw-r-- 1 miki miki    568 Dec  8 23:22 README.md
+-rw-rw-r-- 1 miki miki 836046 Dec  8 23:21 SESSION.md
+drwxrwxr-x 3 miki miki   4096 Dec  8 23:21 raw
+drwxrwxr-x 2 miki miki   4096 Dec  8 23:21 subagents
+
+docs/ai-session/raw:
+total 22388
+drwxrwxr-x 3 miki miki     4096 Dec  8 23:21 .
+drwxrwxr-x 4 miki miki     4096 Dec  8 23:22 ..
+-rw------- 1 miki miki 22910077 Dec  8 23:21 829be530-73cd-48c3-9164-667109ad6cc8.jsonl
+drwxrwxr-x 2 miki miki     4096 Dec  8 23:21 subagents
+
+docs/ai-session/subagents:
+total 240
+drwxrwxr-x 2 miki miki  4096 Dec  8 23:21 .
+drwxrwxr-x 4 miki miki  4096 Dec  8 23:22 ..
+-rw-rw-r-- 1 miki miki 17282 Dec  8 23:21 agent-a2afbe8cd637afce7.md
+-rw-rw-r-- 1 miki miki 18865 Dec  8 23:21 agent-a302b7b2e0cd312bd.md
+-rw-rw-r-- 1 miki miki 17713 Dec  8 23:21 agent-a350fa8ee0bddc5e6.md
+-rw-rw-r-- 1 miki miki 15123 Dec  8 23:21 agent-a4a15420914143c66.md
+-rw-rw-r-- 1 miki miki 35780 Dec  8 23:21 agent-a824fdd7999e1b5aa.md
+-rw-rw-r-- 1 miki miki 16376 Dec  8 23:21 agent-a9c7ef9051b4339a7.md
+# Eksport sesji AI
+
+W tej sesji `/export` nie był dostępny po kompaktowaniu, więc załączam pełny zapis z lokalnych logów Claude Code, łącznie z fragmentami sprzed obu `/compact`.
+
+- `SESSION.md` to czytelny zapis głó
+… [skrócono, 4097 znaków]
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:29:25
+
+**🔧 Bash**
+```json
+{"command": "grep -rl \"Pełna sesja Claude Code\" --include=*.py --include=*.js --include=*.mjs --include=*.ts --include=*.sh ~/Projects ~/.claude /tmp 2>/dev/null | grep -v node_modules | head; ls docs/ai-session/raw/subagents | head; adb exec-out screencap -p > /tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad/now.png && echo shot", "description": "Find export script, take emulator screenshot"}
+```
+
+### ↩️ · 2026-12-08 22:29:33
+
+<details><summary>wynik narzędzia</summary>
+
+```
+agent-a2afbe8cd637afce7.jsonl
+agent-a2afbe8cd637afce7.meta.json
+agent-a302b7b2e0cd312bd.jsonl
+agent-a302b7b2e0cd312bd.meta.json
+agent-a350fa8ee0bddc5e6.jsonl
+agent-a350fa8ee0bddc5e6.meta.json
+agent-a4a15420914143c66.jsonl
+agent-a4a15420914143c66.meta.json
+agent-a824fdd7999e1b5aa.jsonl
+agent-a824fdd7999e1b5aa.meta.json
+shot
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:29:34
+
+**🔧 Read**
+```json
+{"file_path": "/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad/now.png"}
+```
+
+### ↩️ · 2026-12-08 22:29:34
+
+<details><summary>wynik narzędzia</summary>
+
+```
+[obraz]
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:29:36
+
+The emulator is running, so I'm opening the app in Expo Go to take real Android screenshots.
+
+### 🤖 Claude · 2026-12-08 22:29:38
+
+**🔧 Bash**
+```json
+{"command": "SP=/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad; adb reverse tcp:8082 tcp:8082 && adb shell am start -a android.intent.action.VIEW -d exp://127.0.0.1:8082 >/dev/null && sleep 12 && adb exec-out screencap -p > $SP/a1.png && python3 -c \"from PIL import Image; Image.open('$SP/a1.png').resize((540,1200)).save('$SP/a1s.png')\"", "description": "Open the app in Expo Go and screenshot", "timeout": 60000}
+```
+
+### ↩️ · 2026-12-08 22:29:50
+
+<details><summary>wynik narzędzia</summary>
+
+```
+8082
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:29:51
+
+**🔧 Read**
+```json
+{"file_path": "/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad/a1s.png"}
+```
+
+### ↩️ · 2026-12-08 22:29:51
+
+<details><summary>wynik narzędzia</summary>
+
+```
+[obraz]
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:29:58
+
+**🔧 Bash**
+```json
+{"command": "SP=/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad; cd $SP\nshot(){ adb exec-out screencap -p > $1.png; }\ncp a1.png s-octavia.png\nadb shell input tap 540 2230; sleep 2.5; shot s-drawer\nadb shell input tap 540 2230; sleep 2; \n# after rising the button moved; take screen to verify state later\nshot tmp1\nadb shell input tap 344 340; sleep 2.5; shot s-yaris\nadb shell input tap 520 340; sleep 2.5; shot s-fabia\npython3 -c \"\nfrom PIL import Image\nfor n in ['s-drawer','tmp1','s-yaris','s-fabia']:\n    Image.open(n+'.png').resize((360,800)).save(n+'-p.png')\n\"", "description": "Capture drawer, Yaris and Fabia screens", "timeout": 60000}
+```
+
+### ↩️ · 2026-12-08 22:30:09
+
+<details><summary>wynik narzędzia</summary>
+
+```
+Shell cwd was reset to /home/miki/Projects/AI/recrutment-projects/autofixer
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:30:11
+
+**🔧 Bash**
+```json
+{"command": "cd /tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad && python3 -c \"\nfrom PIL import Image\nims=[Image.open(n+'-p.png') for n in ['s-drawer','tmp1','s-yaris','s-fabia']]\nout=Image.new('RGB',(1440,800))\nfor i,im in enumerate(ims): out.paste(im,(i*360,0))\nout.save('grid.png')\"", "description": "Combine previews into one grid"}
+```
+
+### ↩️ · 2026-12-08 22:30:11
+
+<details><summary>wynik narzędzia</summary>
+
+```
+Shell cwd was reset to /home/miki/Projects/AI/recrutment-projects/autofixer
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:30:13
+
+**🔧 Read**
+```json
+{"file_path": "/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad/grid.png"}
+```
+
+### ↩️ · 2026-12-08 22:30:13
+
+<details><summary>wynik narzędzia</summary>
+
+```
+[obraz]
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:30:20
+
+**🔧 Bash**
+```json
+{"command": "cd /tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad\nshot(){ adb exec-out screencap -p > $1.png; }\nadb shell input tap 344 340; sleep 2.5; shot s-yaris\nadb shell input tap 144 340; sleep 2.5\nadb shell input tap 540 2230; sleep 2.5\nadb shell input swipe 540 1230 540 250 600; sleep 2.5; shot s-drawer\npython3 -c \"\nfrom PIL import Image\nims=[Image.open(n+'.png').resize((360,800)) for n in ['s-yaris','s-drawer']]\nout=Image.new('RGB',(720,800))\nfor i,im in enumerate(ims): out.paste(im,(i*360,0))\nout.save('grid2.png')\"", "description": "Capture Yaris and full drawer", "timeout": 60000}
+```
+
+### 🤖 Claude · 2026-12-08 22:30:21
+
+**🔧 Read**
+```json
+{"file_path": "/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad/grid2.png"}
+```
+
+### ↩️ · 2026-12-08 22:30:32
+
+<details><summary>wynik narzędzia</summary>
+
+```
+Shell cwd was reset to /home/miki/Projects/AI/recrutment-projects/autofixer
+```
+</details>
+
+### ↩️ · 2026-12-08 22:30:32
+
+<details><summary>wynik narzędzia</summary>
+
+```
+[obraz]
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:30:34
+
+I have four Android screenshots: the main screen, a car overdue for service, an empty garage, and the drawer with the chart. Saving them to the repo and adding them to the README.
+
+### 🤖 Claude · 2026-12-08 22:30:37
+
+**🔧 Bash**
+```json
+{"command": "adb shell input keyevent 4; cd /home/miki/Projects/AI/recrutment-projects/autofixer && mkdir -p docs/screens && SP=/tmp/claude-1001/-home-miki--claude-spares-spare-4qYcD1/829be530-73cd-48c3-9164-667109ad6cc8/scratchpad && python3 -c \"\nfrom PIL import Image\nfor src,dst in [('s-octavia','1-ekran-glowny'),('s-yaris','2-po-terminie'),('s-drawer','3-notatka-mechanika'),('s-fabia','4-brak-historii')]:\n    Image.open('$SP/'+src+'.png').convert('RGB').resize((540,1200),Image.LANCZOS).save('docs/screens/'+dst+'.png',optimize=True)\n\" && ls -la docs/screens; sed -n 1,12p README.md", "description": "Save resized screenshots, read README head"}
+```
+
+### ↩️ · 2026-12-08 22:30:37
+
+<details><summary>wynik narzędzia</summary>
+
+```
+total 528
+drwxrwxr-x 2 miki miki   4096 Dec  8 23:30 .
+drwxrwxr-x 4 miki miki   4096 Dec  8 23:30 ..
+-rw-rw-r-- 1 miki miki 147612 Dec  8 23:30 1-ekran-glowny.png
+-rw-rw-r-- 1 miki miki 161051 Dec  8 23:30 2-po-terminie.png
+-rw-rw-r-- 1 miki miki 135148 Dec  8 23:30 3-notatka-mechanika.png
+-rw-rw-r-- 1 miki miki  81168 Dec  8 23:30 4-brak-historii.png
+# Prototyp aplikacji dla kierowcy
+
+Ekran główny aplikacji serwisowej z perspektywy kierowcy: od razu widać, czy z autem jest coś nie tak,
+kiedy następny serwis i co nadchodzi. Dane są lokalne (`src/data/*.json`), bez backendu i logowania.
+Na dole stoi szuflada „Notatka mechanika”: losowa porada (nigdy ta sama dwa razy z rzędu),
+rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.
+
+Stos: Expo + React Native + TypeScript, Reanimated, Gesture Handler, @gorhom/bottom-sheet,
+expo-haptics, react-native-svg.
+
+## Uruchomienie (emulator Androida)
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:30:46
+
+**🔧 Edit**
+```json
+{"replace_all": false, "file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/README.md", "old_string": "rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.\n\nStos:", "new_string": "rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.\n\n## Jak to wygląda\n\nZrzuty z emulatora Androida. Kierowca ma w garażu trzy auta i przełącza je zakładkami u góry albo przesuwając palcem w bok.\n\n| 1. Wszystko pod kontrolą | 2. Serwis po terminie |\n|---|---|\n| <img src=\"docs/screens/1-ekran-glowny.png\" width=\"260\" alt=\"Ekran główny: Octavia, następny serwis za 2340 km\"> | <img src=\"docs/screens/2-po-terminie.png\" width=\"260\" alt=\"Yaris: czerwona naklejka, serwis po terminie\"> |\n| Pierwsza linijka odpowiada na pytanie „czy coś jest nie tak?”. Duża naklejka mówi, kiedy następny serwis: za tyle kilometrów albo do tej daty, co nastąpi wcześniej. Niżej lista tego, co nadchodzi. | Gdy termin minął, naklejka i ikony robią się czerwone, a lista zaczyna się od najpilniejszej rzeczy. Status jest też opisany słowem i ikoną, nie tylko kolorem. |\n| **3. Notatka mechanika** | **4. Nowe auto, brak historii** |\n| <img src=\"docs/screens/3-notatka-mechanika.png\" width=\"260\" alt=\"Szuflada: porada, rysunek auta i wykres kilometrów\"> | <img src=\"docs/screens/4-brak-historii.png\" width=\"260\" alt=\"Fabia: pusty stan bez historii serwisowej\"> |\n| Pomarańczowy pasek na dole wysuwa się w górę. W środku jest nowa porada przy każdym otwarciu, rysunek auta i wykres: ile jeździsz miesięcznie i za ile miesięcy wypada serwis. Telefon delikatnie wibruje przy otwarciu i zamknięciu. | Gdy auto nie ma jeszcze żadnego serwisu, ekran nie jest pusty, tylko mówi, co się stanie: pierwsza wizyta ustawi przypomnienie. |\n\nPełne nagranie działania jest w sekcji [Wideo](#wideo).\n\nStos:"}
+```
+
+### ↩️ · 2026-12-08 22:30:46
+
+<details><summary>wynik narzędzia</summary>
+
+```
+The file /home/miki/Projects/AI/recrutment-projects/autofixer/README.md has been updated successfully. (file state is current in your context — no need to Read it back)
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:30:48
+
+Now refreshing the session export with the latest messages. First I'm looking for the script that generated `SESSION.md`.
+
+### 🤖 Claude · 2026-12-08 22:30:51
+
+**🔧 Bash**
+```json
+{"command": "grep -rlE \"🧑|Pełna sesja\" --include=*.py --include=*.js --include=*.mjs --include=*.cjs --include=*.sh ~ 2>/dev/null | grep -v -E \"node_modules|/\\.cache/\" | head; ls -la ~/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/ ~/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/subagents 2>/dev/null | head -30; tail -40 /home/miki/Projects/AI/recrutment-projects/autofixer/docs/ai-session/SESSION.md | head -40", "description": "Locate export script and source logs", "timeout": 120000}
+```
+
+### ↩️ · 2026-12-08 22:31:21
+
+<details><summary>wynik narzędzia</summary>
+
+```
+/home/miki/Projects/B2B/lufedit/magento-os/lib/web/hugerte/plugins/emoticons/js/emojiimages.js
+/home/miki/Projects/B2B/lufedit/magento-os/lib/web/hugerte/plugins/emoticons/js/emojis.js
+/home/miki/Projects/B2B/lufedit/huber-platform-overview/.venv/lib/python3.12/site-packages/pip/_vendor/rich/_emoji_codes.py
+/home/miki/Projects/mydemomagento/lib/web/hugerte/plugins/emoticons/js/emojiimages.js
+/home/miki/Projects/mydemomagento/lib/web/hugerte/plugins/emoticons/js/emojis.js
+/home/miki/Projects/mydemomagento/vendor/magento/magento2-base/lib/web/hugerte/plugins/emoticons/js/emojis.js
+/home/miki/Projects/mydemomagento/vendor/magento/magento2-base/lib/web/hugerte/plugins/emoticons/js/emojiimages.js
+/home/miki/.tmp-grok/cc2md.py
+/home/miki/projects/whisper/venv/lib/python3.12/site-packages/pip/_vendor/rich/_emoji_codes.py
+/home/miki/.config/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/share/cursor-agent/versions/2026.11.19-f005e9d/8096.index.js
+/home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/:
+total 24388
+drwxrwxr-x  4 miki miki     4096 Dec  8 16:31 .
+drwx------ 20 miki miki     4096 Dec  8 16:31 ..
+drwx------  4 miki miki     4096 Dec  8 17:07 829be530-73cd-48c3-9164-667109ad6cc8
+-rw-------  1 miki miki 24952157 Dec  8 23:30 829be530-73cd-48c3-9164-667109ad6cc8.jsonl
+drwxrwxr-x  2 miki miki     4096 Dec  8 16:31 memory
+
+/home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/subagents:
+total 3232
+drwxrwxr-x 2 miki miki   4096 Dec  8 17:54 .
+drwx------ 4 miki miki   4096 Dec  8 17:07 ..
+-rw------- 1 miki miki 218976 Dec  8 16:43 agent-a2afbe8cd637afce7.jsonl
+-rw-rw-r-- 1 miki miki    315 Dec  8 16:43 agent-a2afbe8cd637afce7.meta.json
+-rw-rw-r-- 1 miki miki   2989 Dec  8 16:43 agent-a2afbe8cd637afce7.prefix.json
+-rw------- 1 miki miki 304975 Dec  8 17:35 agent-a302b7b2e0cd312bd.jsonl
+-rw-rw-r-- 1 miki miki    315 Dec  8 17:35 agent-a302b7b2e0cd312bd.met
+… [skrócono, 4328 znaków]
+```
+</details>
+
+### 🤖 Claude · 2026-12-08 22:31:23
+
+**🔧 Bash**
+```json
+{"command": "sed -n 1,40p /home/miki/.tmp-grok/cc2md.py; grep -n \"argv\\|argparse\\|def main\\|open(\" /home/miki/.tmp-grok/cc2md.py | head -30; wc -l /home/miki/.tmp-grok/cc2md.py", "description": "Read the session export script usage"}
+```
+
+### ↩️ · 2026-12-08 22:31:23
+
+<details><summary>wynik narzędzia</summary>
+
+```
+import json,sys,os
+src,out,title=sys.argv[1],sys.argv[2],sys.argv[3]
+def txt(c):
+    if isinstance(c,str): return c
+    parts=[]
+    for b in c or []:
+        t=b.get('type')
+        if t=='text': parts.append(b['text'])
+        elif t=='thinking': pass
+        elif t=='tool_use':
+            inp=json.dumps(b.get('input',{}),ensure_ascii=False)
+            parts.append(f"**🔧 {b.get('name')}**\n```json\n{inp[:3000]}\n```")
+        elif t=='tool_result':
+            r=b.get('content')
+            if isinstance(r,list): r='\n'.join(x.get('text','[obraz]') if x.get('type')=='text' else '[obraz]' for x in r)
+            r=str(r or '')
+            if len(r)>2000: r=r[:2000]+f"\n… [skrócono, {len(r)} znaków]"
+            parts.append(f"<details><summary>wynik narzędzia</summary>\n\n```\n{r}\n```\n</details>")
+        elif t=='image': parts.append('[obraz]')
+    return '\n\n'.join(parts)
+L=[f"# {title}\n"]
+n=0
+for line in open(src,encoding='utf-8'):
+    try: e=json.loads(line)
+    except: continue
+    if e.get('type') in ('summary',): L.append(f"> 📝 summary: {e.get('summary','')}\n"); continue
+    if e.get('isCompactSummary'): L.append("---\n> 🗜️ **/compact** — poniżej podsumowanie wygenerowane przy kompaktowaniu\n"); 
+    m=e.get('message')
+    if not m or e.get('type') not in ('user','assistant'): continue
+    body=txt(m.get('content'))
+    if not body.strip(): continue
+    who='🧑 Mikki' if e['type']=='user' and not body.startswith('<details') else ('🤖 Claude' if e['type']=='assistant' else '↩️')
+    ts=e.get('timestamp','')[:19].replace('T',' ')
+    L.append(f"### {who} · {ts}\n\n{body}\n"); n+=1
+open(out,'w',encoding='utf-8').write('\n'.join(L))
+print(out,n,'entries',os.path.getsize(out))
+2:src,out,title=sys.argv[1],sys.argv[2],sys.argv[3]
+23:for line in open(src,encoding='utf-8'):
+35:open(out,'w',encoding='utf-8').write('\n'.join(L))
+36 /home/miki/.tmp-grok/cc2md.py
+```
+</details>
