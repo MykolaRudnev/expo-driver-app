@@ -1,0 +1,18 @@
+# Autofixer bonus presentation: Polish voiceover (voice: Michał K. - Calm & Warm Narration Voice, 1nUkvoDFCcCTjJk9U8mL)
+# One line = one scene; scene start times in the silent video are given in brackets.
+[0-4 s, tytuł]
+Kierowca chce wiedzieć jedno: co z autem i kiedy serwis.
+[4-12 s, "Kiedy jechać do serwisu?"]
+Dlatego już na karcie auta widać, ile kilometrów zostało do wymiany oleju. Bez szukania.
+[12-20 s, "Szuflada zawsze pod kciukiem"]
+Resztę ma szuflada, zawsze pod kciukiem. Pasek, połowa, pełny ekran. Auta przełączasz ruchem w bok, jedną ręką.
+[20-24 s, wykres "Do serwisu około 2 miesięcy"]
+W środku jest porada mechanika, zdjęcie auta i wykres przebiegu, który pokazuje, kiedy wypada kolejny serwis.
+[24-32 s, "Gesty, które czuć"]
+Przy każdym geście czujesz lekką haptykę. Przy otwieraniu drgnięcie jest wyraźniejsze, przy zamykaniu delikatniejsze.
+[32-40 s, "Wspólne reguły wyglądu i ruchu"]
+Kolory, odstępy i tempo animacji biorą się z jednego zestawu zasad, więc całość jest spójna.
+[40-44 s, Opus → Sonnet]
+Aplikację zrobiłem z agentami sztucznej inteligencji. Opus planował i sprawdzał, Sonnet pisał testy.
+[44-50 s, kadr końcowy]
+Mykola Rudnev, zadanie rekrutacyjne Autofixer.
