@@ -39,3 +39,6 @@ yarn-error.*
 # Playwright
 playwright-report/
 test-results/
+
+# presentation build output (the audio is already inside presentation*.mp4)
+media/voiceover*.mp3

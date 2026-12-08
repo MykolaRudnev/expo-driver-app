@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build media/presentation.mp4 and media/voiceover.mp3 from presentation_silent.mp4
-# and per-scene narration clips (default: /home/miki/.tmp-grok/take/s1.mp3 … s8.mp3).
+# and per-scene narration clips (default: media/vo_clips/$VOICE/s1.mp3 … s8.mp3).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
