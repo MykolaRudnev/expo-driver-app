@@ -1,18 +1,23 @@
-# Architecture — Stage 2 (logic)
+# Architecture
+
+Stage 2 design, updated for revisions 3–4 (i18n, car illustrations, persistent drawer).
 
 ## Folders
 
 ```
 src/
-  theme/      primitives.ts (ramps, sizes) · semantic.ts (light/dark) · useTheme.ts
-  types/      garage.ts · note.ts
-  data/       garage.json · tips.json · index.ts (the only importer of JSON) · photos.ts
+  theme/      primitives.ts (ramps, sizes) · semantic.ts (light/dark) · index.ts (useColors)
+  types/      garage.ts (raw data, Localized, view models)
+  data/       garage.json · tips.json · index.ts (the only importer of JSON)
+  assets/     cars/*.ts — CC0 SVG strings + README (sources, licence)
+  i18n/       strings.ts (pl, en) · index.tsx (I18nProvider, useI18n)
   logic/      service.ts (pure derivations) · pickTip.ts · haptics.ts (event → expo-haptics)
-  hooks/      useGarage.ts · useMechanicNote.ts
-  components/ GarageSwitcher · StatusLine · ServiceSticker · RollingNumber · ComingUpList
-              · ItemRow · StatusIcon · NoteButton · MechanicNoteSheet · KmChart
+  hooks/      useGarage.ts · useMechanicNote.ts · useBackToDismiss.ts
+  components/ GarageSwitcher · CarHero → CarIllustration · StatusLine · ServiceSticker
+              · ComingUpList · StatusIcon · MechanicDrawer → KmChart · SettingsSheet
   screens/    HomeScreen.tsx
-App.tsx       providers (GestureHandlerRootView, SafeAreaProvider, BottomSheetModalProvider) + fonts
+App.tsx       fonts + providers (GestureHandlerRootView, SafeAreaProvider, I18nProvider,
+              BottomSheetModalProvider — the modal provider only serves SettingsSheet)
 ```
 
 ## Component tree
@@ -20,16 +25,18 @@ App.tsx       providers (GestureHandlerRootView, SafeAreaProvider, BottomSheetMo
 ```
 App
 └─ HomeScreen                    useGarage() · useMechanicNote()
-   ├─ GarageSwitcher             cars, selectedId, onSelect        (radio group)
-   ├─ StatusLine                 status: ServiceStatus, text
-   ├─ ServiceSticker             sticker: StickerView
-   │   └─ RollingNumber          value (digit roll, crossfade if reduced motion)
-   ├─ ComingUpList               items: ItemView[]
-   │   └─ ItemRow → StatusIcon
-   ├─ NoteButton                 onPress
-   └─ MechanicNoteSheet          note: NoteState, car view, onClose
-       ├─ tip text · car photo
-       └─ KmChart                chart: ChartView (svg bars + avg line)
+   ├─ header (navy)              wordmark · settings button → SettingsSheet
+   │   └─ GarageSwitcher         cars, selectedId, onSelect   (radio group, sliding underline)
+   ├─ ScrollView                 paddingBottom = DRAWER_PEEK + safe area
+   │   └─ Animated.View key=carId  entering = FadeInLeft/Right by switch direction
+   │       ├─ CarHero → CarIllustration(shape)
+   │       ├─ StatusLine          attention
+   │       ├─ ServiceSticker      sticker: StickerView
+   │       └─ ComingUpList        items: ItemView[]  (rows stagger in)
+   ├─ MechanicDrawer             note: NoteState, car, chart, onRise, onRest   ← persistent BottomSheet
+   │   ├─ peek row: handle + orange "Notatka mechanika ↑" (tap → half)
+   │   └─ BottomSheetScrollView: kicker · tip · CarIllustration (large) · KmChart
+   └─ SettingsSheet              BottomSheetModal (language radio)
 ```
 
 Presentational components get ready-made view models; no component imports data or logic.
@@ -39,40 +46,43 @@ Presentational components get ready-made view models; no component imports data 
 Status is **not** stored; it is derived from odometer + due values + today.
 
 ```ts
-export interface Due { km: number | null; date: string | null }   // ISO date; at least one set
+export type Lang = 'pl' | 'en'
+export type Localized = Record<Lang, string>                       // user-facing text from data
 
-export interface ServiceItem { id: string; name: string; due: Due }
+export interface Due { km: number | null; date: string | null }   // ISO date; at least one set
+export interface ServiceItem { id: string; name: Localized; due: Due }
 
 export interface Car {
   id: string
-  name: string               // "Octavia"
+  name: string               // "Octavia" (tab label, not translated)
   model: string              // "Škoda Octavia Combi 2019"
+  shape: string              // body style for the drawing; unknown → generic car
   odometerKm: number
-  nextService: (Due & { label: string }) | null    // null = no service on record (empty state)
+  nextService: (Due & { label: Localized }) | null   // null = no service on record (empty state)
   items: ServiceItem[]
-  monthlyKm: { month: string; km: number }[]       // "2026-07", oldest → newest
+  monthlyKm: { month: string; km: number }[]         // "2026-07", oldest → newest
 }
 
-export interface Tip { id: string; text: string }
+export interface Tip { id: string; text: Localized }
 ```
 
 ```json
 // garage.json (excerpt)
 { "cars": [{
-  "id": "octavia", "name": "Octavia", "model": "Škoda Octavia Combi 2019",
+  "id": "octavia", "name": "Octavia", "model": "Škoda Octavia Combi 2019", "shape": "estate",
   "odometerKm": 125660,
-  "nextService": { "label": "Oil + filter", "km": 128000, "date": "2027-02-14" },
-  "items": [
-    { "id": "brakes", "name": "Brake pads", "due": { "km": 126060, "date": null } },
-    { "id": "tyres",  "name": "Winter tyres", "due": { "km": null, "date": "2026-11-30" } }
-  ],
-  "monthlyKm": [{ "month": "2026-07", "km": 980 }]
+  "nextService": { "label": { "pl": "Wymiana oleju i filtra", "en": "Oil + filter" },
+                   "km": 128000, "date": "2027-02-14" },
+  "items": [{ "id": "brake-pads", "name": { "pl": "Klocki hamulcowe (przód)", "en": "Front brake pads" },
+              "due": { "km": 126060, "date": null } }],
+  "monthlyKm": [{ "month": "2026-07", "km": 1420 }]
 }]}
 ```
 
 `src/data/index.ts`: `export const cars: readonly Car[] = garageJson.cars` — TypeScript checks the JSON
 against the interface at compile time; no `as`, no runtime parser needed (bundled, trusted data).
-Photos: `photos.ts` maps car id → `require('../../assets/cars/<id>.jpg')`; missing → no image.
+Logic never formats text: deadlines come out as a `When` union (`inKm | overKm | by | since | none`)
+and `src/i18n/strings.ts` turns them into Polish or English.
 
 ## Derived (pure, `src/logic/service.ts`, all take `now: Date`)
 
@@ -100,24 +110,48 @@ carView(car, now) → { sticker, items (sorted overdue → soon → ok, then by 
 
 | State | Owner | Shape |
 |---|---|---|
-| selected car | `useGarage` (useState in HomeScreen) | `carId: string` |
-| drawer | `useMechanicNote` | `{ kind: 'closed' } \| { kind: 'open'; tip: Tip }` |
+| selected car + switch direction | `useGarage` | `{ carId: string; direction: -1 \| 0 \| 1 }` |
+| drawer content | `useMechanicNote` | `{ kind: 'resting' } \| { kind: 'raised'; tip: Tip }` |
+| drawer position (peek/half/full) | gorhom `BottomSheet` (UI thread) | snap index 0 / 1 / 2 — **not** React state |
 | previous tip | `useMechanicNote` (ref) | `string \| null` |
-| theme | `useColorScheme()` → `useTheme()` | `SemanticTokens` |
+| language | `I18nProvider` | `'pl' \| 'en'` (default `pl`, not persisted yet) |
+| theme | `useColorScheme()` → `useColors()` | `ColorTokens` |
 | reduced motion | Reanimated `useReducedMotion()` | `boolean` |
 
-Everything else (status, sticker, list, chart) is derived during render — no effects, no duplicated state.
+The snap index stays on the UI thread; React only learns the one fact it renders from —
+*resting at peek* vs *raised* (half or full). Everything else (status, sticker, list, chart)
+is derived during render — no effects, no duplicated state.
+
+## Drawer — persistent sheet (revision 4)
+
+- `@gorhom/bottom-sheet` **`BottomSheet`** (not `BottomSheetModal`), `index={0}`,
+  `snapPoints={[DRAWER_PEEK + insets.bottom, '50%', '90%']}`, `enablePanDownToClose={false}`,
+  `animationConfigs` = drawer spring, backdrop `appearsOnIndex={1}` / `disappearsOnIndex={0}`
+  with `pressBehavior` → `snapToIndex(0)`.
+- `DRAWER_PEEK` = handle (24) + CTA row (56) + 12 — a token, not a magic number in the screen.
+- One handler decides everything: **`onAnimate(from, to)`** (fires when motion *starts*, so the
+  haptic and the new tip land with the visual change):
+  - `from === 0 && to > 0` → `onRise()`: pick tip (≠ previous), `raised`, haptic `noteOpen`.
+  - `from > 0 && to === 0` → `onRest()`: `resting`, haptic `noteClose` (exactly once).
+  - `1 ↔ 2` → nothing.
+- Orange bar `onPress` → `ref.snapToIndex(1)`; the same `onAnimate` path runs, so tap and drag
+  can't diverge.
+- Android back: `useBackToDismiss` generalised — while raised, back → `snapToIndex(0)`.
+- Content is mounted always; tip/chart blocks render only when `raised`, so the peek row stays light.
 
 ## Interactions
 
-1. **Switch car** — `onSelect(id)`: set id; haptic `selection`, or `warning` if the new car's
-   `worst === 'overdue'`. Sticker digits roll, list re-staggers. Same car tapped again → nothing.
-2. **Open note** — `open()`: `pickTip(tips, previousId, Math.random)` (never repeats previous),
-   state → open, haptic `impactLight`, sheet springs up, content staggers in.
-3. **Close note** — ✕, backdrop or swipe down. Sheet `onChange(-1)` is the single place that sets
-   state → closed and fires `impactSoft` (so it fires exactly once).
+1. **Switch car** — `select(id)`: set id + direction; haptic `selection`, or `warning` if the new
+   car has something overdue. Underline slides, content enters from the tapped side, rows stagger.
+   Same car tapped again → nothing.
+2. **Raise the drawer** — drag the bar up or tap it. `onAnimate(0 → n)` → new tip, haptic light,
+   content staggers in while the sheet rises.
+3. **Resize** — drag between half and full; no state change, no haptic.
+4. **Rest the drawer** — drag down, tap the scrim, or Android back. `onAnimate(n → 0)` → haptic
+   soft, once.
+5. **Change language** — settings button → modal sheet → radio; every string re-renders.
 
-`logic/haptics.ts`: `const hapticMap = { carSelect, carSelectOverdue, noteOpen, noteClose } satisfies Record<HapticEvent, () => Promise<void>>` — one typed table, testable with a mocked expo-haptics.
+`logic/haptics.ts`: `hapticMap = { carSelect, carSelectOverdue, noteOpen, noteClose } satisfies Record<HapticEvent, …>` — one typed table.
 
 ## States designed on purpose
 
@@ -127,17 +161,20 @@ Everything else (status, sticker, list, chart) is derived during render — no e
 | Status line | worst item status; empty car → "No service history yet" |
 | Coming up | sorted list · empty → section hidden |
 | Chart | data · empty (< 2 months) → "Not enough driving data yet" |
-| Photo | image · missing → block omitted, layout doesn't jump |
+| Car drawing | known shape → its CC0 drawing · unknown shape → generic car (no empty hole) |
+| Drawer | resting (peek bar only) · raised half · raised full (scrollable) |
 | App | fonts loading → splash stays up |
 
 ## Styling
 
 `StyleSheet.create` at module scope for layout and type; theme colors applied as
-`[styles.x, { color: t.textPrimary }]` from `useTheme()` so dark mode is a value swap.
+`[styles.x, { color: c.textPrimary }]` from `useColors()` so dark mode is a value swap.
 
 ## Tests this enables (Stage 3–4)
 
 - `service.test.ts`: status thresholds, lead km vs date, sorting, empty car, chart avg / empty.
+- Drawer (Stage 4): `onAnimate` mapping — 0→1 raises once with a new tip and light haptic;
+  1→2 does nothing; 2→0 rests with one soft haptic; bar tap goes through the same path.
 - `pickTip.test.ts`: never returns previous (seeded RNG), single-tip pool.
 - `haptics.test.ts`: each event calls the right expo-haptics API.
 - `theme.test.ts`: light/dark expose the same semantic keys; key contrast pairs ≥ 4.5 / 3.

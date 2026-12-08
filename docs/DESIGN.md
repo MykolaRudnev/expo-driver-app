@@ -1,55 +1,148 @@
-# Design — "The windshield sticker"
+# Design — autofixer brand, "the service sticker"
 
-Approved in Stage 1. Source of truth for tokens, motion and haptics.
+Revision 2 (after the user's review): the design now follows the autofixer brand taken from
+pl.autofixer.com computed styles. White app, navy brand bar, orange accent, Montserrat,
+**no border radius anywhere**, minimal. Source of truth: `src/theme/`.
 
-## Brief (inferred)
+## Brief
 
 - **Audience**: a car owner, not a mechanic, opening the app for a few seconds.
 - **Job**: answer "do I need the mechanic, and when?"
-- **Tone**: calm, utilitarian, one tactile real-world object.
+- **Tone**: the autofixer shop, translated to a calm utility: square, flat, confident.
 
-## Concept
+## Art direction
 
-The hero is the paper service reminder a mechanic sticks on the windshield — yellow, punched
-hole, "next service at 128 000 km" — showing **km left** in large tabular digits, with the
-due date underneath (whichever comes first leads). Below: a short "Coming up" list sorted by
-urgency. On top: garage chips to switch car. Switching rolls the sticker digits and
-re-staggers the list — the one orchestrated moment.
+- **Emotion**: "I know where I stand" — one sentence answers the question, one number says how far.
+- **Brand carry-over**: navy header bar with orange-on-navy wordmark and tab underline
+  (like the site's header + category nav), orange CTA, orange-tint banner surface (`#FFF4EB`,
+  like the site's "Nie masz pewności…" banner), black-weight orange kicker labels.
+- **Memorable detail**: the *service sticker* — orange-tint block with a 4 pt brand bar on top
+  (red when overdue), the km left in big tabular Montserrat Bold.
+- **Square language**: radius 0 everywhere; separation by hairlines and 4 pt bars.
+  No shadows — depth = navy bar vs white page vs tinted sticker, plus scrim under the drawer.
 
-Rejected: *instrument cluster* (dark gauge + tell-tales) — clichéd, gauges read imprecisely,
-duplicates the drawer chart.
-
-## Color (semantic)
-
-No pure black/white. One accent (sticker yellow) + status colors. Status = icon + word + color.
+## Color (semantic → primitive)
 
 | semantic | light | dark |
 |---|---|---|
-| surface | #F4F1EA | #161513 |
-| surfaceRaised | #FBF9F4 | #201E1B |
-| line | #E2DDD2 | #2E2B27 |
-| textPrimary | #1F1D1A | #EEEAE2 |
-| textMuted | #6B665C | #A39D92 |
-| sticker / onSticker | #F2D64B / #1F1D1A | same |
-| actionBg / actionFg | #1F1D1A / #F4F1EA | #F2D64B / #1F1D1A |
-| success | #2F8F5B | #5BC48A |
-| warning | #C46A12 | #F0A04B |
-| danger | #C8372D | #F07A6E |
+| surface / surfaceRaised | #FFFFFF | #121923 / #1B2431 |
+| surfaceMuted | #F0F4F8 | #243042 |
+| line | #E4E4E8 | #2F3D52 |
+| textPrimary / textMuted | #1B2431 / #5D5E75 | #FFFFFF / #AEAFBA |
+| header / onHeader / onHeaderMuted | #1B2431 / #FFFFFF / #AEAFBA | same |
+| accent (fills, bars, large text) | #EA580C | #EA580C |
+| accentText (small orange text) | #C2410C (5.2:1) | #FB923C |
+| sticker / onSticker | #FFF4EB / #1B2431 | #243042 / #FFFFFF |
+| actionBg / actionFg | #EA580C / #FFFFFF | same |
+| success / warning / danger | #15803D / #B45309 / #DC2626 | #4ADE80 / #FBBF24 / #F87171 |
 
-## Type
+- White on brand orange is 3.6:1 → text on orange is 20 px Bold (WCAG large text).
+- Warning is amber, not orange, so it never reads as "brand".
+- Status = icon shape + word + color: check in circle (ok) · clock (soon) · filled square "!" (overdue).
 
-- Barlow Condensed (SemiBold/Bold) — display + numbers; Barlow (Regular/Medium) — body.
-- Tabular numerals for all metrics.
-- Scale ×1.25 from 16: caption 13 · body 16 · title 20 · heading 31 · display 61.
-- Labels: uppercase 13, +0.08em tracking.
+## Type — Montserrat only (brand face)
 
-## Space, shape, depth
+| role | size | weight |
+|---|---|---|
+| display (sticker number) | 49, lh 1.1, tabular, shrink-to-fit | Bold 700 |
+| heading (wordmark) | 25 | Black 900 |
+| title (status line, CTA, tip) | 20 | Bold 700 / Medium 500 (tip) |
+| body (row names, secondary) | 16 | Bold 700 / Medium 500 |
+| caption (kicker labels, row meta) | 13; labels uppercase, +1 tracking | Black 900 / Medium 500 |
 
-- Spacing 4 · 8 · 12 · 16 · 24 · 40 · 64.
-- Radii sm 4 · md 12 · lg 20 · pill 999 (sticker 20 outer, 16 padding → 4 inner).
-- Depth from surfaces; one soft shadow, drawer only.
+Scale ×1.25 from 16; hierarchy via weight, never extra sizes.
 
-## Motion
+## Space, lines
+
+- Spacing 4 · 8 · 12 · 16 · 24 · 40 · 64; page gutter 24.
+- `stroke.bar` 4 (sticker top, drawer top, drag handle) · `stroke.indicator` 3 (tab underline) ·
+  hairlines for list rows, footer, drawer rule.
+- Touch targets ≥ 44 (tabs), CTA 56.
+
+## Layout (main screen)
+
+```
+┌───────────────────────────────┐  navy #1B2431
+│ AutoFixer                     │  "Auto" orange, Black 25
+│ Octavia   Yaris   Fabia       │  tabs: selected white + 3 pt orange underline
+├───────────────────────────────┤  white
+│ (!) Annual service is overdue │  icon + the single most urgent thing
+│ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ │  4 pt bar (orange; red when overdue)
+│ SERVICE OVERDUE · ANNUAL SERV │  orange-tint sticker
+│ 20 Nov 2026                   │  whichever limit comes first
+│ or at 90 000 km               │  the other limit
+│ COMING UP                     │
+│ (!) Technical inspection   …  │  icon · name / status word · when
+│ ───────────────────────────── │  hairline rows, no cards
+├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤  drawer at peek: 4 pt bar + handle
+│ Notatka mechanika          ^  │  orange bar = drag target + tap to open
+└───────────────────────────────┘
+```
+
+Empty car (Fabia): "No service history yet", dashed hairline box, list hidden.
+
+## Revision 3 (user review)
+
+- **Polish first.** Default language `pl` (main client is Polish), English as option.
+  Settings button (three-sliders glyph) top-right in the navy bar → square settings sheet with a
+  language radio. Data text is stored as `{ pl, en }`; logic returns language-agnostic values
+  (`When` union), views format them (`src/i18n/strings.ts`, Polish month abbreviations).
+  Not persisted between launches yet.
+- **Car illustration.** Under the tabs: realistic side-view drawing + model + odometer.
+  Drawings are CC0 / Public Domain SVGs from freesvg.org (no brands or badges), cleaned of
+  author/editor metadata (see `src/assets/cars/README.md`); pure-black ink is tinted to brand navy.
+  Body style comes from data (`shape`: estate / compact / hatchback); unknown shapes fall back
+  to the generic car, so a custom car only needs a new SVG registered in `CarIllustration`.
+- **Compact sticker.** Display 39 (was 49), 4 pt orange bar on the left instead of top,
+  service name and the other limit on one line. Status line 16 Bold (one line in Polish).
+- **Tab transition.** Orange underline slides between tabs (spring, transform only);
+  the selected car's content enters from the side of the tapped tab (FadeInLeft/Right 240 ms),
+  rows stagger in at 60 ms. Reduced motion: Reanimated skips layout animations.
+- Android back button closes an open sheet instead of leaving the app.
+
+## Drawer — "Mechanic's note" (revision 4: persistent, three stops)
+
+The drawer is **always on screen** — a non-modal sheet docked at the bottom, never dismissed.
+
+| stop | height | what shows | backdrop |
+|---|---|---|---|
+| **0 · peek** (rest state) | handle + orange CTA row + safe area (≈ 96 pt) | 40×4 square handle, orange "Notatka mechanika ↑" bar | none — main screen fully usable |
+| **1 · half** | 50 % of screen | kicker, random tip, car drawing | navy scrim fades in (0 → 0.4) |
+| **2 · full** | 90 % of screen (navy header edge stays visible) | everything + chart, scrollable | scrim 0.4 |
+
+- **Ways to move**: drag the handle/bar up or down (snaps with the drawer spring, carries
+  finger velocity); tap the orange bar = go to *half* (the old button, kept as a second way in);
+  tap the scrim or Android back = back to *peek*. Pan below *peek* is impossible — the bar
+  can't be thrown away.
+- **"Open" means leaving peek.** A new random tip (never the previous one) is picked the moment
+  the sheet starts moving up from *peek*, so the text is already there as it rises.
+  half ↔ full keeps the same tip.
+- **Layout**: square sheet, 4 pt orange bar on top, no shadow; main ScrollView gets bottom
+  padding = peek height so the last row is never hidden behind the bar. The old footer button
+  is gone — the peek bar *is* the button.
+- **Content order** (staggered in on first rise, ≤ 500 ms): orange kicker → tip (Medium 20) →
+  car drawing full width (the drawer's image; same CC0 asset as the hero, larger) → hairline →
+  chart: km per month, 6 bars (current month orange, rest navy) + dashed average, headline
+  "Jeździsz ~1 150 km / mies.", conclusion "→ serwis za ~2 mies." Empty: "Za mało danych o jeździe."
+- **Settings** stays a separate modal sheet (a different task, opened from the header);
+  only the mechanic's drawer is persistent.
+
+```
+PEEK (rest)                      HALF                             FULL
+│ … main screen …            │   │ … main screen (scrim) …    │   │ AutoFixer   (navy edge)   │
+│                            │   ├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤   ├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤
+├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤   │            ▬▬              │   │            ▬▬              │
+│            ▬▬              │   │ NOTATKA MECHANIKA          │   │ NOTATKA MECHANIKA          │
+│ Notatka mechanika       ^  │   │ Płyn hamulcowy chłonie …   │   │ Płyn hamulcowy chłonie …   │
+└────────────────────────────┘   │      [car drawing]         │   │      [car drawing]         │
+                                 └────────────────────────────┘   │ ───────────────────────── │
+                                                                  │ Jeździsz ~677 km / mies.   │
+                                                                  │ ▂ ▅ ▃ ▆ ▄ █  - - śr. - -   │
+                                                                  │ → serwis za ~2 mies.       │
+                                                                  └────────────────────────────┘
+```
+
+## Motion (unchanged)
 
 - press 120 ms (scale 0.97) · enter 240 · exit 160 · stagger 60 (total ≤ 500).
 - Springs: drawer {damping 22, stiffness 220}; gesture release same spring with velocity;
@@ -60,44 +153,19 @@ No pure black/white. One accent (sticker yellow) + status colors. Status = icon 
 
 | Moment | Haptic |
 |---|---|
-| Drawer starts opening | impactLight |
-| Drawer closes (any way) | impactSoft, once |
+| Drawer starts rising from peek (drag past threshold or bar tap) | impactLight |
+| Drawer settles back at peek (drag, scrim, back) | impactSoft, once |
+| half ↔ full | none (same content, just more room) |
 | Car switch | selectionAsync |
 | Switch to a car with an overdue item | notificationWarning (instead of selection) |
 | Anything else | none |
 
-## Drawer — "Mechanic's note"
+## Decisions log
 
-Opened by a full-width bottom button (thumb zone). Content, staggered in:
-
-1. Random tip (≈12 per car pool, biased to that car's status, never the previous one).
-2. Image: photo of the selected car, 16:9, radius 12 (Wikimedia Commons CC0/CC-BY, credited).
-3. Chart: km per month, last 6 months, bars + dashed average; headline
-   "You drive ~1 150 km / month", conclusion "→ next service in ~2 months".
-   Empty car: "Not enough driving data yet."
-
-Libraries: @gorhom/bottom-sheet; chart hand-built with react-native-svg + Reanimated
-(no Skia → simple web build for Playwright).
-
-## Wireframes
-
-```
-MAIN                                   DRAWER (snap ~75%)
-┌───────────────────────────────┐      ┌───────────────────────────────┐
-│ autofixer                     │      │            ────               │
-│ (Octavia) (Yaris) (Fabia)     │      │ MECHANIC'S NOTE           ✕   │
-│ ◐ Brake pads soon             │      │ Winter tyres below 7 °C — ... │
-│ ╭───────────────────────────╮ │      │ ┌───────────────────────────┐ │
-│ │ NEXT SERVICE            ○ │ │      │ │        car photo          │ │
-│ │ 2 340 km                  │ │      │ └───────────────────────────┘ │
-│ │ or by 14 Feb 2027         │ │      │ You drive ~1 150 km / month   │
-│ │ - - - - - - - - - - - - - │ │      │  ▂ ▅ ▃ ▆ ▄ █   - - avg - -    │
-│ │ AT 128 000 KM · OIL+FILTER│ │      │ Jul Aug Sep Oct Nov Dec       │
-│ ╰───────────────────────────╯ │      │ → next service in ~2 months   │
-│ COMING UP                     │      └───────────────────────────────┘
-│ ◐ Brake pads       in 400 km  │
-│ ✓ Winter tyres     Nov 2026   │      EMPTY (Fabia): dashed sticker,
-│ ✓ Inspection       Mar 2027   │      "No service on record yet — your
-│ [ ⌁  Mechanic's note        ] │      first visit sets the reminder."
-└───────────────────────────────┘
-```
+1. Rev 1 "windshield sticker" (yellow, Barlow, warm paper) → Rev 2 brand-led at the user's
+   request: colors from pl.autofixer.com, white background, Montserrat, radius 0.
+2. Sticker concept kept: still the one memorable object, now in brand colors.
+3. Status line names the most urgent thing ("Annual service is overdue"), not a generic mood.
+4. No shadows: the square, flat language matches the shop's tiles.
+5. Rev 4: the drawer is persistent (peek / half / full), not a modal. It's always one thumb
+   away, and the peek bar doubles as the button, so the bottom of the screen has one element.
