@@ -1,5 +1,5 @@
 import { formatKm } from '../logic/service';
-import type { Lang, ServiceStatus, When } from '../types/garage';
+import type { Lang, ServiceForecast, ServiceStatus, When } from '../types/garage';
 
 export interface Strings {
   headline: (name: string | null, status: ServiceStatus | null) => string;
@@ -17,8 +17,8 @@ export interface Strings {
   avgPerMonth: (km: number) => string;
   notEnoughData: string;
   chartLabel: string;
-  /** conclusion under the chart; null months = service already overdue */
-  serviceIn: (months: number | null) => string;
+  /** conclusion under the chart; '' when there is no service to forecast */
+  serviceIn: (f: ServiceForecast) => string;
   average: string;
   /** screen-reader summary of the bars */
   chartSummary: (avg: number, bars: readonly { month: string; km: number }[]) => string;
@@ -81,7 +81,11 @@ const pl: Strings = {
   avgPerMonth: (km) => `Jeździsz ~${formatKm(km)} km / mies.`,
   notEnoughData: 'Za mało danych o jeździe.',
   chartLabel: 'Kilometry przejechane w kolejnych miesiącach',
-  serviceIn: (m) => (m === null ? 'Serwis jest już po terminie' : `→ serwis za ~${Math.max(1, Math.round(m))} mies.`),
+  serviceIn: (f) => {
+    if (f.kind === 'none') return '';
+    if (f.kind === 'overdue') return 'Serwis jest już po terminie';
+    return `→ serwis za ~${Math.max(1, Math.round(f.months))} mies.`;
+  },
   average: 'średnio',
   chartSummary: (avg, bars) =>
     `Średnio ${formatKm(avg)} km miesięcznie. ` + bars.map((b) => `${formatMonth(b.month, 'pl')} ${formatKm(b.km)} km`).join(', '),
@@ -126,7 +130,11 @@ const en: Strings = {
   avgPerMonth: (km) => `You drive ~${formatKm(km)} km / month`,
   notEnoughData: 'Not enough driving data yet.',
   chartLabel: 'Kilometres driven per month',
-  serviceIn: (m) => (m === null ? 'Service is already overdue' : `→ next service in ~${Math.max(1, Math.round(m))} mo.`),
+  serviceIn: (f) => {
+    if (f.kind === 'none') return '';
+    if (f.kind === 'overdue') return 'Service is already overdue';
+    return `→ next service in ~${Math.max(1, Math.round(f.months))} mo.`;
+  },
   average: 'average',
   chartSummary: (avg, bars) =>
     `Average ${formatKm(avg)} km a month. ` + bars.map((b) => `${formatMonth(b.month, 'en')} ${formatKm(b.km)} km`).join(', '),

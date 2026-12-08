@@ -102,7 +102,9 @@ export function KmChart({ chart }: KmChartProps) {
         </Text>
       </View>
 
-      <Text style={[styles.conclusion, { color: c.textPrimary }]}>{t.serviceIn(chart.monthsToService)}</Text>
+      {chart.forecast.kind !== 'none' && (
+        <Text style={[styles.conclusion, { color: c.textPrimary }]}>{t.serviceIn(chart.forecast)}</Text>
+      )}
     </View>
   );
 }

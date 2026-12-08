@@ -130,7 +130,7 @@ describe('buildCarView', () => {
     const view = buildCarView(car({ nextService: { label: loc('Oil'), km: 12_000, date: null } }), now);
     expect(view.sticker).toEqual({ kind: 'scheduled', label: loc('Oil'), lead: 'km', kmLeft: 2000, dueDate: null, atKm: 12_000, status: 'ok' });
     expect(view.worst).toBe('ok');
-    expect(view.chart).toEqual({ kind: 'data', bars: twoMonths, avgKm: 1000, monthsToService: 2 });
+    expect(view.chart).toEqual({ kind: 'data', bars: twoMonths, avgKm: 1000, forecast: { kind: 'inMonths', months: 2000 / (1000 / 30.44) / 30.44 } });
   });
 
   it('worst includes the next service', () => {
@@ -141,9 +141,32 @@ describe('buildCarView', () => {
     expect(view.worst).toBe('overdue');
   });
 
-  it('monthsToService is null when the service is overdue', () => {
+  it('forecast is overdue when the service is overdue by km', () => {
     const view = buildCarView(car({ nextService: { label: loc('Oil'), km: 9_000, date: null } }), now);
-    expect(view.chart).toMatchObject({ kind: 'data', monthsToService: null });
+    expect(view.chart).toMatchObject({ kind: 'data', forecast: { kind: 'overdue' } });
+  });
+
+  it('forecast is overdue when the date has passed, even with km left (sticker and chart agree)', () => {
+    const view = buildCarView(car({ nextService: { label: loc('Oil'), km: 12_000, date: '2026-11-20' } }), now);
+    expect(view.sticker).toMatchObject({ status: 'overdue' });
+    expect(view.chart).toMatchObject({ kind: 'data', forecast: { kind: 'overdue' } });
+  });
+
+  it('forecast uses the date when it comes before the km limit', () => {
+    // 2000 km at 1000 km/month ≈ 2 months, but the date is 31 days away
+    const view = buildCarView(car({ nextService: { label: loc('Oil'), km: 12_000, date: '2027-01-08' } }), now);
+    if (view.chart.kind !== 'data' || view.chart.forecast.kind !== 'inMonths') throw new Error('expected a months forecast');
+    expect(view.chart.forecast.months).toBeCloseTo(31 / 30.44, 5);
+  });
+
+  it('forecast works for a date-only service', () => {
+    const view = buildCarView(car({ nextService: { label: loc('Oil'), km: null, date: '2027-02-06' } }), now);
+    expect(view.chart).toMatchObject({ kind: 'data', forecast: { kind: 'inMonths' } });
+  });
+
+  it('forecast is none when the car has no service on record', () => {
+    const view = buildCarView(car({}), now);
+    expect(view.chart).toMatchObject({ kind: 'data', forecast: { kind: 'none' } });
   });
 
   it('chart is empty with fewer than 2 months', () => {
@@ -185,6 +208,8 @@ describe('buildCarView', () => {
     if (ys.kind !== 'scheduled' || ys.lead !== 'date') throw new Error('yaris sticker should be scheduled/date');
     expect(ys.dueDate).toBe('2026-11-20');
     expect(ys.atKm).toBe(90000);
+    // date passed with km still left: the chart must not promise a future service
+    expect(yaris.chart).toMatchObject({ kind: 'data', forecast: { kind: 'overdue' } });
     const fabia = buildCarView(byId('fabia'), now);
     expect(fabia.sticker.kind).toBe('empty');
     expect(fabia.worst).toBeNull();

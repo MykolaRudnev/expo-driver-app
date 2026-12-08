@@ -98,7 +98,7 @@ type StickerView =
 interface ItemView { id: string; name: string; status: ServiceStatus; when: string }  // "in 400 km" / "Nov 2026"
 
 type ChartView =
-  | { kind: 'data'; bars: { month: string; km: number }[]; avgKm: number; monthsToService: number | null }
+  | { kind: 'data'; bars: { month: string; km: number }[]; avgKm: number; forecast: { kind: 'none' } | { kind: 'overdue' } | { kind: 'inMonths'; months: number } }
   | { kind: 'empty' }                                            // < 2 months of history
 
 carView(car, now) → { sticker, items (sorted overdue → soon → ok, then by nearness), worst: ServiceStatus }

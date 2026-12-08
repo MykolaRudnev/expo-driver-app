@@ -5,6 +5,7 @@ import type {
   Due,
   ItemView,
   Localized,
+  ServiceForecast,
   ServiceStatus,
   StickerView,
   When,
@@ -83,13 +84,14 @@ export function buildCarView(car: Car, now: Date): CarView {
   );
 
   let sticker: StickerView = { kind: 'empty' };
-  let serviceKmLeft: number | null = null;
+  let forecast: ServiceForecast = { kind: 'none' };
   let serviceStatus: ServiceStatus | null = null;
   const contenders: { name: Localized; r: Remaining }[] = ranked.map(({ item, r }) => ({ name: item.name, r }));
   if (car.nextService !== null) {
     const r = remaining(car.nextService, car.odometerKm, avg, now);
-    serviceKmLeft = r.kmLeft;
     serviceStatus = r.status;
+    if (r.status === 'overdue') forecast = { kind: 'overdue' };
+    else if (Number.isFinite(r.effectiveDays)) forecast = { kind: 'inMonths', months: r.effectiveDays / DAYS_PER_MONTH };
     contenders.push({ name: car.nextService.label, r });
     const base = { kind: 'scheduled', label: car.nextService.label, status: r.status, atKm: car.nextService.km } as const;
     if (r.lead === 'km' && r.kmLeft !== null) {
@@ -109,7 +111,7 @@ export function buildCarView(car: Car, now: Date): CarView {
           kind: 'data',
           bars: car.monthlyKm,
           avgKm: avg,
-          monthsToService: serviceKmLeft === null || serviceKmLeft <= 0 ? null : serviceKmLeft / avg,
+          forecast,
         };
 
   const [top] = contenders.sort((a, b) => byUrgency(a.r, b.r));

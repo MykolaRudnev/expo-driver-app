@@ -79,12 +79,15 @@ export interface ItemView {
   when: When;
 }
 
+/** Chart conclusion: when the next service falls, by whichever limit (km at this pace, or date) comes first. */
+export type ServiceForecast = { kind: 'none' } | { kind: 'overdue' } | { kind: 'inMonths'; months: number };
+
 export type ChartView =
   | {
       kind: 'data';
       bars: MonthlyKm[];
       avgKm: number;
-      monthsToService: number | null;
+      forecast: ServiceForecast;
     }
   | { kind: 'empty' };
 

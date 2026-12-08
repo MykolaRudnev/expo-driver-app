@@ -19,12 +19,13 @@ describe('strings', () => {
   });
 
   it('serviceIn', () => {
-    expect(strings.pl.serviceIn(null)).toBe('Serwis jest już po terminie');
-    expect(strings.en.serviceIn(null)).toBe('Service is already overdue');
-    expect(strings.pl.serviceIn(2.4)).toBe('→ serwis za ~2 mies.');
-    expect(strings.en.serviceIn(2.4)).toBe('→ next service in ~2 mo.');
-    expect(strings.pl.serviceIn(0.3)).toBe('→ serwis za ~1 mies.');
-    expect(strings.en.serviceIn(0.3)).toBe('→ next service in ~1 mo.');
+    expect(strings.pl.serviceIn({ kind: 'overdue' })).toBe('Serwis jest już po terminie');
+    expect(strings.en.serviceIn({ kind: 'overdue' })).toBe('Service is already overdue');
+    expect(strings.pl.serviceIn({ kind: 'inMonths', months: 2.4 })).toBe('→ serwis za ~2 mies.');
+    expect(strings.en.serviceIn({ kind: 'inMonths', months: 2.4 })).toBe('→ next service in ~2 mo.');
+    expect(strings.pl.serviceIn({ kind: 'inMonths', months: 0.3 })).toBe('→ serwis za ~1 mies.');
+    expect(strings.en.serviceIn({ kind: 'inMonths', months: 0.3 })).toBe('→ next service in ~1 mo.');
+    expect(strings.en.serviceIn({ kind: 'none' })).toBe('');
   });
 
   it('chartSummary lists every month and the average', () => {

@@ -67,6 +67,15 @@ test('drawer opens with tip, image and chart, then closes', async ({ page }) => 
   await expect(page.getByText('NOTATKA MECHANIKA', { exact: true })).not.toBeInViewport();
 });
 
+test('chart conclusion agrees with an overdue sticker', async ({ page }) => {
+  // Yaris: service date has passed but km are still left — the chart must not promise a future service
+  await page.getByRole('radio', { name: 'Toyota Yaris Hybrid 2017' }).click();
+  await expect(page.getByText('SERWIS PO TERMINIE')).toBeVisible();
+  await noteButton(page).click();
+  await expect(page.getByText('Serwis jest już po terminie')).toBeVisible();
+  await expect(page.getByText(/serwis za ~/)).toHaveCount(0);
+});
+
 test('random tip differs between opens', async ({ page }) => {
   const btn = noteButton(page);
   await btn.click();
