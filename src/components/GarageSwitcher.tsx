@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import { fontFamily, fontSize, space, stroke, useColors } from '../theme';
 import type { Car } from '../types/garage';
+import { Tappable } from './Tappable';
 
 interface GarageSwitcherProps {
   cars: readonly Car[];
@@ -52,7 +53,7 @@ export function GarageSwitcher({ cars, selectedId, onSelect, position }: GarageS
       {cars.map((car, i) => {
         const selected = car.id === selectedId;
         return (
-          <Pressable
+          <Tappable
             key={car.id}
             role="radio"
             aria-checked={selected}
@@ -62,7 +63,7 @@ export function GarageSwitcher({ cars, selectedId, onSelect, position }: GarageS
             style={styles.tab}
           >
             <Text style={[styles.label, { color: selected ? c.onHeader : c.onHeaderMuted }]}>{car.name}</Text>
-          </Pressable>
+          </Tappable>
         );
       })}
       <Animated.View pointerEvents="none" style={[styles.indicator, { backgroundColor: c.accent }, indicatorStyle]} />

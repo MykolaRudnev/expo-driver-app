@@ -1,10 +1,11 @@
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { useCallback, useState, type RefObject } from 'react';
 import { useBackHandler } from '../hooks/useBackHandler';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { languageNames, useI18n } from '../i18n';
 import { fontFamily, fontSize, space, stroke, tracking, useColors } from '../theme';
 import type { Lang } from '../types/garage';
+import { Tappable } from './Tappable';
 
 const LANGS: readonly Lang[] = ['pl', 'en'];
 
@@ -38,7 +39,7 @@ export function SettingsSheet({ sheetRef }: SettingsSheetProps) {
           {LANGS.map((l) => {
             const selected = l === lang;
             return (
-              <Pressable
+              <Tappable
                 key={l}
                 role="radio"
                 aria-checked={selected}
@@ -49,7 +50,7 @@ export function SettingsSheet({ sheetRef }: SettingsSheetProps) {
                 <View style={[styles.radio, { borderColor: selected ? c.accent : c.line }]}>
                   {selected && <View style={[styles.radioDot, { backgroundColor: c.accent }]} />}
                 </View>
-              </Pressable>
+              </Tappable>
             );
           })}
         </View>

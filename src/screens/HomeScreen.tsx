@@ -1,6 +1,6 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { Easing, FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +17,7 @@ import { useGarage, type SwitchDirection } from '../hooks/useGarage';
 import { useMechanicNote } from '../hooks/useMechanicNote';
 import { useI18n } from '../i18n';
 import { carSwitch, drawerPeek, fontFamily, fontSize, size, space, useColors } from '../theme';
+import { Tappable } from '../components/Tappable';
 
 /** New car's content slides in from the side of the tab you tapped (or swiped toward). */
 function enteringFor(direction: SwitchDirection) {
@@ -41,7 +42,7 @@ export function HomeScreen() {
           <Text role="heading" style={[styles.wordmark, { color: c.onHeader }]}>
             <Text style={{ color: c.accent }}>Auto</Text>Fixer
           </Text>
-          <Pressable
+          <Tappable
             role="button"
             aria-label={t.settings}
             hitSlop={space.sm}
@@ -53,7 +54,7 @@ export function HomeScreen() {
               <Path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2" stroke={c.onHeader} strokeWidth={2} />
               <Path d="M13 3v6M7 9v6M15 15v6" stroke={c.accent} strokeWidth={2} />
             </Svg>
-          </Pressable>
+          </Tappable>
         </View>
         <GarageSwitcher cars={garage.cars} selectedId={garage.car.id} onSelect={garage.select} position={swipe.position} />
       </SafeAreaView>
