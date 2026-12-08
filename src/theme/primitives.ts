@@ -45,7 +45,7 @@ export const tracking = { label: 1 } as const;
 export const stroke = { bar: 4, indicator: 3 } as const;
 
 // Fixed control sizes. drawerPeek = what the drawer shows at rest (handle + CTA + gap), before safe area.
-export const size = { tapTarget: 44, cta: 56, drawerHandle: 24 } as const;
+export const size = { tapTarget: 44, cta: 56, drawerHandle: 24, chart: 120 } as const;
 export const drawerPeek = size.drawerHandle + size.cta + 12;
 export const scrimOpacity = 0.4;
 

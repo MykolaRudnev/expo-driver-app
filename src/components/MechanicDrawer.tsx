@@ -77,6 +77,17 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
     [onRise, onRest],
   );
 
+  // Safety net once the sheet settles: React state follows the real stop, so no path (fast taps,
+  // remounts) can leave the chevron/tip out of sync with where the sheet actually is.
+  const onChange = useCallback(
+    (index: number) => {
+      target.current = index;
+      if (index === PEEK) onRest();
+      else if (index > PEEK) onRise();
+    },
+    [onRise, onRest],
+  );
+
   const toPeek = useCallback(() => ref.current?.snapToIndex(PEEK), []);
   useBackHandler(note.kind === 'raised', toPeek);
 
@@ -96,6 +107,7 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
       enablePanDownToClose={false}
       animationConfigs={animationConfigs}
       onAnimate={onAnimate}
+      onChange={onChange}
       backdropComponent={Backdrop}
       backgroundStyle={[styles.sheet, { backgroundColor: c.surfaceRaised, borderTopColor: c.accent }]}
       handleIndicatorStyle={[styles.handle, { backgroundColor: c.line }]}

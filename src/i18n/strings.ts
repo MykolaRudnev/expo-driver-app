@@ -17,6 +17,11 @@ export interface Strings {
   avgPerMonth: (km: number) => string;
   notEnoughData: string;
   chartLabel: string;
+  /** conclusion under the chart; null months = service already overdue */
+  serviceIn: (months: number | null) => string;
+  average: string;
+  /** screen-reader summary of the bars */
+  chartSummary: (avg: number, bars: readonly { month: string; km: number }[]) => string;
   settings: string;
   language: string;
   close: string;
@@ -73,6 +78,10 @@ const pl: Strings = {
   avgPerMonth: (km) => `Jeździsz ~${formatKm(km)} km / mies.`,
   notEnoughData: 'Za mało danych o jeździe.',
   chartLabel: 'Kilometry przejechane w kolejnych miesiącach',
+  serviceIn: (m) => (m === null ? 'Serwis jest już po terminie' : `→ serwis za ~${Math.max(1, Math.round(m))} mies.`),
+  average: 'średnio',
+  chartSummary: (avg, bars) =>
+    `Średnio ${formatKm(avg)} km miesięcznie. ` + bars.map((b) => `${formatMonth(b.month, 'pl')} ${formatKm(b.km)} km`).join(', '),
   settings: 'Ustawienia',
   language: 'JĘZYK',
   close: 'Zamknij',
@@ -114,6 +123,10 @@ const en: Strings = {
   avgPerMonth: (km) => `You drive ~${formatKm(km)} km / month`,
   notEnoughData: 'Not enough driving data yet.',
   chartLabel: 'Kilometres driven per month',
+  serviceIn: (m) => (m === null ? 'Service is already overdue' : `→ next service in ~${Math.max(1, Math.round(m))} mo.`),
+  average: 'average',
+  chartSummary: (avg, bars) =>
+    `Average ${formatKm(avg)} km a month. ` + bars.map((b) => `${formatMonth(b.month, 'en')} ${formatKm(b.km)} km`).join(', '),
   settings: 'Settings',
   language: 'LANGUAGE',
   close: 'Close',
