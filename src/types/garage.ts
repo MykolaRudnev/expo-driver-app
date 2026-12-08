@@ -1,0 +1,96 @@
+/** Raw data as stored in src/data/*.json. Status is never stored — see logic/service.ts. */
+
+export type Lang = 'pl' | 'en';
+
+/** User-facing text from data, in every supported language. */
+export type Localized = Record<Lang, string>;
+
+export interface Due {
+  km: number | null;
+  /** ISO date, e.g. "2027-02-14" */
+  date: string | null;
+}
+
+export interface ServiceItem {
+  id: string;
+  name: Localized;
+  due: Due;
+}
+
+export interface NextService extends Due {
+  label: Localized;
+}
+
+export interface MonthlyKm {
+  /** "2026-07" */
+  month: string;
+  km: number;
+}
+
+export interface Car {
+  id: string;
+  name: string;
+  model: string;
+  /** body style for the illustration, e.g. "estate"; unknown shapes fall back to a generic car */
+  shape: string;
+  odometerKm: number;
+  /** null = no service on record (empty state) */
+  nextService: NextService | null;
+  items: ServiceItem[];
+  /** oldest → newest */
+  monthlyKm: MonthlyKm[];
+}
+
+export interface Tip {
+  id: string;
+  text: Localized;
+}
+
+// ---- Derived view models (built by logic/service.ts) ----
+
+export type ServiceStatus = 'ok' | 'soon' | 'overdue';
+
+export type StickerView =
+  | {
+      kind: 'scheduled';
+      label: Localized;
+      lead: 'km' | 'date';
+      kmLeft: number | null;
+      dueDate: string | null;
+      atKm: number | null;
+      status: ServiceStatus;
+    }
+  | { kind: 'empty' };
+
+/** Language-agnostic description of a deadline; views turn it into text. */
+export type When =
+  | { kind: 'inKm'; km: number }
+  | { kind: 'overKm'; km: number }
+  | { kind: 'by'; date: string }
+  | { kind: 'since'; date: string }
+  | { kind: 'none' };
+
+export interface ItemView {
+  id: string;
+  name: Localized;
+  status: ServiceStatus;
+  when: When;
+}
+
+export type ChartView =
+  | {
+      kind: 'data';
+      bars: MonthlyKm[];
+      avgKm: number;
+      monthsToService: number | null;
+    }
+  | { kind: 'empty' };
+
+export interface CarView {
+  sticker: StickerView;
+  items: ItemView[];
+  worst: ServiceStatus | null;
+  /** the single most urgent thing (service or item) — drives the status line */
+  attention: { name: Localized; status: ServiceStatus } | null;
+  chart: ChartView;
+}

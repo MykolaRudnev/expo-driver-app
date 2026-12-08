@@ -1,0 +1,88 @@
+{
+  "tips": [
+    {
+      "id": "t1",
+      "text": {
+        "pl": "Poniżej 7 °C opony letnie twardnieją i tracą przyczepność. Zimówki warto założyć przed pierwszym przymrozkiem, nie po nim.",
+        "en": "Below 7 °C summer tyres harden and lose grip. Winter tyres are worth it before the first frost, not after."
+      }
+    },
+    {
+      "id": "t2",
+      "text": {
+        "pl": "Pisk przy hamowaniu to czujnik zużycia klocków. Klocki teraz są tanie, tarcze później już nie.",
+        "en": "A squeal when braking is the wear indicator talking. It's cheap to change pads now and expensive to change discs later."
+      }
+    },
+    {
+      "id": "t3",
+      "text": {
+        "pl": "Ciśnienie w oponach sprawdzaj na zimno, raz w miesiącu. Za niskie zwiększa spalanie i najpierw ściera krawędzie.",
+        "en": "Check tyre pressure cold, once a month. Underinflated tyres cost you fuel and wear the edges first."
+      }
+    },
+    {
+      "id": "t4",
+      "text": {
+        "pl": "Krótkie trasy po mieście nie pozwalają olejowi się nagrzać. Jeśli tak wygląda Twój tydzień, nie przeciągaj wymiany.",
+        "en": "Short city trips never let the oil reach temperature. If that's your week, don't stretch the service interval."
+      }
+    },
+    {
+      "id": "t5",
+      "text": {
+        "pl": "Płyn hamulcowy chłonie wodę z powietrza. Wymieniaj go co dwa lata, niezależnie od przebiegu.",
+        "en": "Brake fluid absorbs water from the air. Every two years, regardless of mileage."
+      }
+    },
+    {
+      "id": "t6",
+      "text": {
+        "pl": "Wycieraczki, które smużą, są już do wymiany. Zmień je jesienią, zanim przyjdzie deszcz.",
+        "en": "Wipers that smear are already done. Swap them in autumn, before you need them in the rain."
+      }
+    },
+    {
+      "id": "t7",
+      "text": {
+        "pl": "Kontrolka, która pojawia się i znika, też coś znaczy. Zapisz, kiedy się świeci — to ułatwia diagnozę.",
+        "en": "A dashboard light that comes and goes still means something. Write down when it shows up; it helps the diagnosis."
+      }
+    },
+    {
+      "id": "t8",
+      "text": {
+        "pl": "Zimne poranki są ciężkie dla zmęczonego akumulatora. Jeśli silnik kręci powoli, sprawdź go, zanim Cię zostawi.",
+        "en": "Cold mornings are hard on a tired battery. If the engine cranks slowly, get it tested before it leaves you stranded."
+      }
+    },
+    {
+      "id": "t9",
+      "text": {
+        "pl": "Rotacja opon co 10 000 km wyrównuje zużycie. W aucie z napędem na przód przednie opony zużywają się około dwa razy szybciej.",
+        "en": "Rotating tyres every 10 000 km evens out wear. Front tyres on a front-wheel drive wear about twice as fast."
+      }
+    },
+    {
+      "id": "t10",
+      "text": {
+        "pl": "Płyn chłodniczy jest tani, przegrzany silnik już nie. Zerknij na zbiorniczek, gdy sprawdzasz olej.",
+        "en": "Coolant is cheap; an overheated engine isn't. Peek at the reservoir when you check the oil."
+      }
+    },
+    {
+      "id": "t11",
+      "text": {
+        "pl": "Jeśli auto ściąga na prostej, to zwykle geometria. Przy okazji po cichu zjada jedną oponę.",
+        "en": "A pull to one side on a straight road usually means alignment. It also quietly eats one tyre."
+      }
+    },
+    {
+      "id": "t12",
+      "text": {
+        "pl": "Ostatnią fakturę z serwisu trzymaj w schowku. Każdy mechanik zapyta o nią najpierw.",
+        "en": "Keep the last service invoice in the glovebox. It's the first thing any mechanic will ask for."
+      }
+    }
+  ]
+}

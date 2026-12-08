@@ -1,0 +1,182 @@
+{
+  "cars": [
+    {
+      "id": "octavia",
+      "name": "Octavia",
+      "model": "Škoda Octavia Combi 2019",
+      "shape": "estate",
+      "odometerKm": 125660,
+      "nextService": {
+        "label": {
+          "pl": "Wymiana oleju i filtra",
+          "en": "Oil + filter"
+        },
+        "km": 128000,
+        "date": "2027-02-14"
+      },
+      "items": [
+        {
+          "id": "brake-pads",
+          "name": {
+            "pl": "Klocki hamulcowe (przód)",
+            "en": "Front brake pads"
+          },
+          "due": {
+            "km": 126060,
+            "date": null
+          }
+        },
+        {
+          "id": "inspection",
+          "name": {
+            "pl": "Przegląd techniczny",
+            "en": "Technical inspection"
+          },
+          "due": {
+            "km": null,
+            "date": "2027-03-20"
+          }
+        },
+        {
+          "id": "tyre-rotation",
+          "name": {
+            "pl": "Rotacja opon",
+            "en": "Tyre rotation"
+          },
+          "due": {
+            "km": 130000,
+            "date": "2027-04-01"
+          }
+        }
+      ],
+      "monthlyKm": [
+        {
+          "month": "2026-07",
+          "km": 1420
+        },
+        {
+          "month": "2026-08",
+          "km": 1610
+        },
+        {
+          "month": "2026-09",
+          "km": 980
+        },
+        {
+          "month": "2026-10",
+          "km": 1050
+        },
+        {
+          "month": "2026-11",
+          "km": 890
+        },
+        {
+          "month": "2026-12",
+          "km": 950
+        }
+      ]
+    },
+    {
+      "id": "yaris",
+      "name": "Yaris",
+      "model": "Toyota Yaris Hybrid 2017",
+      "shape": "compact",
+      "odometerKm": 88420,
+      "nextService": {
+        "label": {
+          "pl": "Przegląd roczny",
+          "en": "Annual service"
+        },
+        "km": 90000,
+        "date": "2026-11-20"
+      },
+      "items": [
+        {
+          "id": "inspection",
+          "name": {
+            "pl": "Przegląd techniczny",
+            "en": "Technical inspection"
+          },
+          "due": {
+            "km": null,
+            "date": "2026-12-01"
+          }
+        },
+        {
+          "id": "brake-fluid",
+          "name": {
+            "pl": "Płyn hamulcowy",
+            "en": "Brake fluid"
+          },
+          "due": {
+            "km": null,
+            "date": "2027-01-05"
+          }
+        },
+        {
+          "id": "wipers",
+          "name": {
+            "pl": "Pióra wycieraczek",
+            "en": "Wiper blades"
+          },
+          "due": {
+            "km": 89000,
+            "date": null
+          }
+        },
+        {
+          "id": "battery",
+          "name": {
+            "pl": "Kontrola akumulatora 12 V",
+            "en": "12 V battery check"
+          },
+          "due": {
+            "km": null,
+            "date": "2027-06-01"
+          }
+        }
+      ],
+      "monthlyKm": [
+        {
+          "month": "2026-07",
+          "km": 640
+        },
+        {
+          "month": "2026-08",
+          "km": 910
+        },
+        {
+          "month": "2026-09",
+          "km": 580
+        },
+        {
+          "month": "2026-10",
+          "km": 620
+        },
+        {
+          "month": "2026-11",
+          "km": 700
+        },
+        {
+          "month": "2026-12",
+          "km": 610
+        }
+      ]
+    },
+    {
+      "id": "fabia",
+      "name": "Fabia",
+      "model": "Škoda Fabia 2026",
+      "shape": "hatchback",
+      "odometerKm": 42,
+      "nextService": null,
+      "items": [],
+      "monthlyKm": [
+        {
+          "month": "2026-12",
+          "km": 42
+        }
+      ]
+    }
+  ]
+}

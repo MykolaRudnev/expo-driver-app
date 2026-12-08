@@ -39,13 +39,15 @@ into the README "What I'd do next", not into rushed code.
 - **Tokens in layers** (`src/theme`): primitives (raw ramps, sizes) → semantic
   (`surface`, `surfaceRaised`, `textPrimary`, `textMuted`, `accent`, `success`, `warning`, `danger`, …).
   Components use **semantic tokens only**; dark mode = value swap. No magic numbers in components.
-- Color: one accent (max two), tinted neutrals (no pure #000/#fff), status never by color alone,
-  body text contrast ≥ 4.5:1, large text / UI ≥ 3:1.
-- Type: display + body pairing, max 3 families, ratio ~1.25 scale, max ~5 sizes per screen,
-  hierarchy via weight/color, **tabular numerals** for metrics.
+- Color: **brand palette from pl.autofixer.com** — orange #EA580C accent, navy #1B2431 text,
+  **white app background** (user decision; no tinted "paper"), #F0F4F8 / #FFF4EB secondary surfaces.
+  Status never by color alone; body text contrast ≥ 4.5:1, large text / UI ≥ 3:1
+  (white on brand orange is 3.6:1 → only large/bold text on orange).
+- Type: **Montserrat only** (autofixer brand face; user decision), ratio ~1.25 scale,
+  max ~5 sizes per screen, hierarchy via weight/color, **tabular numerals** for metrics.
 - Spacing: 4pt scale (4, 8, 12, 16, 24, 40, 64), use `gap`, vary rhythm.
-  Depth from surfaces/weight, max one soft shadow, no card-in-card,
-  concentric radii (inner = outer − padding). Touch targets ≥ 44 pt, safe areas, font scaling.
+  Depth from surfaces/weight, **no shadows**, no card-in-card,
+  **no border radius anywhere** — square, minimal UI (user decision). Touch targets ≥ 44 pt, safe areas, font scaling.
 
 ## 4. Motion & haptics rules
 
