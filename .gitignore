@@ -1,0 +1,36 @@
+# deps
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# native (prebuild output)
+/ios
+/android
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Metro
+.metro-health-check*
+
+# debug / env
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+.env*.local
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# Claude local settings
+.claude/settings.local.json
