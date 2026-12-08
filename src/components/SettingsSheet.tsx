@@ -1,7 +1,7 @@
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
 import { useCallback, useState, type RefObject } from 'react';
-import { useBackHandler } from '../hooks/useBackHandler';
 import { StyleSheet, Text, View } from 'react-native';
+import { useBackHandler } from '../hooks/useBackHandler';
 import { languageNames, useI18n } from '../i18n';
 import { fontFamily, fontSize, size, space, stroke, tracking, useColors } from '../theme';
 import type { Lang } from '../types/garage';

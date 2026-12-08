@@ -12,12 +12,12 @@ import { MechanicDrawer } from '../components/MechanicDrawer';
 import { ServiceSticker } from '../components/ServiceSticker';
 import { SettingsSheet } from '../components/SettingsSheet';
 import { StatusLine } from '../components/StatusLine';
+import { Tappable } from '../components/Tappable';
 import { useCarSwipe } from '../hooks/useCarSwipe';
 import { useGarage, type SwitchDirection } from '../hooks/useGarage';
 import { useMechanicNote } from '../hooks/useMechanicNote';
 import { useI18n } from '../i18n';
 import { carSwitch, drawerPeek, fontFamily, fontSize, size, space, useColors } from '../theme';
-import { Tappable } from '../components/Tappable';
 
 /** New car's content slides in from the side of the tab you tapped (or swiped toward). */
 function enteringFor(direction: SwitchDirection) {
@@ -32,7 +32,6 @@ export function HomeScreen() {
   const mechanic = useMechanicNote();
   const swipe = useCarSwipe(garage.index, garage.cars.length, garage.selectIndex);
   const settingsRef = useRef<BottomSheetModal>(null);
-
   const insets = useSafeAreaInsets();
 
   return (
