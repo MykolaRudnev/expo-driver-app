@@ -42,3 +42,8 @@ test-results/
 
 # presentation build output (the audio is already inside presentation*.mp4)
 media/voiceover*.mp3
+
+# other AI tools, local only
+.agents/
+.codex/
+AGENTS.md

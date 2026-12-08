@@ -130,7 +130,7 @@ describe('buildCarView', () => {
     const view = buildCarView(car({ nextService: { label: loc('Oil'), km: 12_000, date: null } }), now);
     expect(view.sticker).toEqual({ kind: 'scheduled', label: loc('Oil'), lead: 'km', kmLeft: 2000, dueDate: null, atKm: 12_000, status: 'ok' });
     expect(view.worst).toBe('ok');
-    expect(view.chart).toEqual({ kind: 'data', bars: twoMonths, avgKm: 1000, forecast: { kind: 'inMonths', months: 2000 / (1000 / 30.44) / 30.44 } });
+    expect(view.chart).toEqual({ kind: 'data', bars: twoMonths, avgKm: 1000, forecast: { kind: 'inMonths', months: expect.closeTo(2, 5) } });
   });
 
   it('worst includes the next service', () => {

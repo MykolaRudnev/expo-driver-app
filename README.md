@@ -1,7 +1,63 @@
-# Autofixer
+# Prototyp aplikacji dla kierowcy
 
-## Demo
+Ekran główny aplikacji serwisowej z perspektywy kierowcy: od razu widać, czy z autem jest coś nie tak,
+kiedy następny serwis i co nadchodzi. Dane są lokalne (`src/data/*.json`), bez backendu i logowania.
+Na dole stoi szuflada „Notatka mechanika”: losowa porada (nigdy ta sama dwa razy z rzędu),
+rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.
 
-[Watch the Android demo](media/demo.mp4) to see car switching, the mechanic’s note and the mileage chart. Haptics can be felt on a device and aren’t visible in the recording.
+Stos: Expo + React Native + TypeScript, Reanimated, Gesture Handler, @gorhom/bottom-sheet,
+expo-haptics, react-native-svg.
 
-**Bonus:** [Presentation video with Polish voiceover (ElevenLabs)](media/presentation.mp4), narrated in my own voice cloned in ElevenLabs (`media/presentation_michal.mp4` is the same film with a stock Polish narrator), made separately with Codex, Cursor and Grok Bot, outside the 2h scope.
+## Uruchomienie (emulator Androida)
+
+Wymagania: Node.js 20+, Android Studio z emulatorem (testowane na `Pixel_8_API_35`).
+
+```bash
+npm install
+npx expo start
+```
+
+Przy uruchomionym emulatorze naciśnij `a`: Expo zainstaluje Expo Go i otworzy aplikację.
+Jeśli port 8081 jest zajęty, użyj `npx expo start --port 8082`.
+
+## Testy
+
+```bash
+npm run typecheck   # tsc --noEmit
+npm test            # testy jednostkowe: jest-expo + Testing Library (116)
+npm run test:e2e    # Playwright na buildzie web (9), wymaga zainstalowanego Google Chrome
+```
+
+E2E sprawdza główny przepływ w przeglądarce: ekran z danymi, zmianę auta (tap i swipe),
+otwieranie i zamykanie szuflady z poradą, rysunkiem i wykresem oraz zmianę języka.
+Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
+
+## Decyzje
+
+- **Szuflada inline z peekiem zamiast modala.** BottomSheet jest stale widoczny jako pasek (peek → połowa → prawie cały ekran), więc nie zasłania ekranu głównego i nie trzeba go „zamykać”.
+- **Swipe między autami na treści, nie od krawędzi.** Krawędzie ekranu należą do systemowego gestu wstecz na Androidzie, więc gest startuje dopiero 24 pt od brzegu i działa tylko poziomo, żeby nie gryzł się z przewijaniem i szufladą.
+- **Haptyka na zmianie snap pointu.** Lekki impuls, gdy szuflada rusza w górę z peeka, miękki przy powrocie, a przy zmianie auta selekcja (lub ostrzeżenie dla auta po terminie). Wszystkie zdarzenia są w jednej mapie (`src/logic/haptics.ts`).
+- **Lepiej mniej, a dopracowane.** Jeden ekran, jedna szuflada, jedna interakcja. Zamiast dokładać funkcje dopracowałem stany (pusty, wkrótce, po terminie), dostępność i tryb ograniczonego ruchu.
+
+## Workflow z AI
+
+- **Opus planuje i decyduje:** projekt, architektura, ruch i haptyka, przegląd kodu. Praca szła etapami (projekt → logika → szkielet → UI), z moją akceptacją po każdym i sprawdzeniem na emulatorze.
+- **Subagenci Sonnet** robili lżejszą pracę: `test-writer` (testy jednostkowe), `e2e-runner` (Playwright), `quick-fixer` (drobne poprawki), reviewerzy React i TypeScript. Opus przeglądał ich wynik przed każdym commitem.
+- **Audyt i review Ponytail** na końcu. Znalazły realny błąd: wykres obiecywał serwis „za ~2 mies.” przy naklejce „po terminie”. Poprawka ma testy jednostkowe i E2E.
+- **Czas:** około 1 h aktywnej pracy agenta (policzone z transkryptu sesji). Zegarowo od pierwszego do ostatniego commita minęło około 6,5 h, razem z moimi przeglądami na emulatorze, czekaniem na decyzje i pracą nad prezentacją.
+
+## Wideo
+
+- [Demo na Androidzie](media/demo.mp4): zmiana auta, szuflada z poradą i wykres. Haptyki nie słychać na nagraniu.
+- [Prezentacja z polskim lektorem](media/presentation.mp4): zrobiłem ją sam, poza limitem 2 h, z pomocą Codex, Cursor i Grok Bot. Lektor to mój własny głos sklonowany w ElevenLabs.
+
+## Co dalej
+
+- Duże czcionki systemowe: układ nie był testowany przy maksymalnym skalowaniu tekstu.
+- Granica błędów (error boundary) dla pustego garażu: dziś pusty `garage.json` zatrzymuje aplikację wyjątkiem.
+- Spójny styl rysunków aut: trzy rysunki CC0 mają trzy różne style (szkic, ilustracja, kontur).
+- Pozostałe punkty pominięte w review:
+  - zapamiętywanie wybranego języka;
+  - odświeżanie „dzisiejszej” daty po powrocie aplikacji z tła;
+  - E2E dla swipe'a od krawędzi i szybkiego rzutu;
+  - na webie tap w pasek otwiera szufladę wyżej niż do połowy.
