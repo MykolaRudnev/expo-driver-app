@@ -13,6 +13,9 @@ interface Garage {
   view: CarView;
   direction: SwitchDirection;
   select: (id: string) => void;
+  /** Swipe path: same as tapping that tab (state, direction, haptic). */
+  selectIndex: (index: number) => void;
+  index: number;
 }
 
 export function useGarage(now: Date = new Date()): Garage {
@@ -35,5 +38,11 @@ export function useGarage(now: Date = new Date()): Garage {
     haptic(buildCarView(next, now).worst === 'overdue' ? 'carSelectOverdue' : 'carSelect');
   };
 
-  return { cars, car, view, direction: selection.direction, select };
+  const selectIndex = (index: number): void => {
+    const target = cars[index];
+    if (target !== undefined) select(target.id);
+  };
+
+  const index = Math.max(0, cars.findIndex((c) => c.id === car.id));
+  return { cars, car, view, direction: selection.direction, select, selectIndex, index };
 }

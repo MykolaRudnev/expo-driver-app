@@ -1,7 +1,8 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
+import { GestureDetector } from 'react-native-gesture-handler';
+import Animated, { Easing, FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { CarHero } from '../components/CarHero';
@@ -11,15 +12,16 @@ import { MechanicDrawer } from '../components/MechanicDrawer';
 import { ServiceSticker } from '../components/ServiceSticker';
 import { SettingsSheet } from '../components/SettingsSheet';
 import { StatusLine } from '../components/StatusLine';
+import { useCarSwipe } from '../hooks/useCarSwipe';
 import { useGarage, type SwitchDirection } from '../hooks/useGarage';
 import { useMechanicNote } from '../hooks/useMechanicNote';
 import { useI18n } from '../i18n';
-import { drawerPeek, duration, fontFamily, fontSize, size, space, useColors } from '../theme';
+import { carSwitch, drawerPeek, fontFamily, fontSize, size, space, useColors } from '../theme';
 
-/** New car's content slides in from the side of the tab you tapped. */
+/** New car's content slides in from the side of the tab you tapped (or swiped toward). */
 function enteringFor(direction: SwitchDirection) {
   if (direction === 0) return undefined;
-  return (direction > 0 ? FadeInRight : FadeInLeft).duration(duration.enter);
+  return (direction > 0 ? FadeInRight : FadeInLeft).duration(carSwitch.enter).easing(Easing.out(Easing.cubic));
 }
 
 export function HomeScreen() {
@@ -27,6 +29,7 @@ export function HomeScreen() {
   const { t } = useI18n();
   const garage = useGarage();
   const mechanic = useMechanicNote();
+  const swipe = useCarSwipe(garage.index, garage.cars.length, garage.selectIndex);
   const settingsRef = useRef<BottomSheetModal>(null);
 
   const insets = useSafeAreaInsets();
@@ -52,17 +55,22 @@ export function HomeScreen() {
             </Svg>
           </Pressable>
         </View>
-        <GarageSwitcher cars={garage.cars} selectedId={garage.car.id} onSelect={garage.select} />
+        <GarageSwitcher cars={garage.cars} selectedId={garage.car.id} onSelect={garage.select} position={swipe.position} />
       </SafeAreaView>
 
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: drawerPeek + insets.bottom + space.xl }]}>
-        <Animated.View key={garage.car.id} entering={enteringFor(garage.direction)} style={styles.carContent}>
-          <CarHero car={garage.car} />
-          <StatusLine attention={garage.view.attention} />
-          <ServiceSticker sticker={garage.view.sticker} />
-          <ComingUpList items={garage.view.items} />
-        </Animated.View>
-      </ScrollView>
+      {/* swipe left/right anywhere on the car content (not the screen edges) to change car */}
+      <GestureDetector gesture={swipe.gesture}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: drawerPeek + insets.bottom + space.xl }]}>
+          <Animated.View style={swipe.contentStyle}>
+            <Animated.View key={garage.car.id} entering={enteringFor(garage.direction)} style={styles.carContent}>
+              <CarHero car={garage.car} />
+              <StatusLine attention={garage.view.attention} />
+              <ServiceSticker sticker={garage.view.sticker} />
+              <ComingUpList items={garage.view.items} />
+            </Animated.View>
+          </Animated.View>
+        </ScrollView>
+      </GestureDetector>
 
       <MechanicDrawer
         note={mechanic.note}

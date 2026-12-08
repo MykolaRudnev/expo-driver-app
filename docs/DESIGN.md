@@ -100,6 +100,26 @@ Empty car (Fabia): "No service history yet", dashed hairline box, list hidden.
   rows stagger in at 60 ms. Reduced motion: Reanimated skips layout animations.
 - Android back button closes an open sheet instead of leaving the app.
 
+## Revision 5 — swipe between cars (one-handed)
+
+- Swipe left/right anywhere on the car content to change car — same result as tapping the tab,
+  without reaching for the header. Swipe left → next car, right → previous.
+- **Not from the screen edge**: the outer 24 pt on both sides are excluded (Android's system back
+  gesture lives there).
+- **Horizontal only**: activates after 16 pt sideways, cancels after 12 pt vertical first, so
+  vertical scrolling and the drawer's vertical drag never fight it.
+- **Follows the finger**: content shifts with the drag (×0.35, ×0.12 rubber band past the first /
+  last car) and the orange tab underline travels toward the neighbour tab in real time.
+- **Commit**: ≥ 64 pt travel or a fling ≥ 600 pt/s in the same direction. Otherwise content and
+  underline spring back. On commit the new car enters from the swipe side (same transition as tabs).
+- **Haptic**: same as tapping a tab — selection, or warning when the new car has something overdue.
+- Reduced motion: no content follow; the underline still tracks (it's position, not decoration).
+- **Tempo (user review)**: the car switch was too fast and read as a flash. It now runs at half
+  speed: content enters over 480 ms with ease-out cubic, rows stagger 120 ms, the tab underline
+  uses `spring.tab` (stiffness 45, damping 9: half the frequency of before, same damping ratio).
+  This deliberately exceeds the generic ≤ 500 ms stagger budget: it's the screen's one
+  orchestrated moment.
+
 ## Drawer — "Mechanic's note" (revision 4: persistent, three stops)
 
 The drawer is **always on screen** — a non-modal sheet docked at the bottom, never dismissed.

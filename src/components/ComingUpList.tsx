@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn } from 'react-native-reanimated';
 import { useI18n } from '../i18n';
-import { duration, fontFamily, fontSize, space, tracking, useColors } from '../theme';
+import { carSwitch, fontFamily, fontSize, space, tracking, useColors } from '../theme';
 import type { ItemView } from '../types/garage';
 import { StatusIcon } from './StatusIcon';
 
@@ -19,7 +19,7 @@ export function ComingUpList({ items }: ComingUpListProps) {
       {items.map((item, i) => (
         <Animated.View
           key={item.id}
-          entering={FadeIn.delay(i * duration.stagger).duration(duration.enter)}
+          entering={FadeIn.delay(i * carSwitch.stagger).duration(carSwitch.enter).easing(Easing.out(Easing.cubic))}
           accessible
           aria-label={`${item.name[lang]}, ${t.statusWord[item.status]}, ${t.when(item.when)}`}
           style={[styles.row, { borderBottomColor: c.line }]}

@@ -51,7 +51,13 @@ export const scrimOpacity = 0.4;
 
 export const duration = { press: 120, enter: 240, exit: 160, stagger: 60, reducedFade: 200 } as const;
 
+// Car switch is the screen's one orchestrated moment: half the speed of a normal entry so it
+// reads as a calm slide, not a flash (user decision; overrides the ≤ 500 ms stagger budget).
+export const carSwitch = { enter: 480, stagger: 120 } as const;
+
 export const spring = {
+  // half the natural frequency of `digit` (stiffness ÷ 4) with the same damping ratio (~0.67)
+  tab: { damping: 9, stiffness: 45, mass: 1 },
   drawer: { damping: 22, stiffness: 220, mass: 1 },
   digit: { damping: 18, stiffness: 180, mass: 1 },
 } as const;

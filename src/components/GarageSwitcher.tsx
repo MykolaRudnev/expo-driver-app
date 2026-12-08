@@ -1,13 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
-import { fontFamily, fontSize, space, spring, stroke, useColors } from '../theme';
+import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
+import { fontFamily, fontSize, space, stroke, useColors } from '../theme';
 import type { Car } from '../types/garage';
 
 interface GarageSwitcherProps {
   cars: readonly Car[];
   selectedId: string;
   onSelect: (id: string) => void;
+  /**
+   * Fractional tab index driving the underline: springs to the selected tab on tap, and follows
+   * the finger (index ± drag progress) during a content swipe. Owned by the screen.
+   */
+  position: SharedValue<number>;
 }
 
 interface TabLayout {
@@ -19,39 +24,32 @@ interface TabLayout {
 const BASE_WIDTH = 100;
 
 /** Tabs inside the navy header, like the site's category nav. The orange underline slides between tabs. */
-export function GarageSwitcher({ cars, selectedId, onSelect }: GarageSwitcherProps) {
+export function GarageSwitcher({ cars, selectedId, onSelect, position }: GarageSwitcherProps) {
   const c = useColors();
-  const reducedMotion = useReducedMotion();
-  const [layouts, setLayouts] = useState<Record<string, TabLayout>>({});
-  const x = useSharedValue(0);
-  const scale = useSharedValue(0);
+  const [layouts, setLayouts] = useState<readonly TabLayout[]>([]);
+  // filter() (unlike every()) counts holes, so the underline waits until every tab has measured
+  const ready = layouts.filter(Boolean).length === cars.length;
 
-  useEffect(() => {
-    const target = layouts[selectedId];
-    if (target === undefined) return;
-    const toScale = target.width / BASE_WIDTH;
-    const first = scale.value === 0;
-    if (reducedMotion || first) {
-      x.value = target.x;
-      scale.value = toScale;
-    } else {
-      x.value = withSpring(target.x, spring.digit);
-      scale.value = withSpring(toScale, spring.digit);
-    }
-  }, [selectedId, layouts, reducedMotion, x, scale]);
+  const indicatorStyle = useAnimatedStyle(() => {
+    if (!ready) return { opacity: 0 };
+    const indices = layouts.map((_, i) => i);
+    const x = interpolate(position.value, indices, layouts.map((l) => l.x), 'clamp');
+    const w = interpolate(position.value, indices, layouts.map((l) => l.width), 'clamp');
+    return { opacity: 1, transform: [{ translateX: x }, { scaleX: w / BASE_WIDTH }] };
+  });
 
-  const indicatorStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: x.value }, { scaleX: scale.value }],
-  }));
-
-  const onTabLayout = (id: string) => (e: LayoutChangeEvent) => {
-    const { x: tabX, width } = e.nativeEvent.layout;
-    setLayouts((prev) => ({ ...prev, [id]: { x: tabX, width } }));
+  const onTabLayout = (i: number) => (e: LayoutChangeEvent) => {
+    const { x, width } = e.nativeEvent.layout;
+    setLayouts((prev) => {
+      const next = [...prev];
+      next[i] = { x, width };
+      return next;
+    });
   };
 
   return (
     <View role="radiogroup" style={styles.row}>
-      {cars.map((car) => {
+      {cars.map((car, i) => {
         const selected = car.id === selectedId;
         return (
           <Pressable
@@ -60,7 +58,7 @@ export function GarageSwitcher({ cars, selectedId, onSelect }: GarageSwitcherPro
             aria-checked={selected}
             aria-label={car.model}
             onPress={() => onSelect(car.id)}
-            onLayout={onTabLayout(car.id)}
+            onLayout={onTabLayout(i)}
             style={styles.tab}
           >
             <Text style={[styles.label, { color: selected ? c.onHeader : c.onHeaderMuted }]}>{car.name}</Text>

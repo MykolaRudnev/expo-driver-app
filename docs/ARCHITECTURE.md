@@ -11,8 +11,8 @@ src/
   data/       garage.json · tips.json · index.ts (the only importer of JSON)
   assets/     cars/*.ts — CC0 SVG strings + README (sources, licence)
   i18n/       strings.ts (pl, en) · index.tsx (I18nProvider, useI18n)
-  logic/      service.ts (pure derivations) · pickTip.ts · haptics.ts (event → expo-haptics)
-  hooks/      useGarage.ts · useMechanicNote.ts · useBackHandler.ts
+  logic/      service.ts (pure derivations) · pickTip.ts · swipe.ts (worklet maths) · haptics.ts
+  hooks/      useGarage.ts · useCarSwipe.ts · useMechanicNote.ts · useBackHandler.ts
   components/ GarageSwitcher · CarHero → CarIllustration · StatusLine · ServiceSticker
               · ComingUpList · StatusIcon · MechanicDrawer → KmChart · SettingsSheet
   screens/    HomeScreen.tsx
@@ -140,12 +140,31 @@ is derived during render — no effects, no duplicated state.
   (SettingsSheet uses the same hook to dismiss).
 - `resting` keeps `lastTip`, so the content doesn't vanish while the sheet slides down; a new
   tip re-keys the block and re-runs the staggered entry.
+- `enableDynamicSizing={false}` + `animateOnMount={false}`: with fixed stops, dynamic sizing
+  re-snapped on every content change and the spring's overshoot above peek made the backdrop
+  briefly touchable (it swallowed swipes for ~500 ms after load and after each car change —
+  found by the E2E agent).
 - Safe-area bottom inset is padding of the peek row (part of the peek snap point), so nothing
   below the bar peeks out at rest.
 
+## Swipe between cars (revision 5)
+
+- `useCarSwipe(index, count, selectIndex)` owns two shared values: `position` (fractional tab
+  index, drives the GarageSwitcher underline) and `dragX` (content offset).
+- RNGH 3 `usePanGesture` on a `GestureDetector` around the content ScrollView:
+  `activeOffsetX [-16, 16]`, `failOffsetY [-12, 12]`, `hitSlop { left: -24, right: -24 }`.
+- `onUpdate` (UI thread): `dragX = dragOffset(...)`, `position = index + dragProgress(...)`.
+- `onDeactivate` (UI thread): `swipeTarget(...)`; same index → spring both back; new index →
+  `dragX = 0` and `scheduleOnRN(selectIndex, target)`.
+- `selectIndex` → `select(id)`: the tab path, so state, direction (enter side) and haptic are identical.
+- `useEffect([index])`: `position` springs to the selected index — from wherever the finger left it,
+  so tap and swipe end in the same motion.
+- The maths (`swipeTarget`, `dragProgress`, `dragOffset`) are pure worklets in `logic/swipe.ts`,
+  unit-tested without a gesture runtime.
+
 ## Interactions
 
-1. **Switch car** — `select(id)`: set id + direction; haptic `selection`, or `warning` if the new
+1. **Switch car** — tap a tab or swipe the content; both end in `select(id)`: set id + direction; haptic `selection`, or `warning` if the new
    car has something overdue. Underline slides, content enters from the tapped side, rows stagger.
    Same car tapped again → nothing.
 2. **Raise the drawer** — drag the bar up or tap it. `onAnimate(0 → n)` → new tip, haptic light,

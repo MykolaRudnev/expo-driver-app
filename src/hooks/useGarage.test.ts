@@ -41,4 +41,49 @@ describe('useGarage', () => {
     expect(Haptics.selectionAsync).not.toHaveBeenCalled();
     expect(Haptics.notificationAsync).not.toHaveBeenCalled();
   });
+
+  describe('index / selectIndex', () => {
+    it('index is 0 initially', async () => {
+      const { result } = await renderHook(() => useGarage(now));
+      expect(result.current.index).toBe(0);
+    });
+
+    it('selectIndex(1) selects the overdue car with a Warning haptic once', async () => {
+      const { result } = await renderHook(() => useGarage(now));
+      await act(async () => result.current.selectIndex(1));
+      expect(result.current.car.id).toBe('yaris');
+      expect(result.current.index).toBe(1);
+      expect(result.current.direction).toBe(1);
+      expect(Haptics.notificationAsync).toHaveBeenCalledTimes(1);
+      expect(Haptics.notificationAsync).toHaveBeenCalledWith(Haptics.NotificationFeedbackType.Warning);
+    });
+
+    it('selectIndex back to 0 goes left with a selection haptic', async () => {
+      const { result } = await renderHook(() => useGarage(now));
+      await act(async () => result.current.selectIndex(2));
+      await act(async () => result.current.selectIndex(0));
+      expect(result.current.car.id).toBe('octavia');
+      expect(result.current.index).toBe(0);
+      expect(result.current.direction).toBe(-1);
+      expect(Haptics.selectionAsync).toHaveBeenCalled();
+    });
+
+    it.each([5, -1])('selectIndex(%d) is out of range: no change, no haptic', async (i) => {
+      const { result } = await renderHook(() => useGarage(now));
+      await act(async () => result.current.selectIndex(i));
+      expect(result.current.car.id).toBe('octavia');
+      expect(result.current.index).toBe(0);
+      expect(result.current.direction).toBe(0);
+      expect(Haptics.selectionAsync).not.toHaveBeenCalled();
+      expect(Haptics.notificationAsync).not.toHaveBeenCalled();
+    });
+
+    it('selectIndex(current) fires no haptic', async () => {
+      const { result } = await renderHook(() => useGarage(now));
+      await act(async () => result.current.selectIndex(0));
+      expect(result.current.direction).toBe(0);
+      expect(Haptics.selectionAsync).not.toHaveBeenCalled();
+      expect(Haptics.notificationAsync).not.toHaveBeenCalled();
+    });
+  });
 });
