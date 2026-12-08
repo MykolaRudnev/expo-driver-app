@@ -1,4 +1,4 @@
-# Autofixer bonus presentation: Polish voiceover (voice: Michał K. - Calm & Warm Narration Voice, 1nUkvoDFCcCTjJk9U8mL)
+# Autofixer bonus presentation: Polish voiceover (main: Mykola Rudnev cloned voice, i0ejMFN8iFge2ItMmawm; alternative: Michał K., 1nUkvoDFCcCTjJk9U8mL)
 # One line = one scene; scene start times in the silent video are given in brackets.
 [0-4 s, tytuł]
 Kierowca chce wiedzieć jedno: co z autem i kiedy serwis.

@@ -5,7 +5,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SILENT="${SILENT:-$ROOT/media/presentation_silent.mp4}"
-CLIPS_DIR="${CLIPS_DIR:-/home/miki/.tmp-grok/take}"
+# Voice variant: VOICE=mykola (default) or VOICE=michal; or set CLIPS_DIR explicitly.
+VOICE="${VOICE:-mykola}"
+CLIPS_DIR="${CLIPS_DIR:-$ROOT/media/vo_clips/$VOICE}"
 OUT_VIDEO="$ROOT/media/presentation.mp4"
 OUT_AUDIO="$ROOT/media/voiceover.mp3"
 WORK="${WORK:-$(mktemp -d)}"
