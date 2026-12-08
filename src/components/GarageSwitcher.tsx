@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
-import { fontFamily, fontSize, space, stroke, useColors } from '../theme';
+import { fontFamily, fontSize, size, space, stroke, useColors } from '../theme';
 import type { Car } from '../types/garage';
 import { Tappable } from './Tappable';
 
@@ -33,6 +33,10 @@ export function GarageSwitcher({ cars, selectedId, onSelect, position }: GarageS
 
   const indicatorStyle = useAnimatedStyle(() => {
     if (!ready) return { opacity: 0 };
+    const [first] = layouts;
+    if (layouts.length === 1 && first !== undefined) {
+      return { opacity: 1, transform: [{ translateX: first.x }, { scaleX: first.width / BASE_WIDTH }] };
+    }
     const indices = layouts.map((_, i) => i);
     const x = interpolate(position.value, indices, layouts.map((l) => l.x), 'clamp');
     const w = interpolate(position.value, indices, layouts.map((l) => l.width), 'clamp');
@@ -73,7 +77,7 @@ export function GarageSwitcher({ cars, selectedId, onSelect, position }: GarageS
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.xl },
-  tab: { minHeight: 44, justifyContent: 'center', paddingBottom: stroke.indicator },
+  tab: { minHeight: size.tapTarget, justifyContent: 'center', paddingBottom: stroke.indicator },
   label: { fontFamily: fontFamily.bold, fontSize: fontSize.body },
   indicator: {
     position: 'absolute',

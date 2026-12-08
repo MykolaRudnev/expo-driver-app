@@ -12,6 +12,7 @@ import type { NoteState } from '../hooks/useMechanicNote';
 import { useI18n } from '../i18n';
 import {
   drawerPeek,
+  drawerStops,
   duration,
   fontFamily,
   fontSize,
@@ -63,7 +64,7 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
   // Where the sheet is heading (updated at animation start), so a fast second tap toggles correctly.
   const target = useRef(PEEK);
 
-  const snapPoints = useMemo(() => [drawerPeek + insets.bottom, '50%', '90%'], [insets.bottom]);
+  const snapPoints = useMemo(() => [drawerPeek + insets.bottom, ...drawerStops], [insets.bottom]);
   const animationConfigs = useMemo(() => (reducedMotion ? { duration: duration.reducedFade } : spring.drawer), [reducedMotion]);
 
   // Fires when motion starts, so the haptic and the new tip land with the visual change.
@@ -88,7 +89,19 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
     [onRise, onRest],
   );
 
-  const toPeek = useCallback(() => ref.current?.snapToIndex(PEEK), []);
+  // Collapsing while a rise is still animating reports onAnimate(0, 0), so rest explicitly (idempotent).
+  // Every command records its own target: collapsing mid-rise fires neither onAnimate nor onChange
+  // (the settled index never changed), and a stale target made the next taps do nothing.
+  const toPeek = useCallback(() => {
+    target.current = PEEK;
+    onRest();
+    ref.current?.snapToIndex(PEEK);
+  }, [onRest]);
+
+  const toHalf = useCallback(() => {
+    target.current = HALF;
+    ref.current?.snapToIndex(HALF);
+  }, []);
   useBackHandler(note.kind === 'raised', toPeek);
 
   const tip = note.kind === 'raised' ? note.tip : note.lastTip;
@@ -116,30 +129,28 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
       <View style={[styles.peekRow, { paddingBottom: space.md + insets.bottom }]}>
         <NoteButton
           expanded={note.kind === 'raised'}
-          onPress={() => ref.current?.snapToIndex(target.current > PEEK ? PEEK : HALF)}
+          onPress={() => (target.current > PEEK ? toPeek() : toHalf())}
         />
       </View>
       <BottomSheetScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}>
         {tip !== null && (
-          // key = tip: a new tip re-runs the staggered entry; resting keeps the old one visible as it slides away
-          <View key={tip.id} style={styles.stack}>
-            <Animated.Text entering={enter(0)} style={[styles.label, { color: c.accentText }]}>
-              {t.noteTitle}
-            </Animated.Text>
-            <Animated.Text entering={enter(1)} style={[styles.tip, { color: c.textPrimary }]}>
-              {tip.text[lang]}
-            </Animated.Text>
-            <Animated.View
-              entering={enter(2)}
-              accessible
-              role="img"
-              aria-label={car.model}
-              style={[styles.drawing, { backgroundColor: c.surfaceMuted }]}
-            >
+          // at rest the content is only slid off-screen, so hide it from screen readers too
+          <View style={styles.stack} aria-hidden={note.kind === 'resting'}>
+            {/* key = tip: a new tip re-runs the staggered entry; resting keeps it visible as it slides away */}
+            <View key={`text-${tip.id}`} style={styles.stack}>
+              <Animated.Text entering={enter(0)} style={[styles.label, { color: c.accentText }]}>
+                {t.noteTitle}
+              </Animated.Text>
+              <Animated.Text entering={enter(1)} style={[styles.tip, { color: c.textPrimary }]}>
+                {tip.text[lang]}
+              </Animated.Text>
+            </View>
+            {/* not keyed: the large drawing stays mounted, so a rise doesn't re-parse its SVG */}
+            <View accessible role="img" aria-label={car.model} style={[styles.drawing, { backgroundColor: c.surfaceMuted }]}>
               <CarIllustration shape={car.shape} width={DRAWING_WIDTH} />
-            </Animated.View>
-            <Animated.View entering={enter(3)} style={[styles.rule, { backgroundColor: c.line }]} />
-            <Animated.View entering={enter(4)}>
+            </View>
+            <View style={[styles.rule, { backgroundColor: c.line }]} />
+            <Animated.View key={`chart-${tip.id}`} entering={enter(2)}>
               <KmChart chart={chart} />
             </Animated.View>
           </View>

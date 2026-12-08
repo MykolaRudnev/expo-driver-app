@@ -37,7 +37,9 @@ interface Remaining {
 
 export function remaining(due: Due, odometerKm: number, avgKmPerMonth: number | null, now: Date): Remaining {
   const kmLeft = due.km === null ? null : due.km - odometerKm;
-  const daysLeft = due.date === null ? null : Math.ceil((Date.parse(due.date) - now.getTime()) / DAY_MS);
+  const parsed = due.date === null ? NaN : Date.parse(due.date);
+  // a malformed date must not turn into NaN, which every comparison treats as "ok"
+  const daysLeft = Number.isNaN(parsed) ? null : Math.ceil((parsed - now.getTime()) / DAY_MS);
 
   const kmPerDay = avgKmPerMonth === null ? null : avgKmPerMonth / DAYS_PER_MONTH;
   const daysByKm = kmLeft === null || kmPerDay === null || kmPerDay === 0 ? null : kmLeft / kmPerDay;
@@ -89,22 +91,19 @@ export function buildCarView(car: Car, now: Date): CarView {
     serviceKmLeft = r.kmLeft;
     serviceStatus = r.status;
     contenders.push({ name: car.nextService.label, r });
-    sticker = {
-      kind: 'scheduled',
-      label: car.nextService.label,
-      lead: r.lead,
-      kmLeft: r.kmLeft,
-      dueDate: car.nextService.date,
-      atKm: car.nextService.km,
-      status: r.status,
-    };
+    const base = { kind: 'scheduled', label: car.nextService.label, status: r.status, atKm: car.nextService.km } as const;
+    if (r.lead === 'km' && r.kmLeft !== null) {
+      sticker = { ...base, lead: 'km', kmLeft: r.kmLeft, dueDate: car.nextService.date };
+    } else if (car.nextService.date !== null) {
+      sticker = { ...base, lead: 'date', dueDate: car.nextService.date };
+    }
   }
 
   const statuses = [...items.map((i) => i.status), ...(serviceStatus === null ? [] : [serviceStatus])];
   const worst = statuses.length === 0 ? null : statuses.reduce((a, b) => (STATUS_RANK[b] < STATUS_RANK[a] ? b : a));
 
   const chart: ChartView =
-    avg === null
+    avg === null || avg === 0
       ? { kind: 'empty' }
       : {
           kind: 'data',

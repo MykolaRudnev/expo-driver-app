@@ -37,7 +37,10 @@ const MONTHS: Record<Lang, readonly string[]> = {
 /** "2027-02-14" → "14 lut 2027" / "14 Feb 2027" (manual, so it doesn't depend on Intl support). */
 function formatDate(iso: string, lang: Lang): string {
   const [y, m, d] = iso.split('-').map(Number);
-  return `${d} ${MONTHS[lang][(m ?? 1) - 1]} ${y}`;
+  const month = m === undefined ? undefined : MONTHS[lang][m - 1];
+  // never render "undefined NaN": show the raw value if the date is malformed
+  if (y === undefined || d === undefined || Number.isNaN(y) || Number.isNaN(d) || month === undefined) return iso;
+  return `${d} ${month} ${y}`;
 }
 
 function formatMonth(yyyyMm: string, lang: Lang): string {

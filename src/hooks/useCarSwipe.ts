@@ -37,7 +37,10 @@ export function useCarSwipe(index: number, count: number, selectIndex: (i: numbe
   // Tap or swipe: the underline settles on the selected tab from wherever it is now.
   useEffect(() => {
     position.value = reducedMotion ? index : withSpring(index, spring.tab);
-  }, [index, reducedMotion, position]);
+    // reset the drag here, when the new car's content is already mounting — resetting at release
+    // made the old content jump back to centre for a few frames before it unmounted
+    dragX.value = 0;
+  }, [index, reducedMotion, position, dragX]);
 
   const gesture = usePanGesture({
     activeOffsetX: ACTIVE_X,
@@ -57,8 +60,7 @@ export function useCarSwipe(index: number, count: number, selectIndex: (i: numbe
         position.value = withSpring(index, spring.tab);
         return;
       }
-      // new content enters from the swipe side; the old one doesn't need to slide back
-      dragX.value = 0;
+      // new content enters from the swipe side; dragX resets when the index changes
       scheduleOnRN(selectIndex, target);
     },
   });

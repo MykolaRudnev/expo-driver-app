@@ -50,16 +50,18 @@ export interface Tip {
 
 export type ServiceStatus = 'ok' | 'soon' | 'overdue';
 
+interface ScheduledBase {
+  kind: 'scheduled';
+  label: Localized;
+  status: ServiceStatus;
+  /** the absolute odometer target, if the service has one */
+  atKm: number | null;
+}
+
+/** Big number = whichever limit comes first; the other one (if any) is the secondary line. */
 export type StickerView =
-  | {
-      kind: 'scheduled';
-      label: Localized;
-      lead: 'km' | 'date';
-      kmLeft: number | null;
-      dueDate: string | null;
-      atKm: number | null;
-      status: ServiceStatus;
-    }
+  | (ScheduledBase & { lead: 'km'; kmLeft: number; dueDate: string | null })
+  | (ScheduledBase & { lead: 'date'; dueDate: string })
   | { kind: 'empty' };
 
 /** Language-agnostic description of a deadline; views turn it into text. */

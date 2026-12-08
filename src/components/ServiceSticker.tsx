@@ -11,8 +11,7 @@ interface ServiceStickerProps {
 type Scheduled = Extract<StickerView, { kind: 'scheduled' }>;
 
 function primary(s: Scheduled, t: Strings): string {
-  if (s.lead === 'km' && s.kmLeft !== null) return `${formatKm(Math.max(s.kmLeft, 0))} km`;
-  return s.dueDate === null ? '—' : t.date(s.dueDate);
+  return s.lead === 'km' ? `${formatKm(Math.max(s.kmLeft, 0))} km` : t.date(s.dueDate);
 }
 
 /** The other limit, so the driver sees both. */

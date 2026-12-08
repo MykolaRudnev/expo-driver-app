@@ -46,11 +46,13 @@ export const tracking = { label: 1 } as const;
 export const stroke = { bar: 4, indicator: 3 } as const;
 
 // Fixed control sizes. drawerPeek = what the drawer shows at rest (handle + CTA + gap), before safe area.
-export const size = { tapTarget: 44, cta: 56, drawerHandle: 24, chart: 120 } as const;
-export const drawerPeek = size.drawerHandle + size.cta + 12;
+export const size = { tapTarget: 44, cta: 56, drawerHandle: 24, chart: 120, icon: 20, iconLarge: 24 } as const;
+export const drawerPeek = size.drawerHandle + size.cta + space.md;
+/** drawer stops above peek: half, and nearly full (the navy header edge stays visible) */
+export const drawerStops = ['50%', '90%'] as const;
 export const scrimOpacity = 0.4;
 
-export const duration = { press: 120, enter: 240, exit: 160, stagger: 60, reducedFade: 200 } as const;
+export const duration = { press: 120, enter: 240, stagger: 60, reducedFade: 200 } as const;
 
 // Car switch is the screen's one orchestrated moment: half the speed of a normal entry so it
 // reads as a calm slide, not a flash (user decision; overrides the ≤ 500 ms stagger budget).

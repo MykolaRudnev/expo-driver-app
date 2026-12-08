@@ -3,7 +3,7 @@ import { useCallback, useState, type RefObject } from 'react';
 import { useBackHandler } from '../hooks/useBackHandler';
 import { StyleSheet, Text, View } from 'react-native';
 import { languageNames, useI18n } from '../i18n';
-import { fontFamily, fontSize, space, stroke, tracking, useColors } from '../theme';
+import { fontFamily, fontSize, size, space, stroke, tracking, useColors } from '../theme';
 import type { Lang } from '../types/garage';
 import { Tappable } from './Tappable';
 
@@ -59,7 +59,7 @@ export function SettingsSheet({ sheetRef }: SettingsSheetProps) {
   );
 }
 
-const RADIO = 20;
+const RADIO = size.icon;
 
 const styles = StyleSheet.create({
   sheet: { borderRadius: 0, borderTopWidth: stroke.bar },
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: fontFamily.bold, fontSize: fontSize.title },
   label: { fontFamily: fontFamily.black, fontSize: fontSize.caption, letterSpacing: tracking.label, marginTop: space.sm },
   option: {
-    minHeight: 56,
+    minHeight: size.cta,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -76,6 +76,6 @@ const styles = StyleSheet.create({
   },
   optionText: { fontFamily: fontFamily.medium, fontSize: fontSize.body },
   // square radio: matches the no-radius language
-  radio: { width: RADIO, height: RADIO, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  radio: { width: RADIO, height: RADIO, borderWidth: RADIO / 10, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: RADIO / 2, height: RADIO / 2 },
 });
