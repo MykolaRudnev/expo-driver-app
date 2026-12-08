@@ -44,7 +44,9 @@ Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
 - **Opus planuje i decyduje:** projekt, architektura, ruch i haptyka, przegląd kodu. Praca szła etapami (projekt → logika → szkielet → UI), z moją akceptacją po każdym i sprawdzeniem na emulatorze.
 - **Subagenci Sonnet** robili lżejszą pracę: `test-writer` (testy jednostkowe), `e2e-runner` (Playwright), `quick-fixer` (drobne poprawki), reviewerzy React i TypeScript. Opus przeglądał ich wynik przed każdym commitem.
 - **Audyt i review Ponytail** na końcu. Znalazły realny błąd: wykres obiecywał serwis „za ~2 mies.” przy naklejce „po terminie”. Poprawka ma testy jednostkowe i E2E.
-- **Czas:** około 1 h aktywnej pracy agenta (policzone z transkryptu sesji). Zegarowo od pierwszego do ostatniego commita minęło około 6,5 h, razem z moimi przeglądami na emulatorze, czekaniem na decyzje i pracą nad prezentacją.
+- **Czas:** około 1 h aktywnej pracy agenta (policzone z transkryptu sesji).
+
+![Koniec sesji w Claude Code: czas agenta i statystyki sesji](docs/agent-session.png)
 
 ## Wideo
 
