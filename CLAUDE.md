@@ -76,7 +76,30 @@ into the README "What I'd do next", not into rushed code.
 - Thin screens: hooks + small presentational components. `StyleSheet.create` at module scope.
 - Structure: `src/theme`, `src/types`, `src/data`, `src/components`, `src/screens`.
 
-## 7. Stages and which tool to use
+## 7. Model delegation
+
+- Opus (main session) is the orchestrator: architecture, design decisions, motion/haptics,
+  code review, final say.
+- Light work goes to Sonnet subagents in `.claude/agents/` (`model: sonnet`):
+  - `test-writer` — unit and component tests
+  - `e2e-runner` — Playwright E2E tests, runs them, reports failures
+  - `quick-fixer` — small, clearly scoped edits, lint/type errors, boilerplate
+- Opus always reviews subagent output before committing.
+
+## 8. Testing (mandatory)
+
+- **Unit**: jest-expo + @testing-library/react-native. Cover pure logic (random content and
+  chart data generation, haptic map, tokens) and key components (drawer states, content rendering).
+  Mock reanimated, gesture-handler and expo-haptics properly.
+- **E2E**: Playwright against the Expo web build, main flow only: screen renders, drawer
+  opens/closes, text + image + chart visible. Native gestures and haptics are verified manually
+  on the Android emulator (state this in the README).
+  If Skia/victory-native makes the web build impractical: **stop and propose Maestro**,
+  don't hack around it.
+- Scripts: `npm test`, `npm run test:e2e`. **All tests pass before every stage commit.**
+- README gets a Testing section; the AI-workflow note mentions the Opus → Sonnet delegation.
+
+## 9. Stages and which tool to use
 
 Project-local tools live in `.claude/` (copied from ECC; rules keep `common/` + language folders
 because they link to `../common`).
@@ -86,8 +109,8 @@ because they link to `../common`).
 | 0 Setup | `.claude/`, this file, git | — |
 | 1 Design | 2 concepts → pick + why, grill, tokens (light+dark, type, spacing, radii, elevation, durations, springs), haptic map, drawer content, ASCII wireframes. **No code.** | `hallmark`, `frontend-design-direction`, `awwwards`, `grilling`, `design-system` |
 | 2 Logic | component tree, TS types + JSON shape, state location vs derived, the interaction, states | `react-native-patterns`, `typescript-patterns`, `react-patterns` |
-| 3 Skeleton | Expo TS app in this folder (keep CLAUDE.md, .claude), libs, tokens, types, data, empty components, runs on emulator. Commit. | `react-native-patterns`; `build-error-resolver` agent on build failures |
-| 4 UI + motion + haptics | piece by piece with emulator check, commit per piece; then polish, a11y pass, reviews, simplify | `make-interfaces-feel-better`, `hallmark`, `accessibility`, `frontend-patterns`; agents `react-reviewer`, `typescript-reviewer`, `code-simplifier` |
-| 5 README | how to run, 3–5 decisions, next steps, AI workflow. Commit. | `ponytail` (keep it short) |
+| 3 Skeleton | Expo TS app in this folder (keep CLAUDE.md, .claude), libs, tokens, types, data, empty components, jest + Playwright setup, runs on emulator. Commit. | `react-native-patterns`; agents `quick-fixer` (boilerplate), `build-error-resolver` (build failures) |
+| 4 UI + motion + haptics | piece by piece with emulator check, tests per piece, commit per piece; then polish, a11y pass, reviews, simplify | `make-interfaces-feel-better`, `hallmark`, `accessibility`, `frontend-patterns`; agents `test-writer`, `e2e-runner`, `react-reviewer`, `typescript-reviewer`, `code-simplifier` |
+| 5 README | how to run, testing, 3–5 decisions, next steps, AI workflow. Commit. | `ponytail` (keep it short) |
 
 Rules in `.claude/rules/{common,react-native,typescript}` apply throughout.
