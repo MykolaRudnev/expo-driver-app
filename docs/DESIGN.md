@@ -188,5 +188,12 @@ PEEK (rest)                      HALF                             FULL
 2. Sticker concept kept: still the one memorable object, now in brand colors.
 3. Status line names the most urgent thing ("Annual service is overdue"), not a generic mood.
 4. No shadows: the square, flat language matches the shop's tiles.
+6. Stage 4: digit roll on the sticker was cut — the car switch already slides the whole content in,
+   a second motion in the same moment would compete with it ("one orchestrated moment").
+7. Stage 4 chart: bars are Views scaled from the baseline (transform-only, UI thread) rather than
+   SVG rects animated by height; the in-chart value label was cut because it collided with the
+   average line — the message is the average and the conclusion, the current month is orange.
+8. Stage 4 a11y: every text/background pair in use checked; red-600 failed by 0.04 on the sticker
+   tint for the 13 px overdue label → `dangerText` (red-700, 5.97:1).
 5. Rev 4: the drawer is persistent (peek / half / full), not a modal. It's always one thumb
    away, and the peek bar doubles as the button, so the bottom of the screen has one element.
