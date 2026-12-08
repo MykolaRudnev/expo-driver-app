@@ -63,3 +63,7 @@ Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
   - odświeżanie „dzisiejszej” daty po powrocie aplikacji z tła;
   - E2E dla swipe'a od krawędzi i szybkiego rzutu;
   - na webie tap w pasek otwiera szufladę wyżej niż do połowy.
+
+## Eksport sesji AI
+
+Pełny zapis sesji Claude Code: [docs/ai-session](docs/ai-session/README.md).
