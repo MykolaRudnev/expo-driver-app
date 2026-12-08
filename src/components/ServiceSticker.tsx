@@ -44,7 +44,7 @@ export function ServiceSticker({ sticker }: ServiceStickerProps) {
       aria-label={[title, sticker.label[lang], big, sub].filter(Boolean).join(', ')}
       style={[styles.sticker, styles.bar, { backgroundColor: c.sticker, borderLeftColor: overdue ? c.danger : c.accent }]}
     >
-      <Text style={[styles.label, { color: overdue ? c.danger : c.accentText }]}>{title}</Text>
+      <Text style={[styles.label, { color: overdue ? c.dangerText : c.accentText }]}>{title}</Text>
       <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.display, { color: c.onSticker }]}>
         {big}
       </Text>

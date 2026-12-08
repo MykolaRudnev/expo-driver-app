@@ -18,7 +18,7 @@ export function CarHero({ car }: CarHeroProps) {
     <View accessible aria-label={`${car.model}, ${t.odometer(car.odometerKm)}`} style={styles.row}>
       <CarIllustration shape={car.shape} width={ILLUSTRATION_WIDTH} />
       <View style={styles.text}>
-        <Text style={[styles.model, { color: c.textPrimary }]}>{car.model}</Text>
+        <Text textBreakStrategy="balanced" style={[styles.model, { color: c.textPrimary }]}>{car.model}</Text>
         <Text style={[styles.meta, { color: c.textMuted }]}>{t.odometer(car.odometerKm)}</Text>
       </View>
     </View>

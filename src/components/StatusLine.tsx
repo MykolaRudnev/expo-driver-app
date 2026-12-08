@@ -15,7 +15,7 @@ export function StatusLine({ attention }: StatusLineProps) {
   return (
     <View accessible role="heading" style={styles.row}>
       {attention !== null && <StatusIcon status={attention.status} />}
-      <Text style={[styles.text, { color: c.textPrimary }]}>
+      <Text textBreakStrategy="balanced" style={[styles.text, { color: c.textPrimary }]}>
         {t.headline(attention?.name[lang] ?? null, attention?.status ?? null)}
       </Text>
     </View>

@@ -23,6 +23,8 @@ export interface ColorTokens {
   success: string;
   warning: string;
   danger: string;
+  /** danger for small text (labels) — red-600 is 4.46:1 on the sticker tint, just under AA */
+  dangerText: string;
   scrim: string;
 }
 
@@ -46,6 +48,7 @@ export const light: ColorTokens = {
   success: palette.green700,
   warning: palette.amber700,
   danger: palette.red600,
+  dangerText: palette.red700,
   scrim: palette.navy900,
 };
 
@@ -69,5 +72,6 @@ export const dark: ColorTokens = {
   success: palette.green400,
   warning: palette.amber400,
   danger: palette.red400,
+  dangerText: palette.red400,
   scrim: palette.navy950,
 };

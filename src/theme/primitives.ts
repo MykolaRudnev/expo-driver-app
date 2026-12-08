@@ -20,6 +20,7 @@ export const palette = {
   amber700: '#B45309',
   amber400: '#FBBF24',
   red600: '#DC2626',
+  red700: '#B91C1C',
   red400: '#F87171',
 } as const;
 

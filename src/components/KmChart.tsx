@@ -122,6 +122,6 @@ const styles = StyleSheet.create({
   month: { flex: 1, textAlign: 'center', fontFamily: fontFamily.medium, fontSize: fontSize.caption },
   legend: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   legendDash: { flexDirection: 'row', gap: LINE * 2 },
-  muted: { fontFamily: fontFamily.medium, fontSize: fontSize.caption },
+  muted: { fontFamily: fontFamily.medium, fontSize: fontSize.caption, fontVariant: ['tabular-nums'] },
   conclusion: { fontFamily: fontFamily.bold, fontSize: fontSize.body },
 });
