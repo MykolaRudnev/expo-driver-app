@@ -13,6 +13,32 @@ describe('strings', () => {
     expect(strings.en.date('2027-02-14')).toBe('14 Feb 2027');
   });
 
+  it('date returns malformed input unchanged', () => {
+    expect(strings.pl.date('nope')).toBe('nope');
+    expect(strings.en.date('2027-13-01')).toBe('2027-13-01');
+  });
+
+  it('serviceIn', () => {
+    expect(strings.pl.serviceIn(null)).toBe('Serwis jest już po terminie');
+    expect(strings.en.serviceIn(null)).toBe('Service is already overdue');
+    expect(strings.pl.serviceIn(2.4)).toBe('→ serwis za ~2 mies.');
+    expect(strings.en.serviceIn(2.4)).toBe('→ next service in ~2 mo.');
+    expect(strings.pl.serviceIn(0.3)).toBe('→ serwis za ~1 mies.');
+    expect(strings.en.serviceIn(0.3)).toBe('→ next service in ~1 mo.');
+  });
+
+  it('chartSummary lists every month and the average', () => {
+    const bars = [{ month: '2026-10', km: 1000 }, { month: '2026-11', km: 1400 }, { month: '2026-12', km: 1600 }];
+    const pl = strings.pl.chartSummary(1333, bars);
+    const en = strings.en.chartSummary(1333, bars);
+    expect(pl).toContain(KM('1 333'));
+    expect(en).toContain(KM('1 333'));
+    for (const b of bars) {
+      expect(pl).toContain(`${strings.pl.month(b.month)} ${KM(b.km === 1000 ? '1 000' : b.km === 1400 ? '1 400' : '1 600')} km`);
+      expect(en).toContain(`${strings.en.month(b.month)} `);
+    }
+  });
+
   it('month', () => {
     expect(strings.pl.month('2026-11')).toBe('lis');
     expect(strings.en.month('2026-11')).toBe('Nov');

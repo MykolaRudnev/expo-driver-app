@@ -57,6 +57,20 @@ describe('remaining', () => {
     expect(remaining({ km: 10_500, date: '2028-01-01' }, 10_000, null, now).status).toBe('soon');
   });
 
+  it('malformed date with no km gives no daysLeft and stays ok', () => {
+    for (const date of ['2027-2-31x', 'nope']) {
+      const r = remaining({ km: null, date }, 10_000, null, now);
+      expect(r.daysLeft).toBeNull();
+      expect(r.status).toBe('ok');
+    }
+  });
+
+  it('malformed date with km: status comes from km only', () => {
+    expect(remaining({ km: 9_000, date: 'nope' }, 10_000, null, now)).toMatchObject({ daysLeft: null, lead: 'km', status: 'overdue' });
+    expect(remaining({ km: 10_500, date: 'nope' }, 10_000, null, now)).toMatchObject({ daysLeft: null, status: 'soon' });
+    expect(remaining({ km: 20_000, date: '2027-2-31x' }, 10_000, 1000, now)).toMatchObject({ daysLeft: null, lead: 'km', status: 'ok' });
+  });
+
   it('lead: km-only is km, date-only is date', () => {
     expect(remaining(kmDue(20_000), 10_000, 1000, now).lead).toBe('km');
     expect(remaining(dateDue('2027-06-01'), 10_000, 1000, now).lead).toBe('date');
@@ -137,6 +151,11 @@ describe('buildCarView', () => {
     expect(view.chart).toEqual({ kind: 'empty' });
   });
 
+  it('chart is empty when every month is 0 km', () => {
+    const view = buildCarView(car({ monthlyKm: [{ month: '2026-10', km: 0 }, { month: '2026-11', km: 0 }] }), now);
+    expect(view.chart).toEqual({ kind: 'empty' });
+  });
+
   it('empty car has no sticker and no worst', () => {
     const view = buildCarView(car({}), now);
     expect(view.sticker).toEqual({ kind: 'empty' });
@@ -158,6 +177,14 @@ describe('buildCarView', () => {
     expect(yaris.worst).toBe('overdue');
     expect(yaris.attention?.name.en).toBe('Annual service');
     expect(yaris.attention?.status).toBe('overdue');
+    const os = octavia.sticker;
+    if (os.kind !== 'scheduled' || os.lead !== 'km') throw new Error('octavia sticker should be scheduled/km');
+    expect(os.kmLeft).toBe(2340);
+    expect(os.dueDate).toBe('2027-02-14');
+    const ys = yaris.sticker;
+    if (ys.kind !== 'scheduled' || ys.lead !== 'date') throw new Error('yaris sticker should be scheduled/date');
+    expect(ys.dueDate).toBe('2026-11-20');
+    expect(ys.atKm).toBe(90000);
     const fabia = buildCarView(byId('fabia'), now);
     expect(fabia.sticker.kind).toBe('empty');
     expect(fabia.worst).toBeNull();
