@@ -33,7 +33,6 @@ export const fontSize = { caption: 13, body: 16, title: 20, heading: 25, display
 
 // Montserrat only — the autofixer brand face (pl.autofixer.com). Hierarchy via weight.
 export const fontFamily = {
-  regular: 'Montserrat_400Regular',
   medium: 'Montserrat_500Medium',
   bold: 'Montserrat_700Bold',
   black: 'Montserrat_900Black',
@@ -59,8 +58,7 @@ export const duration = { press: 120, enter: 240, stagger: 60, reducedFade: 200 
 export const carSwitch = { enter: 480, stagger: 120 } as const;
 
 export const spring = {
-  // half the natural frequency of `digit` (stiffness ÷ 4) with the same damping ratio (~0.67)
+  // soft and slow (damping ratio ~0.67): the car-switch underline settles calmly
   tab: { damping: 9, stiffness: 45, mass: 1 },
   drawer: { damping: 22, stiffness: 220, mass: 1 },
-  digit: { damping: 18, stiffness: 180, mass: 1 },
 } as const;

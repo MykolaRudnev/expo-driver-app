@@ -1,5 +1,4 @@
 import {
-  Montserrat_400Regular,
   Montserrat_500Medium,
   Montserrat_700Bold,
   Montserrat_900Black,
@@ -19,7 +18,6 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function App() {
   const [loaded, error] = useFonts({
-    Montserrat_400Regular,
     Montserrat_500Medium,
     Montserrat_700Bold,
     Montserrat_900Black,
