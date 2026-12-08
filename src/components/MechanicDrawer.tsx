@@ -88,6 +88,11 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
       ref={ref}
       index={PEEK}
       snapPoints={snapPoints}
+      // fixed stops only: dynamic sizing re-snaps on every content change (new car/tip), and the
+      // spring's overshoot above peek briefly made the backdrop touchable, swallowing swipes
+      enableDynamicSizing={false}
+      // the bar is part of the layout: no entrance (its overshoot above peek had the same effect on load)
+      animateOnMount={false}
       enablePanDownToClose={false}
       animationConfigs={animationConfigs}
       onAnimate={onAnimate}
