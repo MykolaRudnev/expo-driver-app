@@ -31,8 +31,7 @@ export function CarIllustration({ shape, width }: CarIllustrationProps) {
       xml={xml}
       width={width}
       height={width * ASPECT}
-      accessibilityElementsHidden
-      importantForAccessibility="no"
+      aria-hidden
     />
   );
 }

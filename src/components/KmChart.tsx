@@ -12,7 +12,7 @@ export function KmChart({ chart }: KmChartProps) {
   const c = useColors();
   const { t } = useI18n();
   return (
-    <View accessibilityLabel={t.chartLabel}>
+    <View aria-label={t.chartLabel}>
       <Text style={[styles.text, { color: c.textPrimary }]}>
         {chart.kind === 'empty' ? t.notEnoughData : t.avgPerMonth(chart.avgKm)}
       </Text>

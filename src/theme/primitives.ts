@@ -44,6 +44,11 @@ export const tracking = { label: 1 } as const;
 // Lines and bars are part of the square language: hairline separators, 4 pt accent bars.
 export const stroke = { bar: 4, indicator: 3 } as const;
 
+// Fixed control sizes. drawerPeek = what the drawer shows at rest (handle + CTA + gap), before safe area.
+export const size = { tapTarget: 44, cta: 56, drawerHandle: 24 } as const;
+export const drawerPeek = size.drawerHandle + size.cta + 12;
+export const scrimOpacity = 0.4;
+
 export const duration = { press: 120, enter: 240, exit: 160, stagger: 60, reducedFade: 200 } as const;
 
 export const spring = {

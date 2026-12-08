@@ -50,15 +50,15 @@ export function GarageSwitcher({ cars, selectedId, onSelect }: GarageSwitcherPro
   };
 
   return (
-    <View accessibilityRole="radiogroup" style={styles.row}>
+    <View role="radiogroup" style={styles.row}>
       {cars.map((car) => {
         const selected = car.id === selectedId;
         return (
           <Pressable
             key={car.id}
-            accessibilityRole="radio"
-            accessibilityState={{ selected }}
-            accessibilityLabel={car.model}
+            role="radio"
+            aria-checked={selected}
+            aria-label={car.model}
             onPress={() => onSelect(car.id)}
             onLayout={onTabLayout(car.id)}
             style={styles.tab}

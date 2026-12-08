@@ -12,7 +12,7 @@ src/
   assets/     cars/*.ts — CC0 SVG strings + README (sources, licence)
   i18n/       strings.ts (pl, en) · index.tsx (I18nProvider, useI18n)
   logic/      service.ts (pure derivations) · pickTip.ts · haptics.ts (event → expo-haptics)
-  hooks/      useGarage.ts · useMechanicNote.ts · useBackToDismiss.ts
+  hooks/      useGarage.ts · useMechanicNote.ts · useBackHandler.ts
   components/ GarageSwitcher · CarHero → CarIllustration · StatusLine · ServiceSticker
               · ComingUpList · StatusIcon · MechanicDrawer → KmChart · SettingsSheet
   screens/    HomeScreen.tsx
@@ -134,10 +134,14 @@ is derived during render — no effects, no duplicated state.
   - `from === 0 && to > 0` → `onRise()`: pick tip (≠ previous), `raised`, haptic `noteOpen`.
   - `from > 0 && to === 0` → `onRest()`: `resting`, haptic `noteClose` (exactly once).
   - `1 ↔ 2` → nothing.
-- Orange bar `onPress` → `ref.snapToIndex(1)`; the same `onAnimate` path runs, so tap and drag
-  can't diverge.
-- Android back: `useBackToDismiss` generalised — while raised, back → `snapToIndex(0)`.
-- Content is mounted always; tip/chart blocks render only when `raised`, so the peek row stays light.
+- Orange bar `onPress` → `snapToIndex(1)` at rest, `snapToIndex(0)` when raised (chevron flips,
+  `aria-expanded`); the same `onAnimate` path runs, so tap and drag can't diverge.
+- Android back: `useBackHandler(active, onBack)` — while raised, back → `snapToIndex(0)`
+  (SettingsSheet uses the same hook to dismiss).
+- `resting` keeps `lastTip`, so the content doesn't vanish while the sheet slides down; a new
+  tip re-keys the block and re-runs the staggered entry.
+- Safe-area bottom inset is padding of the peek row (part of the peek snap point), so nothing
+  below the bar peeks out at rest.
 
 ## Interactions
 
@@ -164,6 +168,12 @@ is derived during render — no effects, no duplicated state.
 | Car drawing | known shape → its CC0 drawing · unknown shape → generic car (no empty hole) |
 | Drawer | resting (peek bar only) · raised half · raised full (scrollable) |
 | App | fonts loading → splash stays up |
+
+## Accessibility props
+
+RN's cross-platform `role` / `aria-*` props (not `accessibilityRole/State/Label`): they map to
+TalkBack/VoiceOver natively *and* to real ARIA on react-native-web, so Playwright can find
+`button "Notatka mechanika"`, `radio "Toyota Yaris Hybrid 2017"` etc. by role and name.
 
 ## Styling
 

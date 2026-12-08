@@ -41,7 +41,7 @@ export function ServiceSticker({ sticker }: ServiceStickerProps) {
   return (
     <View
       accessible
-      accessibilityLabel={[title, sticker.label[lang], big, sub].filter(Boolean).join(', ')}
+      aria-label={[title, sticker.label[lang], big, sub].filter(Boolean).join(', ')}
       style={[styles.sticker, styles.bar, { backgroundColor: c.sticker, borderLeftColor: overdue ? c.danger : c.accent }]}
     >
       <Text style={[styles.label, { color: overdue ? c.danger : c.accentText }]}>{title}</Text>

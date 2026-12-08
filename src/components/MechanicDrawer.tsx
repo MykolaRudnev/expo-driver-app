@@ -1,0 +1,146 @@
+import BottomSheet, {
+  BottomSheetBackdrop,
+  BottomSheetScrollView,
+  type BottomSheetBackdropProps,
+} from '@gorhom/bottom-sheet';
+import { useCallback, useMemo, useRef } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useBackHandler } from '../hooks/useBackHandler';
+import type { NoteState } from '../hooks/useMechanicNote';
+import { useI18n } from '../i18n';
+import {
+  drawerPeek,
+  duration,
+  fontFamily,
+  fontSize,
+  scrimOpacity,
+  space,
+  spring,
+  stroke,
+  tracking,
+  useColors,
+} from '../theme';
+import type { Car, ChartView } from '../types/garage';
+import { CarIllustration } from './CarIllustration';
+import { KmChart } from './KmChart';
+import { NoteButton } from './NoteButton';
+
+const PEEK = 0;
+const HALF = 1;
+// Drawing width inside the sheet: full content width on a typical phone, capped for tablets.
+const DRAWING_WIDTH = 280;
+
+interface MechanicDrawerProps {
+  note: NoteState;
+  car: Car;
+  chart: ChartView;
+  onRise: () => void;
+  onRest: () => void;
+}
+
+function Backdrop(props: BottomSheetBackdropProps) {
+  // Invisible at peek, fades in above it; tapping it sends the drawer back to peek.
+  return (
+    <BottomSheetBackdrop
+      {...props}
+      appearsOnIndex={HALF}
+      disappearsOnIndex={PEEK}
+      opacity={scrimOpacity}
+      pressBehavior="collapse"
+    />
+  );
+}
+
+/** Persistent "Mechanic's note" drawer: peek bar → half → nearly full. Never dismissed. */
+export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDrawerProps) {
+  const c = useColors();
+  const { lang, t } = useI18n();
+  const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
+  const ref = useRef<BottomSheet>(null);
+  // Where the sheet is heading (updated at animation start), so a fast second tap toggles correctly.
+  const target = useRef(PEEK);
+
+  const snapPoints = useMemo(() => [drawerPeek + insets.bottom, '50%', '90%'], [insets.bottom]);
+  const animationConfigs = useMemo(() => (reducedMotion ? { duration: duration.reducedFade } : spring.drawer), [reducedMotion]);
+
+  // Fires when motion starts, so the haptic and the new tip land with the visual change.
+  // Bar tap and drag both end up here; half <-> full changes nothing.
+  const onAnimate = useCallback(
+    (from: number, to: number) => {
+      target.current = to;
+      if (from <= PEEK && to > PEEK) onRise();
+      else if (from > PEEK && to === PEEK) onRest();
+    },
+    [onRise, onRest],
+  );
+
+  const toPeek = useCallback(() => ref.current?.snapToIndex(PEEK), []);
+  useBackHandler(note.kind === 'raised', toPeek);
+
+  const tip = note.kind === 'raised' ? note.tip : note.lastTip;
+  const enter = (i: number) => FadeIn.delay(i * duration.stagger).duration(duration.enter);
+
+  return (
+    <BottomSheet
+      ref={ref}
+      index={PEEK}
+      snapPoints={snapPoints}
+      enablePanDownToClose={false}
+      animationConfigs={animationConfigs}
+      onAnimate={onAnimate}
+      backdropComponent={Backdrop}
+      backgroundStyle={[styles.sheet, { backgroundColor: c.surfaceRaised, borderTopColor: c.accent }]}
+      handleIndicatorStyle={[styles.handle, { backgroundColor: c.line }]}
+    >
+      {/* safe-area inset belongs to the peek row, so nothing below the bar shows at rest */}
+      <View style={[styles.peekRow, { paddingBottom: space.md + insets.bottom }]}>
+        <NoteButton
+          expanded={note.kind === 'raised'}
+          onPress={() => ref.current?.snapToIndex(target.current > PEEK ? PEEK : HALF)}
+        />
+      </View>
+      <BottomSheetScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + space.xxl }]}>
+        {tip !== null && (
+          // key = tip: a new tip re-runs the staggered entry; resting keeps the old one visible as it slides away
+          <View key={tip.id} style={styles.stack}>
+            <Animated.Text entering={enter(0)} style={[styles.label, { color: c.accentText }]}>
+              {t.noteTitle}
+            </Animated.Text>
+            <Animated.Text entering={enter(1)} style={[styles.tip, { color: c.textPrimary }]}>
+              {tip.text[lang]}
+            </Animated.Text>
+            <Animated.View
+              entering={enter(2)}
+              accessible
+              role="img"
+              aria-label={car.model}
+              style={[styles.drawing, { backgroundColor: c.surfaceMuted }]}
+            >
+              <CarIllustration shape={car.shape} width={DRAWING_WIDTH} />
+            </Animated.View>
+            <Animated.View entering={enter(3)} style={[styles.rule, { backgroundColor: c.line }]} />
+            <Animated.View entering={enter(4)}>
+              <KmChart chart={chart} />
+            </Animated.View>
+          </View>
+        )}
+      </BottomSheetScrollView>
+    </BottomSheet>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Square sheet; a 4 pt brand bar on top instead of rounded corners and shadow.
+  sheet: { borderRadius: 0, borderTopWidth: stroke.bar },
+  handle: { borderRadius: 0, width: space.xxl, height: stroke.bar },
+  peekRow: { paddingHorizontal: space.xl },
+  content: { paddingHorizontal: space.xl, paddingTop: space.md },
+  stack: { gap: space.lg },
+  label: { fontFamily: fontFamily.black, fontSize: fontSize.caption, letterSpacing: tracking.label },
+  tip: { fontFamily: fontFamily.medium, fontSize: fontSize.title, lineHeight: fontSize.title * 1.45 },
+  drawing: { alignItems: 'center', paddingVertical: space.lg },
+  rule: { height: StyleSheet.hairlineWidth },
+});

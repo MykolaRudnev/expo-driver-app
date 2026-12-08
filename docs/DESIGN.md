@@ -111,7 +111,8 @@ The drawer is **always on screen** — a non-modal sheet docked at the bottom, n
 | **2 · full** | 90 % of screen (navy header edge stays visible) | everything + chart, scrollable | scrim 0.4 |
 
 - **Ways to move**: drag the handle/bar up or down (snaps with the drawer spring, carries
-  finger velocity); tap the orange bar = go to *half* (the old button, kept as a second way in);
+  finger velocity); tap the orange bar = go to *half* (the old button, kept as a second way in); when raised the
+  chevron flips down and the same tap sends it back to *peek*;
   tap the scrim or Android back = back to *peek*. Pan below *peek* is impossible — the bar
   can't be thrown away.
 - **"Open" means leaving peek.** A new random tip (never the previous one) is picked the moment

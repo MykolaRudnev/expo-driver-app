@@ -1,6 +1,6 @@
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
-import type { RefObject } from 'react';
-import { useBackToDismiss } from '../hooks/useBackToDismiss';
+import { useCallback, useState, type RefObject } from 'react';
+import { useBackHandler } from '../hooks/useBackHandler';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { languageNames, useI18n } from '../i18n';
 import { fontFamily, fontSize, space, stroke, tracking, useColors } from '../theme';
@@ -18,12 +18,14 @@ function Backdrop(props: BottomSheetBackdropProps) {
 
 export function SettingsSheet({ sheetRef }: SettingsSheetProps) {
   const c = useColors();
-  const onChange = useBackToDismiss(sheetRef);
+  const [open, setOpen] = useState(false);
+  const dismiss = useCallback(() => sheetRef.current?.dismiss(), [sheetRef]);
+  useBackHandler(open, dismiss);
   const { lang, t, setLang } = useI18n();
   return (
     <BottomSheetModal
       ref={sheetRef}
-      onChange={onChange}
+      onChange={(index: number) => setOpen(index >= 0)}
       backdropComponent={Backdrop}
       backgroundStyle={[styles.sheet, { backgroundColor: c.surfaceRaised, borderTopColor: c.textPrimary }]}
       handleIndicatorStyle={[styles.handle, { backgroundColor: c.line }]}
@@ -32,14 +34,14 @@ export function SettingsSheet({ sheetRef }: SettingsSheetProps) {
       <BottomSheetView style={styles.content}>
         <Text style={[styles.title, { color: c.textPrimary }]}>{t.settings}</Text>
         <Text style={[styles.label, { color: c.textMuted }]}>{t.language}</Text>
-        <View accessibilityRole="radiogroup">
+        <View role="radiogroup">
           {LANGS.map((l) => {
             const selected = l === lang;
             return (
               <Pressable
                 key={l}
-                accessibilityRole="radio"
-                accessibilityState={{ selected }}
+                role="radio"
+                aria-checked={selected}
                 onPress={() => setLang(l)}
                 style={[styles.option, { borderBottomColor: c.line }]}
               >

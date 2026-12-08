@@ -2,20 +2,19 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { CarHero } from '../components/CarHero';
 import { ComingUpList } from '../components/ComingUpList';
 import { GarageSwitcher } from '../components/GarageSwitcher';
-import { MechanicNoteSheet } from '../components/MechanicNoteSheet';
-import { NoteButton } from '../components/NoteButton';
+import { MechanicDrawer } from '../components/MechanicDrawer';
 import { ServiceSticker } from '../components/ServiceSticker';
 import { SettingsSheet } from '../components/SettingsSheet';
 import { StatusLine } from '../components/StatusLine';
 import { useGarage, type SwitchDirection } from '../hooks/useGarage';
 import { useMechanicNote } from '../hooks/useMechanicNote';
 import { useI18n } from '../i18n';
-import { duration, fontFamily, fontSize, space, useColors } from '../theme';
+import { drawerPeek, duration, fontFamily, fontSize, size, space, useColors } from '../theme';
 
 /** New car's content slides in from the side of the tab you tapped. */
 function enteringFor(direction: SwitchDirection) {
@@ -28,24 +27,20 @@ export function HomeScreen() {
   const { t } = useI18n();
   const garage = useGarage();
   const mechanic = useMechanicNote();
-  const noteRef = useRef<BottomSheetModal>(null);
   const settingsRef = useRef<BottomSheetModal>(null);
 
-  const openNote = (): void => {
-    mechanic.open();
-    noteRef.current?.present();
-  };
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.screen, { backgroundColor: c.surface }]}>
       <SafeAreaView edges={['top']} style={[styles.header, { backgroundColor: c.header }]}>
         <View style={styles.brandRow}>
-          <Text accessibilityRole="header" style={[styles.wordmark, { color: c.onHeader }]}>
+          <Text role="heading" style={[styles.wordmark, { color: c.onHeader }]}>
             <Text style={{ color: c.accent }}>Auto</Text>Fixer
           </Text>
           <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t.settings}
+            role="button"
+            aria-label={t.settings}
             hitSlop={space.sm}
             onPress={() => settingsRef.current?.present()}
             style={styles.iconButton}
@@ -60,7 +55,7 @@ export function HomeScreen() {
         <GarageSwitcher cars={garage.cars} selectedId={garage.car.id} onSelect={garage.select} />
       </SafeAreaView>
 
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: drawerPeek + insets.bottom + space.xl }]}>
         <Animated.View key={garage.car.id} entering={enteringFor(garage.direction)} style={styles.carContent}>
           <CarHero car={garage.car} />
           <StatusLine attention={garage.view.attention} />
@@ -69,11 +64,13 @@ export function HomeScreen() {
         </Animated.View>
       </ScrollView>
 
-      <SafeAreaView edges={['bottom']} style={[styles.footer, { borderTopColor: c.line }]}>
-        <NoteButton onPress={openNote} />
-      </SafeAreaView>
-
-      <MechanicNoteSheet sheetRef={noteRef} note={mechanic.note} chart={garage.view.chart} onDismiss={mechanic.onClosed} />
+      <MechanicDrawer
+        note={mechanic.note}
+        car={garage.car}
+        chart={garage.view.chart}
+        onRise={mechanic.onRise}
+        onRest={mechanic.onRest}
+      />
       <SettingsSheet sheetRef={settingsRef} />
     </View>
   );
@@ -84,8 +81,7 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: space.xl, paddingTop: space.sm, gap: space.sm },
   brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   wordmark: { fontFamily: fontFamily.black, fontSize: fontSize.heading },
-  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  content: { paddingHorizontal: space.xl, paddingTop: space.xl, paddingBottom: space.xxl },
+  iconButton: { width: size.tapTarget, height: size.tapTarget, alignItems: 'center', justifyContent: 'center' },
+  content: { paddingHorizontal: space.xl, paddingTop: space.xl },
   carContent: { gap: space.xl },
-  footer: { paddingHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.md, borderTopWidth: StyleSheet.hairlineWidth },
 });

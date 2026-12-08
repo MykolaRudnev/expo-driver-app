@@ -15,7 +15,7 @@ export function CarHero({ car }: CarHeroProps) {
   const c = useColors();
   const { t } = useI18n();
   return (
-    <View accessible accessibilityLabel={`${car.model}, ${t.odometer(car.odometerKm)}`} style={styles.row}>
+    <View accessible aria-label={`${car.model}, ${t.odometer(car.odometerKm)}`} style={styles.row}>
       <CarIllustration shape={car.shape} width={ILLUSTRATION_WIDTH} />
       <View style={styles.text}>
         <Text style={[styles.model, { color: c.textPrimary }]}>{car.model}</Text>

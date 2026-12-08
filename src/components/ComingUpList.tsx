@@ -21,7 +21,7 @@ export function ComingUpList({ items }: ComingUpListProps) {
           key={item.id}
           entering={FadeIn.delay(i * duration.stagger).duration(duration.enter)}
           accessible
-          accessibilityLabel={`${item.name[lang]}, ${t.statusWord[item.status]}, ${t.when(item.when)}`}
+          aria-label={`${item.name[lang]}, ${t.statusWord[item.status]}, ${t.when(item.when)}`}
           style={[styles.row, { borderBottomColor: c.line }]}
         >
           <StatusIcon status={item.status} />

@@ -13,7 +13,7 @@ const ICON = 20;
 export function StatusIcon({ status, size = ICON }: StatusIconProps) {
   const c = useColors();
   return (
-    <Svg width={size} height={size} viewBox="0 0 20 20" accessibilityElementsHidden importantForAccessibility="no">
+    <Svg width={size} height={size} viewBox="0 0 20 20" aria-hidden>
       {status === 'ok' && (
         <>
           <Circle cx={10} cy={10} r={8.5} stroke={c.success} strokeWidth={1.5} fill="none" />
