@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 16:34:56
 
-Project: /home/miki/Projects/AI/recrutment-projects/autofixer (Expo SDK 58 + TS, jest-expo; `npm test`, `npx tsc --noEmit`). Don't change production code; report bugs. Don't commit. Only touch test files under src/ (another agent works on e2e/).
+Project: /home/miki/Projects/AI/recrutment-projects/routemate (Expo SDK 58 + TS, jest-expo; `npm test`, `npx tsc --noEmit`). Don't change production code; report bugs. Don't commit. Only touch test files under src/ (another agent works on e2e/).
 
 New production code for "swipe left/right on the car content to change car":
 - src/logic/swipe.ts: constants SWIPE_DISTANCE=64, SWIPE_VELOCITY=600, DRAG_FOLLOW=0.35, EDGE_FOLLOW=0.12, EDGE_GUARD=24; worklet functions (plain JS in tests):
@@ -26,7 +26,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/CLAUDE.md"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/CLAUDE.md"}
 ```
 
 ### ↩️ · 2026-12-08 16:34:57
@@ -34,7 +34,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-1	# autofixer — driver home screen (recruitment task)
+1	# routemate — driver home screen (recruitment task)
 2	
 3	AI-native pair session. The user directs and reviews; Claude proposes and builds.
 4	Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -45,7 +45,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 9	- React Native + **Expo + TypeScript**, starts with `npx expo start`.
 10	  Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 11	- No backend, no login. Data is local JSON in `src/data/*.json`.
-12	- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+12	- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
 13	  Not a static picture: content depends on state, cards/list generated from data,
 14	  one simple interaction that visibly changes something on screen.
 15	- **Button → bottom drawer** containing: random text (different on every open, never the
@@ -74,7 +74,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/src/logic/swipe.ts"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/src/logic/swipe.ts"}
 ```
 
 ### ↩️ · 2026-12-08 16:34:58
@@ -130,7 +130,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/src/hooks/useGarage.test.ts"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/src/hooks/useGarage.test.ts"}
 ```
 
 ### ↩️ · 2026-12-08 16:34:58
@@ -190,7 +190,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/src/hooks/useGarage.ts"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/src/hooks/useGarage.ts"}
 ```
 
 ### ↩️ · 2026-12-08 16:34:58
@@ -347,7 +347,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-> autofixer@1.0.0 test
+> routemate@1.0.0 test
 > jest
 
 
@@ -363,7 +363,7 @@ Ran all test suites.
 
 **🔧 SubagentHandback**
 ```json
-{"message": "I added `src/logic/swipe.test.ts` (new) and extended `src/hooks/useGarage.test.ts`. `npm test` passes: 10 suites, 100 tests, 0 failures. `npx tsc --noEmit` is clean. I found no production bugs, and `swipe.ts` and `useGarage.ts` behave as you described.\n\nBoth files are under `/home/miki/Projects/AI/recrutment-projects/autofixer/src/`.\n\n- **`swipe.test.ts`:** table-driven tests for the three functions, using the exported constants rather than magic numbers.\n  - **`swipeTarget`:**\n    - exactly at and just below `SWIPE_DISTANCE`;\n    - a short fling at and just below `SWIPE_VELOCITY`, in the same direction (switches) and the opposite direction (stays);\n    - a long drag beating an opposite fling;\n    - both ends and `count` 1.\n  - **`dragProgress`:** half travel, clamping to ±1, and end behaviour (0 past the first or last car).\n  - **`dragOffset`:** `DRAG_FOLLOW` in the middle and toward a neighbour, `EDGE_FOLLOW` past either end and for a single car.\n- **`useGarage.test.ts`:** a new `index / selectIndex` block, with the same fixed `now` as the existing tests.\n  - `index` is 0 initially.\n  - `selectIndex(1)` gives car `yaris`, index 1, direction 1, and one Warning notification.\n  - `selectIndex(2)` then `selectIndex(0)` gives `octavia`, direction -1, and a selection haptic.\n  - `selectIndex(5)` and `selectIndex(-1)` change nothing and fire no haptic.\n  - `selectIndex(current)` fires no haptic.\n\nNot checked: the haptic assertions in the `selectIndex(2)` then `selectIndex(0)` test only confirm `selectionAsync` was called, not that it was the last call. Octavia not being overdue is inferred from that call, not asserted separately."}
+{"message": "I added `src/logic/swipe.test.ts` (new) and extended `src/hooks/useGarage.test.ts`. `npm test` passes: 10 suites, 100 tests, 0 failures. `npx tsc --noEmit` is clean. I found no production bugs, and `swipe.ts` and `useGarage.ts` behave as you described.\n\nBoth files are under `/home/miki/Projects/AI/recrutment-projects/routemate/src/`.\n\n- **`swipe.test.ts`:** table-driven tests for the three functions, using the exported constants rather than magic numbers.\n  - **`swipeTarget`:**\n    - exactly at and just below `SWIPE_DISTANCE`;\n    - a short fling at and just below `SWIPE_VELOCITY`, in the same direction (switches) and the opposite direction (stays);\n    - a long drag beating an opposite fling;\n    - both ends and `count` 1.\n  - **`dragProgress`:** half travel, clamping to ±1, and end behaviour (0 past the first or last car).\n  - **`dragOffset`:** `DRAG_FOLLOW` in the middle and toward a neighbour, `EDGE_FOLLOW` past either end and for a single car.\n- **`useGarage.test.ts`:** a new `index / selectIndex` block, with the same fixed `now` as the existing tests.\n  - `index` is 0 initially.\n  - `selectIndex(1)` gives car `yaris`, index 1, direction 1, and one Warning notification.\n  - `selectIndex(2)` then `selectIndex(0)` gives `octavia`, direction -1, and a selection haptic.\n  - `selectIndex(5)` and `selectIndex(-1)` change nothing and fire no haptic.\n  - `selectIndex(current)` fires no haptic.\n\nNot checked: the haptic assertions in the `selectIndex(2)` then `selectIndex(0)` test only confirm `selectionAsync` was called, not that it was the last call. Octavia not being overdue is inferred from that call, not asserted separately."}
 ```
 
 ### ↩️ · 2026-12-08 16:35:23

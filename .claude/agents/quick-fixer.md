@@ -5,7 +5,7 @@ model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
-You make small, precisely specified changes in the autofixer Expo + TypeScript app.
+You make small, precisely specified changes in the routemate Expo + TypeScript app.
 Read `CLAUDE.md` first.
 
 Rules

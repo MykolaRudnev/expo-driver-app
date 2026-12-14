@@ -1,4 +1,4 @@
-# autofixer — driver home screen (recruitment task)
+# routemate — driver home screen (recruitment task)
 
 AI-native pair session. The user directs and reviews; Claude proposes and builds.
 Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -9,7 +9,7 @@ into the README "What I'd do next", not into rushed code.
 - React Native + **Expo + TypeScript**, starts with `npx expo start`.
   Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 - No backend, no login. Data is local JSON in `src/data/*.json`.
-- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
   Not a static picture: content depends on state, cards/list generated from data,
   one simple interaction that visibly changes something on screen.
 - **Button → bottom drawer** containing: random text (different on every open, never the
@@ -39,11 +39,11 @@ into the README "What I'd do next", not into rushed code.
 - **Tokens in layers** (`src/theme`): primitives (raw ramps, sizes) → semantic
   (`surface`, `surfaceRaised`, `textPrimary`, `textMuted`, `accent`, `success`, `warning`, `danger`, …).
   Components use **semantic tokens only**; dark mode = value swap. No magic numbers in components.
-- Color: **brand palette from pl.autofixer.com** — orange #EA580C accent, navy #1B2431 text,
+- Color: **brand palette from pl.routemate.com** — orange #EA580C accent, navy #1B2431 text,
   **white app background** (user decision; no tinted "paper"), #F0F4F8 / #FFF4EB secondary surfaces.
   Status never by color alone; body text contrast ≥ 4.5:1, large text / UI ≥ 3:1
   (white on brand orange is 3.6:1 → only large/bold text on orange).
-- Type: **Montserrat only** (autofixer brand face; user decision), ratio ~1.25 scale,
+- Type: **Montserrat only** (routemate brand face; user decision), ratio ~1.25 scale,
   max ~5 sizes per screen, hierarchy via weight/color, **tabular numerals** for metrics.
 - Spacing: 4pt scale (4, 8, 12, 16, 24, 40, 64), use `gap`, vary rhythm.
   Depth from surfaces/weight, **no shadows**, no card-in-card,

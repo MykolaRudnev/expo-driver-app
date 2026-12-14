@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 15:41:36
 
-Project: /home/miki/Projects/AI/recrutment-projects/autofixer (Expo SDK 58 + TS). Jest is configured in package.json (preset jest-expo, setup ./jest.setup.ts which already mocks reanimated, gesture-handler, expo-haptics). Run with `npm test`.
+Project: /home/miki/Projects/AI/recrutment-projects/routemate (Expo SDK 58 + TS). Jest is configured in package.json (preset jest-expo, setup ./jest.setup.ts which already mocks reanimated, gesture-handler, expo-haptics). Run with `npm test`.
 
 Write unit tests for the pure logic and hooks. Do not change production code; report bugs instead.
 
@@ -24,7 +24,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat CLAUDE.md | head -50; cat package.json | grep -A15 '\"jest\"'; cat jest.setup.ts; cat src/logic/service.ts src/logic/pickTip.ts src/logic/haptics.ts src/hooks/useMechanicNote.ts src/types/garage.ts; ls src/* ; cat src/theme/semantic.ts"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat CLAUDE.md | head -50; cat package.json | grep -A15 '\"jest\"'; cat jest.setup.ts; cat src/logic/service.ts src/logic/pickTip.ts src/logic/haptics.ts src/hooks/useMechanicNote.ts src/types/garage.ts; ls src/* ; cat src/theme/semantic.ts"}
 ```
 
 ### ↩️ · 2026-12-08 15:41:37
@@ -32,7 +32,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-# autofixer — driver home screen (recruitment task)
+# routemate — driver home screen (recruitment task)
 
 AI-native pair session. The user directs and reviews; Claude proposes and builds.
 Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -43,7 +43,7 @@ into the README "What I'd do next", not into rushed code.
 - React Native + **Expo + TypeScript**, starts with `npx expo start`.
   Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 - No backend, no login. Data is local JSON in `src/data/*.json`.
-- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
   Not a static picture: content depends on state, cards/list generated from data,
   one simple interaction that visibly changes something on screen.
 - **Button → bottom drawer** containing: random text (different on every open, never the
@@ -76,7 +76,7 @@ into the README "What I'd do next", not into rushed code.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat src/data/index.ts; head -c 600 src/data/tips.json; grep -n '\"id\"\\|\"name\"\\|nextService' src/data/garage.json | head -30; cat src/theme/primitives.ts | head -40"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat src/data/index.ts; head -c 600 src/data/tips.json; grep -n '\"id\"\\|\"name\"\\|nextService' src/data/garage.json | head -30; cat src/theme/primitives.ts | head -40"}
 ```
 
 ### ↩️ · 2026-12-08 15:41:39
@@ -119,7 +119,7 @@ export const tips: readonly Tip[] = tipsJson.tips;
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; grep -c '\"id\"' src/data/tips.json\ncat > src/logic/service.test.ts <<'EOF'\nimport { cars } from '../data';\nimport type { Car, Due, MonthlyKm } from '../types/garage';\nimport { averageKmPerMonth, buildCarView, formatDate, formatKm, formatMonth, remaining } from './service';\n\nconst now = new Date('2026-12-08T12:00:00Z');\nconst twoMonths: MonthlyKm[] = [\n  { month: '2026-10', km: 1000 },\n  { month: '2026-11', km: 1000 },\n];\n\nfunction car(overrides: Partial<Car>): Car {\n  return { id: 'c', name: 'C', model: 'M', odometerKm: 10_000, nextService: null, items: [], monthlyKm: twoMonths, ...overrides };\n}\n\ndescribe('formatters', () => {\n  it('formatKm groups thousands', () => {\n    expect(formatKm(125660)).toBe('125 660');\n    expect(formatKm(999)).toBe('999');\n    expect(formatKm(1000.4)).toBe('1 000');\n  });\n  it('formatDate', () => {\n    expect(formatDate('2027-02-14')).toBe('14 Feb 2027');\n  });\n  it('formatMonth', () => {\n    expect(formatMonth('2026-07')).toBe('Jul');\n    expect(formatMonth('2026-12')).toBe('Dec');\n  });\n});\n\ndescribe('averageKmPerMonth', () => {\n  it('is null below 2 months', () => {\n    expect(averageKmPerMonth(car({ monthlyKm: [] }))).toBeNull();\n    expect(averageKmPerMonth(car({ monthlyKm: [{ month: '2026-11', km: 900 }] }))).toBeNull();\n  });\n  it('averages', () => {\n    expect(averageKmPerMonth(car({ monthlyKm: [{ month: '2026-10', km: 800 }, { month: '2026-11', km: 1200 }] }))).toBe(1000);\n  });\n});\n\ndescribe('remaining', () => {\n  const kmDue = (km: number): Due => ({ km, date: null });\n  const dateDue = (date: string): Due => ({ km: null, date });\n\n  it('km thresholds', () => {\n    expect(remaining(kmDue(11_001), 10_000, null, now).status).toBe('ok');\n    expect(remaining(kmDue(11_000), 10_000, null, now).status).toBe('soon');\n    expect(remaining(kmDue(10_001), 10_000, null, now).status).toBe('soon');\n    expect(remaining(kmDue(10_000), 10_000, null, now).status).toBe('overdue');\n    expect(remaining(kmDue(9_000), 10_000, null, now).status).toBe('overdue');\n    expect(remaining(kmDue(11_001), 10_000, null, now).kmLeft).toBe(1001);\n  });\n\n  it('date thresholds', () => {\n    expect(remaining(dateDue('2027-01-08'), 0, null, now).status).toBe('ok'); // 31 days\n    expect(remaining(dateDue('2027-01-07'), 0, null, now).status).toBe('soon'); // 30 days\n    expect(remaining(dateDue('2026-12-08'), 0, null, now).status).toBe('soon'); // due today\n    expect(remaining(dateDue('2026-12-07'), 0, null, now).status).toBe('overdue');\n    expect(remaining(dateDue('2027-01-07'), 0, null, now).daysLeft).toBe(30);\n  });\n\n  it('the worse of km and date wins', () => {\n    expect(remaining({ km: 50_000, date: '2026-12-01' }, 10_000, null, now).status).toBe('overdue');\n    expect(remaining({ km: 10_500, date: '2028-01-01' }, 10_000, null, now).status).toBe('soon');\n  });\n\n  it('lead: km-only is km, date-only i
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; grep -c '\"id\"' src/data/tips.json\ncat > src/logic/service.test.ts <<'EOF'\nimport { cars } from '../data';\nimport type { Car, Due, MonthlyKm } from '../types/garage';\nimport { averageKmPerMonth, buildCarView, formatDate, formatKm, formatMonth, remaining } from './service';\n\nconst now = new Date('2026-12-08T12:00:00Z');\nconst twoMonths: MonthlyKm[] = [\n  { month: '2026-10', km: 1000 },\n  { month: '2026-11', km: 1000 },\n];\n\nfunction car(overrides: Partial<Car>): Car {\n  return { id: 'c', name: 'C', model: 'M', odometerKm: 10_000, nextService: null, items: [], monthlyKm: twoMonths, ...overrides };\n}\n\ndescribe('formatters', () => {\n  it('formatKm groups thousands', () => {\n    expect(formatKm(125660)).toBe('125 660');\n    expect(formatKm(999)).toBe('999');\n    expect(formatKm(1000.4)).toBe('1 000');\n  });\n  it('formatDate', () => {\n    expect(formatDate('2027-02-14')).toBe('14 Feb 2027');\n  });\n  it('formatMonth', () => {\n    expect(formatMonth('2026-07')).toBe('Jul');\n    expect(formatMonth('2026-12')).toBe('Dec');\n  });\n});\n\ndescribe('averageKmPerMonth', () => {\n  it('is null below 2 months', () => {\n    expect(averageKmPerMonth(car({ monthlyKm: [] }))).toBeNull();\n    expect(averageKmPerMonth(car({ monthlyKm: [{ month: '2026-11', km: 900 }] }))).toBeNull();\n  });\n  it('averages', () => {\n    expect(averageKmPerMonth(car({ monthlyKm: [{ month: '2026-10', km: 800 }, { month: '2026-11', km: 1200 }] }))).toBe(1000);\n  });\n});\n\ndescribe('remaining', () => {\n  const kmDue = (km: number): Due => ({ km, date: null });\n  const dateDue = (date: string): Due => ({ km: null, date });\n\n  it('km thresholds', () => {\n    expect(remaining(kmDue(11_001), 10_000, null, now).status).toBe('ok');\n    expect(remaining(kmDue(11_000), 10_000, null, now).status).toBe('soon');\n    expect(remaining(kmDue(10_001), 10_000, null, now).status).toBe('soon');\n    expect(remaining(kmDue(10_000), 10_000, null, now).status).toBe('overdue');\n    expect(remaining(kmDue(9_000), 10_000, null, now).status).toBe('overdue');\n    expect(remaining(kmDue(11_001), 10_000, null, now).kmLeft).toBe(1001);\n  });\n\n  it('date thresholds', () => {\n    expect(remaining(dateDue('2027-01-08'), 0, null, now).status).toBe('ok'); // 31 days\n    expect(remaining(dateDue('2027-01-07'), 0, null, now).status).toBe('soon'); // 30 days\n    expect(remaining(dateDue('2026-12-08'), 0, null, now).status).toBe('soon'); // due today\n    expect(remaining(dateDue('2026-12-07'), 0, null, now).status).toBe('overdue');\n    expect(remaining(dateDue('2027-01-07'), 0, null, now).daysLeft).toBe(30);\n  });\n\n  it('the worse of km and date wins', () => {\n    expect(remaining({ km: 50_000, date: '2026-12-01' }, 10_000, null, now).status).toBe('overdue');\n    expect(remaining({ km: 10_500, date: '2028-01-01' }, 10_000, null, now).status).toBe('soon');\n  });\n\n  it('lead: km-only is km, date-only i
 ```
 
 ### ↩️ · 2026-12-08 15:42:17
@@ -182,7 +182,7 @@ renderHook is async in this RNTL version. Await it, and make act calls async.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; f=src/hooks/useMechanicNote.test.ts\nsed -i 's/ = renderHook(/ = await renderHook(/; s/act(() => \\(result[^)]*)\\));/await act(async () => \\1);/; s/^\\(\\s*\\)it(\\(.*\\), () => {/\\1it(\\2, async () => {/' $f\nnpm test 2>&1 | grep -v '^\\s*$' | tail -30; npx tsc --noEmit 2>&1 | tail"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; f=src/hooks/useMechanicNote.test.ts\nsed -i 's/ = renderHook(/ = await renderHook(/; s/act(() => \\(result[^)]*)\\));/await act(async () => \\1);/; s/^\\(\\s*\\)it(\\(.*\\), () => {/\\1it(\\2, async () => {/' $f\nnpm test 2>&1 | grep -v '^\\s*$' | tail -30; npx tsc --noEmit 2>&1 | tail"}
 ```
 
 ### ↩️ · 2026-12-08 15:43:29
@@ -190,7 +190,7 @@ renderHook is async in this RNTL version. Await it, and make act calls async.
 <details><summary>wynik narzędzia</summary>
 
 ```
-> autofixer@1.0.0 test
+> routemate@1.0.0 test
 > jest
 FAIL src/logic/service.test.ts
   ● formatters › formatKm groups thousands
@@ -217,7 +217,7 @@ Ran all test suites.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; grep -n 'replace(/' src/logic/service.ts | od -c | sed -n 1,8p | grep -n '342'"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; grep -n 'replace(/' src/logic/service.ts | od -c | sed -n 1,8p | grep -n '342'"}
 ```
 
 ### ↩️ · 2026-12-08 15:43:30
@@ -237,7 +237,7 @@ It's U+202F; use an escape in the test.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; sed -i \"s/toBe('125 660')/toBe('125\\\\\\\\u202F660')/; s/toBe('1 000')/toBe('1\\\\\\\\u202F000')/\" src/logic/service.test.ts; grep -n 'u202F' src/logic/service.test.ts; npm test 2>&1 | grep -E '^(Tests|Test Suites|FAIL)|●'; npx tsc --noEmit && echo tsc ok"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; sed -i \"s/toBe('125 660')/toBe('125\\\\\\\\u202F660')/; s/toBe('1 000')/toBe('1\\\\\\\\u202F000')/\" src/logic/service.test.ts; grep -n 'u202F' src/logic/service.test.ts; npm test 2>&1 | grep -E '^(Tests|Test Suites|FAIL)|●'; npx tsc --noEmit && echo tsc ok"}
 ```
 
 ### ↩️ · 2026-12-08 15:43:35
@@ -257,7 +257,7 @@ tsc ok
 
 **🔧 SubagentHandback**
 ```json
-{"message": "All five test files are added; `npm test` gives 5 suites and 41 tests, all passing, and `npx tsc --noEmit` is clean. The tests found no production bugs. I made no production changes and did not commit.\n\nFiles added:\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/src/logic/service.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/src/logic/pickTip.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/src/logic/haptics.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/src/hooks/useMechanicNote.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/src/theme/theme.test.ts`\n\nThings that differ from what you might expect:\n- **`formatKm` separator:** it groups thousands with U+202F (narrow no-break space), not a plain space, and the doc comment says so. The test asserts `'125 660'`. If you meant a regular space, that is a decision for you.\n- **`renderHook` is async in this version of `@testing-library/react-native`:** it returns a Promise, so the hook tests `await` it and use `await act(async …)`.\n- **Real tips in the hook test:** it uses the real 12-tip pool from `src/data`, not a mocked one.\n- **Overdue boundary:** a due date of today counts as `soon`, not `overdue`, because `Math.ceil` turns -0.5 days into -0. I only tested this, and it looks intentional.\n\nNot checked: component tests (drawer states, content rendering) were not in this task."}
+{"message": "All five test files are added; `npm test` gives 5 suites and 41 tests, all passing, and `npx tsc --noEmit` is clean. The tests found no production bugs. I made no production changes and did not commit.\n\nFiles added:\n- `/home/miki/Projects/AI/recrutment-projects/routemate/src/logic/service.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/routemate/src/logic/pickTip.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/routemate/src/logic/haptics.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/routemate/src/hooks/useMechanicNote.test.ts`\n- `/home/miki/Projects/AI/recrutment-projects/routemate/src/theme/theme.test.ts`\n\nThings that differ from what you might expect:\n- **`formatKm` separator:** it groups thousands with U+202F (narrow no-break space), not a plain space, and the doc comment says so. The test asserts `'125 660'`. If you meant a regular space, that is a decision for you.\n- **`renderHook` is async in this version of `@testing-library/react-native`:** it returns a Promise, so the hook tests `await` it and use `await act(async …)`.\n- **Real tips in the hook test:** it uses the real 12-tip pool from `src/data`, not a mocked one.\n- **Overdue boundary:** a due date of today counts as `soon`, not `overdue`, because `Math.ceil` turns -0.5 days into -0. I only tested this, and it looks intentional.\n\nNot checked: component tests (drawer states, content rendering) were not in this task."}
 ```
 
 ### ↩️ · 2026-12-08 15:43:39

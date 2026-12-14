@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 16:21:41
 
-Project: /home/miki/Projects/AI/recrutment-projects/autofixer (Expo SDK 58 + TS, react-native-web). @playwright/test 1.65.2 is already installed as a devDependency, and Chromium browsers are already in ~/.cache/ms-playwright (do NOT download anything). package.json already has "test:e2e": "playwright test". Jest ignores /e2e/. Don't change production code; report bugs. Don't commit. Only touch playwright.config.ts, e2e/**, and .gitignore (add playwright-report/ and test-results/).
+Project: /home/miki/Projects/AI/recrutment-projects/routemate (Expo SDK 58 + TS, react-native-web). @playwright/test 1.65.2 is already installed as a devDependency, and Chromium browsers are already in ~/.cache/ms-playwright (do NOT download anything). package.json already has "test:e2e": "playwright test". Jest ignores /e2e/. Don't change production code; report bugs. Don't commit. Only touch playwright.config.ts, e2e/**, and .gitignore (add playwright-report/ and test-results/).
 
 Ports: 8081 belongs to another project of the user — never touch it. 8082 is my dev server — don't kill it. Use port 8090 for your own server.
 
@@ -30,7 +30,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/CLAUDE.md"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/CLAUDE.md"}
 ```
 
 ### ↩️ · 2026-12-08 16:21:42
@@ -38,7 +38,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-1	# autofixer — driver home screen (recruitment task)
+1	# routemate — driver home screen (recruitment task)
 2	
 3	AI-native pair session. The user directs and reviews; Claude proposes and builds.
 4	Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -49,7 +49,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 9	- React Native + **Expo + TypeScript**, starts with `npx expo start`.
 10	  Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 11	- No backend, no login. Data is local JSON in `src/data/*.json`.
-12	- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+12	- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
 13	  Not a static picture: content depends on state, cards/list generated from data,
 14	  one simple interaction that visibly changes something on screen.
 15	- **Button → bottom drawer** containing: random text (different on every open, never the
@@ -78,7 +78,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat .gitignore | tail -15; ls; ls e2e 2>&1; head -c 600 src/data/tips.json; grep -rn \"Ustawienia\\|Notatka mechanika\\|accessibilityLabel\" src --include=*.tsx | head -30"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat .gitignore | tail -15; ls; ls e2e 2>&1; head -c 600 src/data/tips.json; grep -rn \"Ustawienia\\|Notatka mechanika\\|accessibilityLabel\" src --include=*.tsx | head -30"}
 ```
 
 ### ↩️ · 2026-12-08 16:21:43
@@ -135,7 +135,7 @@ ls: cannot access 'e2e': No such file or directory
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; grep -rn \"accessibilityLabel\\|aria-label\\|accessibilityRole\" src | head -30; grep -rn \"Ustawienia\\|Notatka mechanika\\|Jeździsz\\|English\\|Przegląd roczny\" src | head -20; python3 -c \"\nimport json;print([t['text']['pl'] for t in json.load(open('src/data/tips.json'))['tips']])\" | head -c 300; ls src/*"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; grep -rn \"accessibilityLabel\\|aria-label\\|accessibilityRole\" src | head -30; grep -rn \"Ustawienia\\|Notatka mechanika\\|Jeździsz\\|English\\|Przegląd roczny\" src | head -20; python3 -c \"\nimport json;print([t['text']['pl'] for t in json.load(open('src/data/tips.json'))['tips']])\" | head -c 300; ls src/*"}
 ```
 
 ### ↩️ · 2026-12-08 16:21:45
@@ -216,7 +216,7 @@ garage.ts
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat src/components/MechanicDrawer.tsx src/components/NoteButton.tsx src/components/SettingsSheet.tsx | head -300"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat src/components/MechanicDrawer.tsx src/components/NoteButton.tsx src/components/SettingsSheet.tsx | head -300"}
 ```
 
 ### ↩️ · 2026-12-08 16:21:46
@@ -297,7 +297,7 @@ export function MechanicDrawer({ note, car, chart, onRise, onRest }: MechanicDra
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; mkdir e2e\ncat > playwright.config.ts <<'EOF'\nimport { defineConfig, devices } from '@playwright/test';\n\nexport default defineConfig({\n  testDir: './e2e',\n  reporter: [['list'], ['html', { open: 'never' }]],\n  use: {\n    ...devices['Desktop Chrome'],\n    viewport: { width: 412, height: 915 },\n    colorScheme: 'light',\n    reducedMotion: 'no-preference',\n    baseURL: 'http://localhost:8090',\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],\n  webServer: {\n    command: 'CI=1 npx expo start --web --port 8090',\n    url: 'http://localhost:8090',\n    reuseExistingServer: !process.env.CI,\n    timeout: 180_000,\n  },\n});\nEOF\nprintf '\\n# Playwright\\nplaywright-report/\\ntest-results/\\n' >> .gitignore\ncat > e2e/main-flow.spec.ts <<'EOF'\nimport { expect, test, type Page } from '@playwright/test';\nimport tips from '../src/data/tips.json';\n\nconst plTips = tips.tips.map((t) => t.text.pl);\nconst noteButton = (page: Page) => page.getByRole('button', { name: 'Notatka mechanika' });\n\n// The visible tip is the one tip text that appears on the page.\nasync function visibleTip(page: Page): Promise<string> {\n  for (const tip of plTips) {\n    if (await page.getByText(tip, { exact: true }).isVisible()) return tip;\n  }\n  throw new Error('no known tip visible');\n}\n\ntest.beforeEach(async ({ page }) => {\n  await page.goto('/');\n  await expect(page.getByRole('button', { name: 'Ustawienia' })).toBeVisible();\n});\n\ntest('main screen renders data-driven content', async ({ page }) => {\n  for (const name of ['Škoda Octavia Combi 2019', 'Toyota Yaris Hybrid 2017', 'Škoda Fabia 2026']) {\n    await expect(page.getByRole('radio', { name })).toBeVisible();\n  }\n  await expect(page.getByText('Klocki hamulcowe (przód) — wkrótce')).toBeVisible();\n  await expect(page.getByText(/2\\s?340\\s?km/).first()).toBeVisible();\n});\n\ntest('selecting a car changes the screen', async ({ page }) => {\n  const octavia = page.getByRole('radio', { name: 'Škoda Octavia Combi 2019' });\n  const yaris = page.getByRole('radio', { name: 'Toyota Yaris Hybrid 2017' });\n  await yaris.click();\n  await expect(yaris).toHaveAttribute('aria-checked', 'true');\n  await expect(page.getByText('Przegląd roczny — po terminie')).toBeVisible();\n  await expect(page.getByText('Klocki hamulcowe (przód) — wkrótce')).toHaveCount(0);\n  await expect(octavia).toHaveAttribute('aria-checked', 'false');\n  await page.getByRole('radio', { name: 'Škoda Fabia 2026' }).click();\n  await expect(page.getByText('Brak historii serwisowej')).toBeVisible();\n});\n\ntest('drawer opens with tip, image and chart, then closes', async ({ page }) => {\n  const btn = noteButton(page);\n  await expect(btn).toHaveAttribute('aria-expanded', 'false');\n  await btn.click();\n  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  awai
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; mkdir e2e\ncat > playwright.config.ts <<'EOF'\nimport { defineConfig, devices } from '@playwright/test';\n\nexport default defineConfig({\n  testDir: './e2e',\n  reporter: [['list'], ['html', { open: 'never' }]],\n  use: {\n    ...devices['Desktop Chrome'],\n    viewport: { width: 412, height: 915 },\n    colorScheme: 'light',\n    reducedMotion: 'no-preference',\n    baseURL: 'http://localhost:8090',\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],\n  webServer: {\n    command: 'CI=1 npx expo start --web --port 8090',\n    url: 'http://localhost:8090',\n    reuseExistingServer: !process.env.CI,\n    timeout: 180_000,\n  },\n});\nEOF\nprintf '\\n# Playwright\\nplaywright-report/\\ntest-results/\\n' >> .gitignore\ncat > e2e/main-flow.spec.ts <<'EOF'\nimport { expect, test, type Page } from '@playwright/test';\nimport tips from '../src/data/tips.json';\n\nconst plTips = tips.tips.map((t) => t.text.pl);\nconst noteButton = (page: Page) => page.getByRole('button', { name: 'Notatka mechanika' });\n\n// The visible tip is the one tip text that appears on the page.\nasync function visibleTip(page: Page): Promise<string> {\n  for (const tip of plTips) {\n    if (await page.getByText(tip, { exact: true }).isVisible()) return tip;\n  }\n  throw new Error('no known tip visible');\n}\n\ntest.beforeEach(async ({ page }) => {\n  await page.goto('/');\n  await expect(page.getByRole('button', { name: 'Ustawienia' })).toBeVisible();\n});\n\ntest('main screen renders data-driven content', async ({ page }) => {\n  for (const name of ['Škoda Octavia Combi 2019', 'Toyota Yaris Hybrid 2017', 'Škoda Fabia 2026']) {\n    await expect(page.getByRole('radio', { name })).toBeVisible();\n  }\n  await expect(page.getByText('Klocki hamulcowe (przód) — wkrótce')).toBeVisible();\n  await expect(page.getByText(/2\\s?340\\s?km/).first()).toBeVisible();\n});\n\ntest('selecting a car changes the screen', async ({ page }) => {\n  const octavia = page.getByRole('radio', { name: 'Škoda Octavia Combi 2019' });\n  const yaris = page.getByRole('radio', { name: 'Toyota Yaris Hybrid 2017' });\n  await yaris.click();\n  await expect(yaris).toHaveAttribute('aria-checked', 'true');\n  await expect(page.getByText('Przegląd roczny — po terminie')).toBeVisible();\n  await expect(page.getByText('Klocki hamulcowe (przód) — wkrótce')).toHaveCount(0);\n  await expect(octavia).toHaveAttribute('aria-checked', 'false');\n  await page.getByRole('radio', { name: 'Škoda Fabia 2026' }).click();\n  await expect(page.getByText('Brak historii serwisowej')).toBeVisible();\n});\n\ntest('drawer opens with tip, image and chart, then closes', async ({ page }) => {\n  const btn = noteButton(page);\n  await expect(btn).toHaveAttribute('aria-expanded', 'false');\n  await btn.click();\n  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  awai
 ```
 
 ### ↩️ · 2026-12-08 16:22:01
@@ -402,7 +402,7 @@ chrome-linux64
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; ls ~/.cache/ms-playwright/chromium_headless_shell-1254/*/ | head -3\npython3 - <<'EOF'\np='playwright.config.ts'\ns=open(p).read()\ns=s.replace(\"import { defineConfig\",\"import { existsSync } from 'node:fs';\\nimport { homedir } from 'node:os';\\nimport { defineConfig\")\ns=s.replace(\"export default\",\"// Fallback for machines whose cached browser build is older than this Playwright expects.\\nconst cached = `${homedir()}/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell`;\\nconst executablePath = existsSync(cached) ? cached : undefined;\\n\\nexport default\",1)\ns=s.replace(\"use: { browserName: 'chromium' }\",\"use: { browserName: 'chromium', launchOptions: { executablePath } }\")\nopen(p,'w').write(s)\nEOF\n(npm run test:e2e 2>&1 | tail -60)", "timeout": 400000}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; ls ~/.cache/ms-playwright/chromium_headless_shell-1254/*/ | head -3\npython3 - <<'EOF'\np='playwright.config.ts'\ns=open(p).read()\ns=s.replace(\"import { defineConfig\",\"import { existsSync } from 'node:fs';\\nimport { homedir } from 'node:os';\\nimport { defineConfig\")\ns=s.replace(\"export default\",\"// Fallback for machines whose cached browser build is older than this Playwright expects.\\nconst cached = `${homedir()}/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell`;\\nconst executablePath = existsSync(cached) ? cached : undefined;\\n\\nexport default\",1)\ns=s.replace(\"use: { browserName: 'chromium' }\",\"use: { browserName: 'chromium', launchOptions: { executablePath } }\")\nopen(p,'w').write(s)\nEOF\n(npm run test:e2e 2>&1 | tail -60)", "timeout": 400000}
 ```
 
 ### ↩️ · 2026-12-08 16:22:22
@@ -414,7 +414,7 @@ ABOUT
 LICENSE.headless_shell
 chrome-headless-shell
 
-> autofixer@1.0.0 test:e2e
+> routemate@1.0.0 test:e2e
 > playwright test
 
 
@@ -443,7 +443,7 @@ Running 5 tests using 1 worker
       67 | });
       68 |
       69 | test('language switch translates the screen', async ({ page }) => {
-        at /home/miki/Projects/AI/recrutment-projects/autofixer/e2e/main-flow.spec.ts:66:68
+        at /home/miki/Projects/AI/recrutment-projects/routemate/e2e/main-flow.spec.ts:66:68
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/main-flow-random-tip-differs-between-opens-chromium/test-failed-1.png
@@ -461,7 +461,7 @@ Running 5 tests using 1 worker
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/test-results/main-flow-random-tip-differs-between-opens-chromium/test-failed-1.png"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/test-results/main-flow-random-tip-differs-between-opens-chromium/test-failed-1.png"}
 ```
 
 ### ↩️ · 2026-12-08 16:22:24
@@ -477,7 +477,7 @@ Running 5 tests using 1 worker
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat src/hooks/useMechanicNote.ts src/logic/pickTip.ts"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat src/hooks/useMechanicNote.ts src/logic/pickTip.ts"}
 ```
 
 ### ↩️ · 2026-12-08 16:22:25
@@ -541,7 +541,7 @@ export function pickTip(tips: readonly Tip[], previousId: string | null, rng: ()
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat > e2e/dbg.spec.ts <<'EOF'\nimport { test } from '@playwright/test';\ntest('dbg', async ({ page }) => {\n  await page.goto('/');\n  const b = page.getByRole('button', { name: 'Notatka mechanika' });\n  for (let i = 0; i < 4; i++) {\n    await b.click();\n    await page.waitForTimeout(1500);\n    console.log(i, await b.getAttribute('aria-expanded'), await page.locator('div[dir]').evaluateAll(els => els.filter(e=>e.children.length===0 && (e.textContent||'').length>60).map(e=>e.textContent)));\n  }\n});\nEOF\nnpx playwright test e2e/dbg.spec.ts 2>&1 | grep -v \"^$\" | head -30; rm e2e/dbg.spec.ts", "timeout": 200000}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat > e2e/dbg.spec.ts <<'EOF'\nimport { test } from '@playwright/test';\ntest('dbg', async ({ page }) => {\n  await page.goto('/');\n  const b = page.getByRole('button', { name: 'Notatka mechanika' });\n  for (let i = 0; i < 4; i++) {\n    await b.click();\n    await page.waitForTimeout(1500);\n    console.log(i, await b.getAttribute('aria-expanded'), await page.locator('div[dir]').evaluateAll(els => els.filter(e=>e.children.length===0 && (e.textContent||'').length>60).map(e=>e.textContent)));\n  }\n});\nEOF\nnpx playwright test e2e/dbg.spec.ts 2>&1 | grep -v \"^$\" | head -30; rm e2e/dbg.spec.ts", "timeout": 200000}
 ```
 
 ### ↩️ · 2026-12-08 16:22:38
@@ -571,7 +571,7 @@ Running 1 test using 1 worker
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat > e2e/dbg.spec.ts <<'EOF'\nimport { test } from '@playwright/test';\ntest('dbg', async ({ page }) => {\n  await page.goto('/');\n  const b = page.getByRole('button', { name: 'Notatka mechanika' });\n  const dump = async (l:string)=>console.log(l, await b.getAttribute('aria-expanded'), await page.locator('div[dir]').evaluateAll(els => els.filter(e=>e.children.length===0 && (e.textContent||'').length>60).map(e=>(e.textContent||'').slice(0,25))));\n  await b.click(); await dump('open1');\n  await b.click(); await dump('close');\n  await b.click(); await dump('open2 immediately');\n  await page.waitForTimeout(1500); await dump('open2 later');\n});\nEOF\nnpx playwright test e2e/dbg.spec.ts 2>&1 | grep -v \"^$\" | head -30; rm e2e/dbg.spec.ts", "timeout": 200000}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat > e2e/dbg.spec.ts <<'EOF'\nimport { test } from '@playwright/test';\ntest('dbg', async ({ page }) => {\n  await page.goto('/');\n  const b = page.getByRole('button', { name: 'Notatka mechanika' });\n  const dump = async (l:string)=>console.log(l, await b.getAttribute('aria-expanded'), await page.locator('div[dir]').evaluateAll(els => els.filter(e=>e.children.length===0 && (e.textContent||'').length>60).map(e=>(e.textContent||'').slice(0,25))));\n  await b.click(); await dump('open1');\n  await b.click(); await dump('close');\n  await b.click(); await dump('open2 immediately');\n  await page.waitForTimeout(1500); await dump('open2 later');\n});\nEOF\nnpx playwright test e2e/dbg.spec.ts 2>&1 | grep -v \"^$\" | head -30; rm e2e/dbg.spec.ts", "timeout": 200000}
 ```
 
 ### ↩️ · 2026-12-08 16:22:53
@@ -593,7 +593,7 @@ open2 later true [ 'Pisk przy hamowaniu to cz' ]
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; python3 - <<'EOF'\np='e2e/main-flow.spec.ts'\ns=open(p).read()\ns=s.replace(\"// The visible tip\",\"\"\"// The sheet ignores toggles mid-animation, so wait until the button stops moving.\nasync function settled(page: Page) {\n  let prev = NaN;\n  await expect\n    .poll(async () => {\n      const y = (await noteButton(page).boundingBox())?.y ?? NaN;\n      const still = y === prev;\n      prev = y;\n      return still;\n    })\n    .toBe(true);\n}\n\n// The visible tip\"\"\")\ns=s.replace(\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  let first\"\"\",\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  await settled(page);\n  let first\"\"\")\ns=s.replace(\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'false');\n  await btn.click();\n  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  await expect.poll(() => visibleTip(page).catch(() => first))\"\"\",\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'false');\n  await settled(page);\n  await btn.click();\n  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  await expect.poll(() => visibleTip(page).catch(() => first))\"\"\")\ns=s.replace(\"\"\"  await expect(page.getByRole('img', { name: 'Škoda Octavia Combi 2019' })).toBeVisible();\n  await expect(page.getByText(/Jeździsz ~.*km \\\\/ mies\\\\./)).toBeVisible();\n\"\"\",\"\"\"  await expect(page.getByRole('img', { name: 'Škoda Octavia Combi 2019' })).toBeVisible();\n  await expect(page.getByText(/Jeździsz ~.*km \\\\/ mies\\\\./)).toBeVisible();\n  await settled(page);\n\"\"\")\nopen(p,'w').write(s)\nEOF\nfor i in 1 2 3; do npm run test:e2e 2>&1 | grep -E \"✓|✘|passed|failed|Error\"; done", "timeout": 500000}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; python3 - <<'EOF'\np='e2e/main-flow.spec.ts'\ns=open(p).read()\ns=s.replace(\"// The visible tip\",\"\"\"// The sheet ignores toggles mid-animation, so wait until the button stops moving.\nasync function settled(page: Page) {\n  let prev = NaN;\n  await expect\n    .poll(async () => {\n      const y = (await noteButton(page).boundingBox())?.y ?? NaN;\n      const still = y === prev;\n      prev = y;\n      return still;\n    })\n    .toBe(true);\n}\n\n// The visible tip\"\"\")\ns=s.replace(\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  let first\"\"\",\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  await settled(page);\n  let first\"\"\")\ns=s.replace(\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'false');\n  await btn.click();\n  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  await expect.poll(() => visibleTip(page).catch(() => first))\"\"\",\"\"\"  await expect(btn).toHaveAttribute('aria-expanded', 'false');\n  await settled(page);\n  await btn.click();\n  await expect(btn).toHaveAttribute('aria-expanded', 'true');\n  await expect.poll(() => visibleTip(page).catch(() => first))\"\"\")\ns=s.replace(\"\"\"  await expect(page.getByRole('img', { name: 'Škoda Octavia Combi 2019' })).toBeVisible();\n  await expect(page.getByText(/Jeździsz ~.*km \\\\/ mies\\\\./)).toBeVisible();\n\"\"\",\"\"\"  await expect(page.getByRole('img', { name: 'Škoda Octavia Combi 2019' })).toBeVisible();\n  await expect(page.getByText(/Jeździsz ~.*km \\\\/ mies\\\\./)).toBeVisible();\n  await settled(page);\n\"\"\")\nopen(p,'w').write(s)\nEOF\nfor i in 1 2 3; do npm run test:e2e 2>&1 | grep -E \"✓|✘|passed|failed|Error\"; done", "timeout": 500000}
 ```
 
 ### ↩️ · 2026-12-08 16:23:43
@@ -635,7 +635,7 @@ open2 later true [ 'Pisk przy hamowaniu to cz' ]
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; sed -i \"s/await expect.poll(() => visibleTip(page)).toBeTruthy();/await expect.poll(() => visibleTip(page).catch(() => '')).not.toBe('');/\" e2e/main-flow.spec.ts\nfor i in 1 2 3 4; do npm run test:e2e 2>&1 | grep -E \"✘|passed|failed\"; done", "timeout": 500000}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; sed -i \"s/await expect.poll(() => visibleTip(page)).toBeTruthy();/await expect.poll(() => visibleTip(page).catch(() => '')).not.toBe('');/\" e2e/main-flow.spec.ts\nfor i in 1 2 3 4; do npm run test:e2e 2>&1 | grep -E \"✘|passed|failed\"; done", "timeout": 500000}
 ```
 
 ### ↩️ · 2026-12-08 16:24:45
@@ -654,7 +654,7 @@ open2 later true [ 'Pisk przy hamowaniu to cz' ]
 
 **🔧 SubagentHandback**
 ```json
-{"message": "The E2E suite is green: 5 tests passed, 0 failed. I ran it 4 times in a row on the final version, with the same result each time (about 14 s per run). Skia and victory-native did not break the web build, so there is no Maestro question.\n\n**Files added or changed**\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/playwright.config.ts`: built to your spec (port 8090, `reuseExistingServer: !process.env.CI`, 180 s timeout, trace and screenshot on failure). Because of the executablePath workaround below, it also imports `node:fs` and `node:os`.\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/e2e/main-flow.spec.ts`: 5 tests covering render, car selection, drawer open/close with tip, image and chart, random tip, and language switch.\n- `/home/miki/Projects/AI/recrutment-projects/autofixer/.gitignore`: added `playwright-report/` and `test-results/`.\n\n**Environment issue and workaround**\n- Playwright 1.65.2 wants `chromium_headless_shell-1255`, but the cache only has up to 1254. Without a fix every test fails with \"Executable doesn't exist\".\n- The config now uses the cached 1254 headless shell through `launchOptions.executablePath`. It only does this if that file exists, so on a machine with the matching build it uses the default.\n- Nothing was downloaded. A cleaner fix is a one-time `npx playwright install chromium`, after which you can drop the workaround.\n\n**Test notes**\n- The \"2 340 km\" sticker matches with `/2\\s?340\\s?km/`, and this works.\n- The sheet stays mounted after it closes, sliding off-screen, so `toBeVisible` would still pass for closed content. The close check uses `aria-expanded=\"false\"` plus `not.toBeInViewport()` on the \"NOTATKA MECHANIKA\" kicker.\n- The settings sheet needed no closing step. After clicking \"English\" the text behind it was already readable in English.\n- The drawer ignores or garbles clicks that land mid-animation, so the tests wait for the button's position to stop changing. This is a polled check, not a fixed sleep.\n- The first two runs had one flaky failure in the open/close test (\"no known tip visible\"). The tip lookup threw inside the poll. I fixed that in the test, and 4 runs since have been clean.\n\n**Possible production bug (low severity)**\n- Toggling the \"Notatka mechanika\" button faster than the spring animation settles leaves the drawer out of sync with its state.\n- In a manual probe with clicks about 0 ms apart, `aria-expanded` lagged the sheet, and one open ended with the previous open's tip still showing instead of a new one.\n- It is unlikely a human hits this. It would be fixable by guarding `onAnimate` or by tracking the sheet's index. I did not change production code.\n\nI did not commit anything."}
+{"message": "The E2E suite is green: 5 tests passed, 0 failed. I ran it 4 times in a row on the final version, with the same result each time (about 14 s per run). Skia and victory-native did not break the web build, so there is no Maestro question.\n\n**Files added or changed**\n- `/home/miki/Projects/AI/recrutment-projects/routemate/playwright.config.ts`: built to your spec (port 8090, `reuseExistingServer: !process.env.CI`, 180 s timeout, trace and screenshot on failure). Because of the executablePath workaround below, it also imports `node:fs` and `node:os`.\n- `/home/miki/Projects/AI/recrutment-projects/routemate/e2e/main-flow.spec.ts`: 5 tests covering render, car selection, drawer open/close with tip, image and chart, random tip, and language switch.\n- `/home/miki/Projects/AI/recrutment-projects/routemate/.gitignore`: added `playwright-report/` and `test-results/`.\n\n**Environment issue and workaround**\n- Playwright 1.65.2 wants `chromium_headless_shell-1255`, but the cache only has up to 1254. Without a fix every test fails with \"Executable doesn't exist\".\n- The config now uses the cached 1254 headless shell through `launchOptions.executablePath`. It only does this if that file exists, so on a machine with the matching build it uses the default.\n- Nothing was downloaded. A cleaner fix is a one-time `npx playwright install chromium`, after which you can drop the workaround.\n\n**Test notes**\n- The \"2 340 km\" sticker matches with `/2\\s?340\\s?km/`, and this works.\n- The sheet stays mounted after it closes, sliding off-screen, so `toBeVisible` would still pass for closed content. The close check uses `aria-expanded=\"false\"` plus `not.toBeInViewport()` on the \"NOTATKA MECHANIKA\" kicker.\n- The settings sheet needed no closing step. After clicking \"English\" the text behind it was already readable in English.\n- The drawer ignores or garbles clicks that land mid-animation, so the tests wait for the button's position to stop changing. This is a polled check, not a fixed sleep.\n- The first two runs had one flaky failure in the open/close test (\"no known tip visible\"). The tip lookup threw inside the poll. I fixed that in the test, and 4 runs since have been clean.\n\n**Possible production bug (low severity)**\n- Toggling the \"Notatka mechanika\" button faster than the spring animation settles leaves the drawer out of sync with its state.\n- In a manual probe with clicks about 0 ms apart, `aria-expanded` lagged the sheet, and one open ended with the previous open's tip still showing instead of a new one.\n- It is unlikely a human hits this. It would be fixable by guarding `onAnimate` or by tracking the sheet's index. I did not change production code.\n\nI did not commit anything."}
 ```
 
 ### ↩️ · 2026-12-08 16:24:53

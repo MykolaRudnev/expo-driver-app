@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 16:48:55
 
-Review the TypeScript of /home/miki/Projects/AI/recrutment-projects/autofixer (Expo SDK 58 app). Read CLAUDE.md (code rules: typed data model, discriminated unions for UI state, no `any`, no lying `as` casts, data separated from views, tokens only in components) and docs/ARCHITECTURE.md first. Scope: src/types, src/data/index.ts, src/logic, src/i18n, src/hooks, src/theme, src/components, src/screens, playwright.config.ts, e2e/*.ts. Skip src/assets/cars/*.ts (generated SVG strings). Read-only: do not edit files. Run `npx tsc --noEmit` to confirm it's clean.
+Review the TypeScript of /home/miki/Projects/AI/recrutment-projects/routemate (Expo SDK 58 app). Read CLAUDE.md (code rules: typed data model, discriminated unions for UI state, no `any`, no lying `as` casts, data separated from views, tokens only in components) and docs/ARCHITECTURE.md first. Scope: src/types, src/data/index.ts, src/logic, src/i18n, src/hooks, src/theme, src/components, src/screens, playwright.config.ts, e2e/*.ts. Skip src/assets/cars/*.ts (generated SVG strings). Read-only: do not edit files. Run `npx tsc --noEmit` to confirm it's clean.
 
 Focus, ranked: type holes (any, unsafe casts, non-null assertions, implicit widening), discriminated unions that aren't exhaustively handled, places where invalid states are representable, boundary typing of the JSON import, magic numbers / raw colors in components that bypass tokens, dead code or unused exports, error handling that swallows real failures. For each finding: file:line, problem, why it matters, minimal fix. Skip nits and documented decisions. Say explicitly if a category is clean. Keep it under ~600 words.
 
@@ -16,7 +16,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat CLAUDE.md | head -60; wc -l docs/ARCHITECTURE.md; find src e2e playwright.config.ts -name '*.ts*' -not -path 'src/assets/cars/*' | xargs wc -l; (npx tsc --noEmit 2>&1 | tail -5)"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat CLAUDE.md | head -60; wc -l docs/ARCHITECTURE.md; find src e2e playwright.config.ts -name '*.ts*' -not -path 'src/assets/cars/*' | xargs wc -l; (npx tsc --noEmit 2>&1 | tail -5)"}
 ```
 
 ### ↩️ · 2026-12-08 16:48:58
@@ -24,7 +24,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-# autofixer — driver home screen (recruitment task)
+# routemate — driver home screen (recruitment task)
 
 AI-native pair session. The user directs and reviews; Claude proposes and builds.
 Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -35,7 +35,7 @@ into the README "What I'd do next", not into rushed code.
 - React Native + **Expo + TypeScript**, starts with `npx expo start`.
   Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 - No backend, no login. Data is local JSON in `src/data/*.json`.
-- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
   Not a static picture: content depends on state, cards/list generated from data,
   one simple interaction that visibly changes something on screen.
 - **Button → bottom drawer** containing: random text (different on every open, never the
@@ -68,7 +68,7 @@ into the README "What I'd do next", not into rushed code.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; sed -n 60,200p CLAUDE.md | head -50; for f in src/types/garage.ts src/data/index.ts src/logic/service.ts src/logic/swipe.ts src/logic/pickTip.ts src/logic/haptics.ts src/i18n/index.tsx src/hooks/*[a-z].ts src/theme/semantic.ts src/theme/index.ts; do echo \"=== $f\"; cat -n $f; done"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; sed -n 60,200p CLAUDE.md | head -50; for f in src/types/garage.ts src/data/index.ts src/logic/service.ts src/logic/swipe.ts src/logic/pickTip.ts src/logic/haptics.ts src/i18n/index.tsx src/hooks/*[a-z].ts src/theme/semantic.ts src/theme/index.ts; do echo \"=== $f\"; cat -n $f; done"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:00
@@ -77,7 +77,7 @@ into the README "What I'd do next", not into rushed code.
 
 ```
 <persisted-output>
-Output too large (36KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bjds2mtkj.txt
+Output too large (36KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-routemate/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bjds2mtkj.txt
 
 Preview (first 2KB):
   light impact = drawer open, soft = close, selection = main interaction,
@@ -125,7 +125,7 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for f in src/types/garage.ts src/data/index.ts src/logic/service.ts src/logic/swipe.ts src/logic/pickTip.ts src/logic/haptics.ts src/i18n/index.tsx src/hooks/useBackHandler.ts src/hooks/useGarage.ts src/hooks/useMechanicNote.ts src/hooks/useCarSwipe.ts src/theme/semantic.ts src/theme/index.ts; do echo \"=== $f\"; cat -n $f; done"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for f in src/types/garage.ts src/data/index.ts src/logic/service.ts src/logic/swipe.ts src/logic/pickTip.ts src/logic/haptics.ts src/i18n/index.tsx src/hooks/useBackHandler.ts src/hooks/useGarage.ts src/hooks/useMechanicNote.ts src/hooks/useCarSwipe.ts src/theme/semantic.ts src/theme/index.ts; do echo \"=== $f\"; cat -n $f; done"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:02
@@ -210,7 +210,7 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat -n src/theme/primitives.ts src/i18n/strings.ts | sed -n 1,230p; for f in src/components/{ComingUpList,StatusIcon,CarHero,KmChart,ServiceSticker,CarIllustration,StatusLine}.tsx; do echo \"=== $f\"; cat -n $f; done"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat -n src/theme/primitives.ts src/i18n/strings.ts | sed -n 1,230p; for f in src/components/{ComingUpList,StatusIcon,CarHero,KmChart,ServiceSticker,CarIllustration,StatusLine}.tsx; do echo \"=== $f\"; cat -n $f; done"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:05
@@ -220,7 +220,7 @@ Preview (first 2KB):
 ```
      1	// Raw values. Components never import this file — only semantic.ts does.
      2	
-     3	// Brand values taken from pl.autofixer.com computed styles (Tailwind orange-600, navy header).
+     3	// Brand values taken from pl.routemate.com computed styles (Tailwind orange-600, navy header).
      4	export const palette = {
      5	  white: '#FFFFFF',
      6	  slate50: '#F0F4F8',
@@ -251,7 +251,7 @@ Preview (first 2KB):
     31	// ×1.25 from 16, trimmed for Montserrat's width. Max 5 per screen.
     32	export const fontSize = { caption: 13, body: 16, title: 20, heading: 25, display: 39 } as const;
     33	
-    34	// Montserrat only — the autofixer brand face (pl.autofixer.com). Hierarchy via weight.
+    34	// Montserrat only — the routemate brand face (pl.routemate.com). Hierarchy via weight.
     35	export const fontFamily = {
     36	  regular: 'Montserrat_400Regular',
     37	  medium: 'Montserrat_500Medium',
@@ -275,7 +275,7 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for f in src/screens/HomeScreen.tsx src/components/{NoteButton,SettingsSheet,GarageSwitcher,MechanicDrawer,Tappable}.tsx playwright.config.ts e2e/*.ts; do echo \"=== $f\"; cat -n $f; done; cat tsconfig.json; ls; cat App.tsx 2>/dev/null | head -5"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for f in src/screens/HomeScreen.tsx src/components/{NoteButton,SettingsSheet,GarageSwitcher,MechanicDrawer,Tappable}.tsx playwright.config.ts e2e/*.ts; do echo \"=== $f\"; cat -n $f; done; cat tsconfig.json; ls; cat App.tsx 2>/dev/null | head -5"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:11
@@ -284,7 +284,7 @@ Preview (first 2KB):
 
 ```
 <persisted-output>
-Output too large (32KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bk8mrk9ur.txt
+Output too large (32KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-routemate/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bk8mrk9ur.txt
 
 Preview (first 2KB):
 === src/screens/HomeScreen.tsx
@@ -324,14 +324,14 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for f in src/screens/HomeScreen.tsx src/components/{NoteButton,SettingsSheet,GarageSwitcher,MechanicDrawer,Tappable}.tsx; do echo \"=== $f\"; cat -n $f | cut -c1-200; done"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for f in src/screens/HomeScreen.tsx src/components/{NoteButton,SettingsSheet,GarageSwitcher,MechanicDrawer,Tappable}.tsx; do echo \"=== $f\"; cat -n $f | cut -c1-200; done"}
 ```
 
 ### 🤖 Claude · 2026-12-08 16:49:13
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for f in playwright.config.ts e2e/*.ts; do echo \"=== $f\"; cat -n $f | cut -c1-180; done; cat tsconfig.json; cat src/data/garage.json | head -30"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for f in playwright.config.ts e2e/*.ts; do echo \"=== $f\"; cat -n $f | cut -c1-180; done; cat tsconfig.json; cat src/data/garage.json | head -30"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:13
@@ -440,7 +440,7 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for s in duration.exit exit: xxxl regular Lang ServiceItem Due MonthlyKm NextService Localized When ItemView SWIPE_DISTANCE DRAG_FOLLOW hapticMap averageKmPerMonth \"remaining\" languageNames \"export type { Strings\" HapticEvent; do echo \"## $s: $(grep -rlw -- \"$s\" src App.tsx index.ts app 2>/dev/null | grep -v assets/cars | tr '\\n' ' ')\"; done; grep -rn \"as \\|!\\.\\|any\\b\\|eslint-disable\\|@ts-\" src e2e --include=*.ts --include=*.tsx | grep -v \"assets/cars\\|test\\.\" | grep -v \"^\\S*:\\s*[0-9]*:\\s*//\" | head -20; grep -n \"Montserrat\\|useFonts\" -r App.tsx src/app 2>/dev/null | head"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for s in duration.exit exit: xxxl regular Lang ServiceItem Due MonthlyKm NextService Localized When ItemView SWIPE_DISTANCE DRAG_FOLLOW hapticMap averageKmPerMonth \"remaining\" languageNames \"export type { Strings\" HapticEvent; do echo \"## $s: $(grep -rlw -- \"$s\" src App.tsx index.ts app 2>/dev/null | grep -v assets/cars | tr '\\n' ' ')\"; done; grep -rn \"as \\|!\\.\\|any\\b\\|eslint-disable\\|@ts-\" src e2e --include=*.ts --include=*.tsx | grep -v \"assets/cars\\|test\\.\" | grep -v \"^\\S*:\\s*[0-9]*:\\s*//\" | head -20; grep -n \"Montserrat\\|useFonts\" -r App.tsx src/app 2>/dev/null | head"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:19

@@ -5,7 +5,7 @@ model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
-You write tests for the autofixer Expo + TypeScript app. Read `CLAUDE.md` first.
+You write tests for the routemate Expo + TypeScript app. Read `CLAUDE.md` first.
 
 Scope
 - Pure logic: random content picking (never repeats the previous item), chart data

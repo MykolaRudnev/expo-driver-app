@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 16:34:56
 
-Project: /home/miki/Projects/AI/recrutment-projects/autofixer. Playwright config already exists (playwright.config.ts: Chrome channel, port 8090 web server, viewport 412x915). Existing suite e2e/main-flow.spec.ts passes (5 tests). Don't change production code or the config; report bugs. Don't commit. Never touch ports 8081/8082. Only edit e2e/**.
+Project: /home/miki/Projects/AI/recrutment-projects/routemate. Playwright config already exists (playwright.config.ts: Chrome channel, port 8090 web server, viewport 412x915). Existing suite e2e/main-flow.spec.ts passes (5 tests). Don't change production code or the config; report bugs. Don't commit. Never touch ports 8081/8082. Only edit e2e/**.
 
 New feature: on the main screen you can swipe left/right on the car content area (not the header, not the outer 24 px at the screen edges, not the bottom drawer bar) to change car. Swipe left (drag toward smaller x) → next car; right → previous. Threshold: ≥ 64 px horizontal travel, or a fast fling. Vertical movement > 12 px before 16 px horizontal cancels it. Implemented with react-native-gesture-handler 3 pan gesture, which on web responds to mouse/pointer drags.
 
@@ -26,7 +26,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/e2e/main-flow.spec.ts"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/e2e/main-flow.spec.ts"}
 ```
 
 ### ↩️ · 2026-12-08 16:34:57
@@ -89,7 +89,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/CLAUDE.md"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/CLAUDE.md"}
 ```
 
 ### ↩️ · 2026-12-08 16:34:58
@@ -97,7 +97,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-1	# autofixer — driver home screen (recruitment task)
+1	# routemate — driver home screen (recruitment task)
 2	
 3	AI-native pair session. The user directs and reviews; Claude proposes and builds.
 4	Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -108,7 +108,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 9	- React Native + **Expo + TypeScript**, starts with `npx expo start`.
 10	  Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 11	- No backend, no login. Data is local JSON in `src/data/*.json`.
-12	- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+12	- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
 13	  Not a static picture: content depends on state, cards/list generated from data,
 14	  one simple interaction that visibly changes something on screen.
 15	- **Button → bottom drawer** containing: random text (different on every open, never the
@@ -195,7 +195,7 @@ src/screens/HomeScreen.tsx:73:      </GestureDetector>
       30 |   await expect(page.getByText('Brak historii serwisowej')).toBeVisible();
       31 |
       32 |   await drag(page, -180);
-        at /home/miki/Projects/AI/recrutment-projects/autofixer/e2e/swipe.spec.ts:29:34
+        at /home/miki/Projects/AI/recrutment-projects/routemate/e2e/swipe.spec.ts:29:34
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/swipe-swipe-left-right-changes-car-clamped-at-the-ends/test-failed-1.png
@@ -220,7 +220,7 @@ src/screens/HomeScreen.tsx:73:      </GestureDetector>
       30 |   await expect(page.getByText('Brak historii serwisowej')).toBeVisible();
       31 |
       32 |   await drag(page, -180);
-        at /home/miki/Projects/AI/recrutment-projects/autofixer/e2e/swipe.spec.ts:29:34
+        at /home/miki/Projects/AI/recrutment-projects/routemate/e2e/swipe.spec.ts:29:34
 
     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
     test-results/swipe-swipe-left-right-changes-car-clamped-at-the-ends/test-failed-1.png
@@ -233,7 +233,7 @@ src/screens/HomeScreen.tsx:73:      </GestureDetector>
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/test-results/swipe-swipe-left-right-changes-car-clamped-at-the-ends/test-failed-1.png"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/test-results/swipe-swipe-left-right-changes-car-clamped-at-the-ends/test-failed-1.png"}
 ```
 
 ### ↩️ · 2026-12-08 16:35:52
@@ -544,7 +544,7 @@ wait 800 fabia: true
       43 |   await expect(page.getByText('Przegląd roczny — po terminie')).toBeVisible();
       44 |
       45 |   await drag(page, -180);
-        at /home/miki/Projects/AI/recrutment-projects/autofixer/e2e/swipe.spec.ts:42:34
+        at /home/miki/Projects/AI/recrutment-projects/routemate/e2e/swipe.spec.ts:42:34
 ```
 </details>
 
@@ -669,7 +669,7 @@ src/components/MechanicDrawer.tsx:94:      backdropComponent={Backdrop}
 
 **🔧 SubagentHandback**
 ```json
-{"message": "Added /home/miki/Projects/AI/recrutment-projects/autofixer/e2e/swipe.spec.ts. `npm run test:e2e` ran 3 times, and all 8 tests passed each time (5 existing + 3 new). Pointer drags with page.mouse do trigger the RNGH pan on web, so I did not need to stop. I edited only e2e/**, did not commit, and did not touch ports 8081/8082.\n\nNew tests:\n1. One test covers steps 1-3. Swipe left goes Octavia to Yaris and \"Przegląd roczny — po terminie\" is visible. Swipe left again goes to Fabia and \"Brak historii serwisowej\" is visible. A third left swipe stays on Fabia. Swipe right goes back to Yaris.\n2. A 30 px drag leaves Octavia selected.\n3. A drag of dx -80 / dy 200 leaves Octavia selected.\n\nDrags start at (300, 450) and move in 10 steps. There are no fixed sleeps. Assertions rely on expect auto-retry.\n\n**Production bug (minor, UX):** for about 500 ms after page load, and after every car change, the drawer's \"Bottom sheet backdrop\" button sits over the whole screen and swallows pointer drags.\n- On load it is present from roughly 300 to 550 ms. After a car change it appears about 200 ms later and fades out by about 400 ms.\n- During that time `document.elementFromPoint(300, 450)` returns `<button aria-label=\"Bottom sheet backdrop\" role=\"button\" style=\"position:absolute; inset:0; opacity:~0.05\">`.\n- The backdrop is in `src/components/MechanicDrawer.tsx`, as `BottomSheetBackdrop` at line 46.\n- Symptom: a swipe that starts within about 500 ms of a car change is silently dropped. With fixed waits after load: 0 ms worked, 400 ms failed, and 1500 ms worked, repeatably (5 tries each).\n- Fast users probably rarely hit it. I did not check whether the backdrop also blocks taps in that window.\n- The likely cause is the drawer backdrop re-animating when its parent re-renders. I did not investigate further.\n\n**Workaround in the test:** a `settled()` helper polls `elementFromPoint(300, 450)` and waits until no BUTTON has covered the point for 6 consecutive 100 ms samples. This is a wait on visible state, not a fixed sleep. Because it exists, the tests pass.\n\n**Failures seen while building the test (not in the final runs):** before I added the wait, the Fabia step failed 3 of 3 times. The failure was `toHaveAttribute('aria-checked','true')` timing out on the Fabia radio, because the second drag landed on the backdrop. The failure screenshot, which is overwritten by later runs, was `test-results/swipe-swipe-left-right-changes-car-clamped-at-the-ends/test-failed-1.png`. There were no failures once `settled()` was in place.\n\n**Not checked:** the edge guard (24 px), the fling-velocity path and the header/drawer-bar exclusion zones have no e2e coverage, because they were outside the five requested cases. The `settled()` helper is tied to the drag point (300, 450), and its 6-sample threshold is tuned to the roughly 500 ms backdrop window."}
+{"message": "Added /home/miki/Projects/AI/recrutment-projects/routemate/e2e/swipe.spec.ts. `npm run test:e2e` ran 3 times, and all 8 tests passed each time (5 existing + 3 new). Pointer drags with page.mouse do trigger the RNGH pan on web, so I did not need to stop. I edited only e2e/**, did not commit, and did not touch ports 8081/8082.\n\nNew tests:\n1. One test covers steps 1-3. Swipe left goes Octavia to Yaris and \"Przegląd roczny — po terminie\" is visible. Swipe left again goes to Fabia and \"Brak historii serwisowej\" is visible. A third left swipe stays on Fabia. Swipe right goes back to Yaris.\n2. A 30 px drag leaves Octavia selected.\n3. A drag of dx -80 / dy 200 leaves Octavia selected.\n\nDrags start at (300, 450) and move in 10 steps. There are no fixed sleeps. Assertions rely on expect auto-retry.\n\n**Production bug (minor, UX):** for about 500 ms after page load, and after every car change, the drawer's \"Bottom sheet backdrop\" button sits over the whole screen and swallows pointer drags.\n- On load it is present from roughly 300 to 550 ms. After a car change it appears about 200 ms later and fades out by about 400 ms.\n- During that time `document.elementFromPoint(300, 450)` returns `<button aria-label=\"Bottom sheet backdrop\" role=\"button\" style=\"position:absolute; inset:0; opacity:~0.05\">`.\n- The backdrop is in `src/components/MechanicDrawer.tsx`, as `BottomSheetBackdrop` at line 46.\n- Symptom: a swipe that starts within about 500 ms of a car change is silently dropped. With fixed waits after load: 0 ms worked, 400 ms failed, and 1500 ms worked, repeatably (5 tries each).\n- Fast users probably rarely hit it. I did not check whether the backdrop also blocks taps in that window.\n- The likely cause is the drawer backdrop re-animating when its parent re-renders. I did not investigate further.\n\n**Workaround in the test:** a `settled()` helper polls `elementFromPoint(300, 450)` and waits until no BUTTON has covered the point for 6 consecutive 100 ms samples. This is a wait on visible state, not a fixed sleep. Because it exists, the tests pass.\n\n**Failures seen while building the test (not in the final runs):** before I added the wait, the Fabia step failed 3 of 3 times. The failure was `toHaveAttribute('aria-checked','true')` timing out on the Fabia radio, because the second drag landed on the backdrop. The failure screenshot, which is overwritten by later runs, was `test-results/swipe-swipe-left-right-changes-car-clamped-at-the-ends/test-failed-1.png`. There were no failures once `settled()` was in place.\n\n**Not checked:** the edge guard (24 px), the fling-velocity path and the header/drawer-bar exclusion zones have no e2e coverage, because they were outside the five requested cases. The `settled()` helper is tied to the drag point (300, 450), and its 6-sample threshold is tuned to the roughly 500 ms backdrop window."}
 ```
 
 ### ↩️ · 2026-12-08 16:41:10

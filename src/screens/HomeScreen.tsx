@@ -39,7 +39,7 @@ export function HomeScreen() {
       <SafeAreaView edges={['top']} style={[styles.header, { backgroundColor: c.header }]}>
         <View style={styles.brandRow}>
           <Text role="heading" style={[styles.wordmark, { color: c.onHeader }]}>
-            <Text style={{ color: c.accent }}>Auto</Text>Fixer
+            <Text style={{ color: c.accent }}>Route</Text>Mate
           </Text>
           <Tappable
             role="button"

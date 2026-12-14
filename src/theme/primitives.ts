@@ -1,6 +1,6 @@
 // Raw values. Components never import this file — only semantic.ts does.
 
-// Brand values taken from pl.autofixer.com computed styles (Tailwind orange-600, navy header).
+// Brand values taken from pl.routemate.com computed styles (Tailwind orange-600, navy header).
 export const palette = {
   white: '#FFFFFF',
   slate50: '#F0F4F8',
@@ -31,7 +31,7 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 40, xxxl: 64 }
 // ×1.25 from 16, trimmed for Montserrat's width. Max 5 per screen.
 export const fontSize = { caption: 13, body: 16, title: 20, heading: 25, display: 39 } as const;
 
-// Montserrat only — the autofixer brand face (pl.autofixer.com). Hierarchy via weight.
+// Montserrat only — the routemate brand face (pl.routemate.com). Hierarchy via weight.
 export const fontFamily = {
   medium: 'Montserrat_500Medium',
   bold: 'Montserrat_700Bold',

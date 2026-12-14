@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 16:04:55
 
-Project: /home/miki/Projects/AI/recrutment-projects/autofixer (Expo SDK 58 + TS, jest-expo, run `npm test`, typecheck `npx tsc --noEmit`). Do NOT change production code; report bugs instead. Don't commit.
+Project: /home/miki/Projects/AI/recrutment-projects/routemate (Expo SDK 58 + TS, jest-expo, run `npm test`, typecheck `npx tsc --noEmit`). Do NOT change production code; report bugs instead. Don't commit.
 
 Production code just changed for Polish/English i18n:
 - src/types/garage.ts: new `Lang = 'pl' | 'en'`, `Localized = Record<Lang, string>`. `ServiceItem.name`, `NextService.label`, `Tip.text` are now Localized. `Car` has a new required `shape: string`. `ItemView.name` is Localized and `ItemView.when` is now a structured `When` union (`inKm` / `overKm` / `by` / `since` / `none`) instead of a string. `CarView` has a new `attention: { name: Localized; status } | null` (the single most urgent thing: next service or item, ranked by status then nearness).
@@ -29,7 +29,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/Projects/AI/recrutment-projects/autofixer/CLAUDE.md"}
+{"file_path": "/home/miki/Projects/AI/recrutment-projects/routemate/CLAUDE.md"}
 ```
 
 ### ↩️ · 2026-12-08 16:04:56
@@ -37,7 +37,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-1	# autofixer — driver home screen (recruitment task)
+1	# routemate — driver home screen (recruitment task)
 2	
 3	AI-native pair session. The user directs and reviews; Claude proposes and builds.
 4	Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -48,7 +48,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 9	- React Native + **Expo + TypeScript**, starts with `npx expo start`.
 10	  Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 11	- No backend, no login. Data is local JSON in `src/data/*.json`.
-12	- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+12	- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
 13	  Not a static picture: content depends on state, cards/list generated from data,
 14	  one simple interaction that visibly changes something on screen.
 15	- **Button → bottom drawer** containing: random text (different on every open, never the
@@ -77,7 +77,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; find src -type f | grep -v assets | head -80; cat package.json | grep -A15 '\"jest\"'; npx tsc --noEmit 2>&1 | head -40"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; find src -type f | grep -v assets | head -80; cat package.json | grep -A15 '\"jest\"'; npx tsc --noEmit 2>&1 | head -40"}
 ```
 
 ### ↩️ · 2026-12-08 16:04:58
@@ -157,7 +157,7 @@ src/logic/service.test.ts(12,3): error TS2322: Type '{ id: string; name
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer/src; cat types/garage.ts i18n/strings.ts i18n/index.tsx hooks/useGarage.ts logic/service.ts; cat logic/service.test.ts logic/pickTip.test.ts hooks/useMechanicNote.test.ts ../jest.setup.ts; cat data/index.ts logic/haptics.ts"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate/src; cat types/garage.ts i18n/strings.ts i18n/index.tsx hooks/useGarage.ts logic/service.ts; cat logic/service.test.ts logic/pickTip.test.ts hooks/useMechanicNote.test.ts ../jest.setup.ts; cat data/index.ts logic/haptics.ts"}
 ```
 
 ### ↩️ · 2026-12-08 16:04:59
@@ -266,7 +266,7 @@ export interface CarView {
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer/src/logic; python3 - <<'E'\nimport re\ns=open('service.test.ts').read()\ns=s.replace(\"formatDate, formatKm, formatMonth, remaining\",\"formatKm, remaining\")\ns=s.replace(\"name: 'C', model: 'M', odometerKm\",\"name: 'C', model: 'M', shape: 'hatch', odometerKm\")\ns=s.replace(\"\"\"  it('formatDate', () => {\n    expect(formatDate('2027-02-14')).toBe('14 Feb 2027');\n  });\n  it('formatMonth', () => {\n    expect(formatMonth('2026-07')).toBe('Jul');\n    expect(formatMonth('2026-12')).toBe('Dec');\n  });\n\"\"\",\"\")\ns=s.replace(\"import type { Car, Due, MonthlyKm }\",\"import type { Car, Due, Localized, MonthlyKm }\")\ns=s.replace(\"const twoMonths\",\"const loc = (text: string): Localized => ({ pl: `${text} pl`, en: text });\\nconst twoMonths\")\n# name: 'x' and label: 'x' -> loc\ns=re.sub(r\"name: ('[^']*')\",r\"name: loc(\\1)\",s)\ns=re.sub(r\"label: ('[^']*')\",r\"label: loc(\\1)\",s)\ns=s.replace(\"label: loc('Oil'), lead\",\"label: loc('Oil'), lead\")\ns=s.replace(\"\"\"'km-ahead': 'in 400 km',\n      'km-over': '580 km over',\n      'date-ahead': 'by 20 Mar 2027',\n      'date-over': 'since 1 Dec 2026',\"\"\",\"\"\"'km-ahead': { kind: 'inKm', km: 400 },\n      'km-over': { kind: 'overKm', km: 580 },\n      'date-ahead': { kind: 'by', date: '2027-03-20' },\n      'date-over': { kind: 'since', date: '2026-12-01' },\"\"\")\ns=s.replace(\"it('when strings'\",\"it('when descriptors'\")\ns=s.replace(\"\"\"    expect(buildCarView(byId('octavia'), now).worst).toBe('soon');\n    expect(buildCarView(byId('yaris'), now).worst).toBe('overdue');\n    const fabia\"\"\",\"\"\"    const octavia = buildCarView(byId('octavia'), now);\n    expect(octavia.worst).toBe('soon');\n    expect(octavia.attention?.name.en).toBe('Front brake pads');\n    expect(octavia.attention?.status).toBe('soon');\n    const yaris = buildCarView(byId('yaris'), now);\n    expect(yaris.worst).toBe('overdue');\n    expect(yaris.attention?.name.en).toBe('Annual service');\n    expect(yaris.attention?.status).toBe('overdue');\n    const fabia\"\"\")\ns=s.replace(\"    expect(fabia.chart.kind).toBe('empty');\",\"    expect(fabia.chart.kind).toBe('empty');\\n    expect(fabia.attention).toBeNull();\")\ns=s.replace(\"    expect(view.worst).toBeNull();\\n  });\\n\\n  it('real\",\"    expect(view.worst).toBeNull();\\n    expect(view.attention).toBeNull();\\n  });\\n\\n  it('real\")\nopen('service.test.ts','w').write(s)\np=open('pickTip.test.ts').read()\np=p.replace(\"text: `tip ${id}`\",\"text: { pl: `tip ${id}`, en: `tip ${id}` }\").replace(\"text: 'x' }\",\"text: { pl: 'x', en: 'x' } }\")\nopen('pickTip.test.ts','w').write(p)\nm=open('../hooks/useMechanicNote.test.ts').read()\nm=m.replace(\"tip.text).not\",\"tip.text.en).not\")\nopen('../hooks/useMechanicNote.test.ts','w').write(m)\nE\ngrep -n \"loc(\" service.test.ts | head -30\ncd ..; mkdir -p i18n\ncat > i18n/strings.test.ts <<'E'\nimport { strings } from './string
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate/src/logic; python3 - <<'E'\nimport re\ns=open('service.test.ts').read()\ns=s.replace(\"formatDate, formatKm, formatMonth, remaining\",\"formatKm, remaining\")\ns=s.replace(\"name: 'C', model: 'M', odometerKm\",\"name: 'C', model: 'M', shape: 'hatch', odometerKm\")\ns=s.replace(\"\"\"  it('formatDate', () => {\n    expect(formatDate('2027-02-14')).toBe('14 Feb 2027');\n  });\n  it('formatMonth', () => {\n    expect(formatMonth('2026-07')).toBe('Jul');\n    expect(formatMonth('2026-12')).toBe('Dec');\n  });\n\"\"\",\"\")\ns=s.replace(\"import type { Car, Due, MonthlyKm }\",\"import type { Car, Due, Localized, MonthlyKm }\")\ns=s.replace(\"const twoMonths\",\"const loc = (text: string): Localized => ({ pl: `${text} pl`, en: text });\\nconst twoMonths\")\n# name: 'x' and label: 'x' -> loc\ns=re.sub(r\"name: ('[^']*')\",r\"name: loc(\\1)\",s)\ns=re.sub(r\"label: ('[^']*')\",r\"label: loc(\\1)\",s)\ns=s.replace(\"label: loc('Oil'), lead\",\"label: loc('Oil'), lead\")\ns=s.replace(\"\"\"'km-ahead': 'in 400 km',\n      'km-over': '580 km over',\n      'date-ahead': 'by 20 Mar 2027',\n      'date-over': 'since 1 Dec 2026',\"\"\",\"\"\"'km-ahead': { kind: 'inKm', km: 400 },\n      'km-over': { kind: 'overKm', km: 580 },\n      'date-ahead': { kind: 'by', date: '2027-03-20' },\n      'date-over': { kind: 'since', date: '2026-12-01' },\"\"\")\ns=s.replace(\"it('when strings'\",\"it('when descriptors'\")\ns=s.replace(\"\"\"    expect(buildCarView(byId('octavia'), now).worst).toBe('soon');\n    expect(buildCarView(byId('yaris'), now).worst).toBe('overdue');\n    const fabia\"\"\",\"\"\"    const octavia = buildCarView(byId('octavia'), now);\n    expect(octavia.worst).toBe('soon');\n    expect(octavia.attention?.name.en).toBe('Front brake pads');\n    expect(octavia.attention?.status).toBe('soon');\n    const yaris = buildCarView(byId('yaris'), now);\n    expect(yaris.worst).toBe('overdue');\n    expect(yaris.attention?.name.en).toBe('Annual service');\n    expect(yaris.attention?.status).toBe('overdue');\n    const fabia\"\"\")\ns=s.replace(\"    expect(fabia.chart.kind).toBe('empty');\",\"    expect(fabia.chart.kind).toBe('empty');\\n    expect(fabia.attention).toBeNull();\")\ns=s.replace(\"    expect(view.worst).toBeNull();\\n  });\\n\\n  it('real\",\"    expect(view.worst).toBeNull();\\n    expect(view.attention).toBeNull();\\n  });\\n\\n  it('real\")\nopen('service.test.ts','w').write(s)\np=open('pickTip.test.ts').read()\np=p.replace(\"text: `tip ${id}`\",\"text: { pl: `tip ${id}`, en: `tip ${id}` }\").replace(\"text: 'x' }\",\"text: { pl: 'x', en: 'x' } }\")\nopen('pickTip.test.ts','w').write(p)\nm=open('../hooks/useMechanicNote.test.ts').read()\nm=m.replace(\"tip.text).not\",\"tip.text.en).not\")\nopen('../hooks/useMechanicNote.test.ts','w').write(m)\nE\ngrep -n \"loc(\" service.test.ts | head -30\ncd ..; mkdir -p i18n\ncat > i18n/strings.test.ts <<'E'\nimport { strings } from './string
 ```
 
 ### ↩️ · 2026-12-08 16:05:21
@@ -290,7 +290,7 @@ export interface CarView {
 131:    const view = buildCarView(car({ nextService: { label: loc('Oil'), km: 9_000, date: null } }), now);
 src/logic/service.test.ts(13,21): error TS2322: Type 'Localized' is not assignable to type 'string'.
 
-> autofixer@1.0.0 test
+> routemate@1.0.0 test
 > jest
 
 
@@ -310,7 +310,7 @@ Car.name is a plain string; fix that line.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; sed -i \"13s/name: loc('C')/name: 'C'/\" src/logic/service.test.ts; npx tsc --noEmit && npm test 2>&1 | tail -8"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; sed -i \"13s/name: loc('C')/name: 'C'/\" src/logic/service.test.ts; npx tsc --noEmit && npm test 2>&1 | tail -8"}
 ```
 
 ### ↩️ · 2026-12-08 16:05:27

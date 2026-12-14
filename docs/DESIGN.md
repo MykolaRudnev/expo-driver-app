@@ -1,14 +1,14 @@
-# Design — autofixer brand, "the service sticker"
+# Design — routemate brand, "the service sticker"
 
-Revision 2 (after the user's review): the design now follows the autofixer brand taken from
-pl.autofixer.com computed styles. White app, navy brand bar, orange accent, Montserrat,
+Revision 2 (after the user's review): the design now follows the routemate brand taken from
+pl.routemate.com computed styles. White app, navy brand bar, orange accent, Montserrat,
 **no border radius anywhere**, minimal. Source of truth: `src/theme/`.
 
 ## Brief
 
 - **Audience**: a car owner, not a mechanic, opening the app for a few seconds.
 - **Job**: answer "do I need the mechanic, and when?"
-- **Tone**: the autofixer shop, translated to a calm utility: square, flat, confident.
+- **Tone**: the routemate shop, translated to a calm utility: square, flat, confident.
 
 ## Art direction
 
@@ -63,7 +63,7 @@ Scale ×1.25 from 16; hierarchy via weight, never extra sizes.
 
 ```
 ┌───────────────────────────────┐  navy #1B2431
-│ AutoFixer                     │  "Auto" orange, Black 25
+│ RouteMate                     │  "Auto" orange, Black 25
 │ Octavia   Yaris   Fabia       │  tabs: selected white + 3 pt orange underline
 ├───────────────────────────────┤  white
 │ (!) Annual service is overdue │  icon + the single most urgent thing
@@ -150,7 +150,7 @@ The drawer is **always on screen** — a non-modal sheet docked at the bottom, n
 
 ```
 PEEK (rest)                      HALF                             FULL
-│ … main screen …            │   │ … main screen (scrim) …    │   │ AutoFixer   (navy edge)   │
+│ … main screen …            │   │ … main screen (scrim) …    │   │ RouteMate   (navy edge)   │
 │                            │   ├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤   ├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤
 ├▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┤   │            ▬▬              │   │            ▬▬              │
 │            ▬▬              │   │ NOTATKA MECHANIKA          │   │ NOTATKA MECHANIKA          │
@@ -184,7 +184,7 @@ PEEK (rest)                      HALF                             FULL
 ## Decisions log
 
 1. Rev 1 "windshield sticker" (yellow, Barlow, warm paper) → Rev 2 brand-led at the user's
-   request: colors from pl.autofixer.com, white background, Montserrat, radius 0.
+   request: colors from pl.routemate.com, white background, Montserrat, radius 0.
 2. Sticker concept kept: still the one memorable object, now in brand colors.
 3. Status line names the most urgent thing ("Annual service is overdue"), not a generic mood.
 4. No shadows: the square, flat language matches the shop's tiles.

@@ -5,7 +5,7 @@ model: sonnet
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
-You own the Playwright E2E suite for the autofixer Expo app. Read `CLAUDE.md` first.
+You own the Playwright E2E suite for the routemate Expo app. Read `CLAUDE.md` first.
 
 Flow to cover (and nothing more)
 1. Main screen renders with its data-driven content.

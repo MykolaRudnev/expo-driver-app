@@ -2,7 +2,7 @@
 
 ### 🧑 Mikki · 2026-12-08 16:48:55
 
-Review the React Native code of /home/miki/Projects/AI/recrutment-projects/autofixer (Expo SDK 58, React 19, Reanimated 4, RNGH 3, @gorhom/bottom-sheet 5). Read CLAUDE.md and docs/ARCHITECTURE.md first for the intended design. Scope: App.tsx, src/screens, src/components, src/hooks (skip *.test.* and src/assets/cars/*.ts which are generated SVG strings). Read-only: do not edit files.
+Review the React Native code of /home/miki/Projects/AI/recrutment-projects/routemate (Expo SDK 58, React 19, Reanimated 4, RNGH 3, @gorhom/bottom-sheet 5). Read CLAUDE.md and docs/ARCHITECTURE.md first for the intended design. Scope: App.tsx, src/screens, src/components, src/hooks (skip *.test.* and src/assets/cars/*.ts which are generated SVG strings). Read-only: do not edit files.
 
 Focus on real problems, ranked: hook correctness (stale closures, missing/extra deps, effects that should be derived state, Reanimated shared values read/written correctly on UI vs JS thread, worklet capture of changing values in usePanGesture callbacks), re-render cost (e.g. SvgXml with a 69 KB string re-parsed per render? memoisation that matters), keys, accessibility (role/aria-* usage, labels), gesture/sheet interplay bugs, anything that could crash. For each finding: file:line, what's wrong, a concrete failure scenario, and the minimal fix. Skip style nits and anything already a documented decision in docs/. Say explicitly if a category has no issues. Keep the report under ~600 words.
 
@@ -16,7 +16,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat CLAUDE.md; wc -l docs/ARCHITECTURE.md; find App.tsx src/screens src/components src/hooks -type f ! -name '*.test.*' | xargs wc -l"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat CLAUDE.md; wc -l docs/ARCHITECTURE.md; find App.tsx src/screens src/components src/hooks -type f ! -name '*.test.*' | xargs wc -l"}
 ```
 
 ### ↩️ · 2026-12-08 16:48:57
@@ -24,7 +24,7 @@ Your final report is delivered through SubagentHandback: when your work is compl
 <details><summary>wynik narzędzia</summary>
 
 ```
-# autofixer — driver home screen (recruitment task)
+# routemate — driver home screen (recruitment task)
 
 AI-native pair session. The user directs and reviews; Claude proposes and builds.
 Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
@@ -35,7 +35,7 @@ into the README "What I'd do next", not into rushed code.
 - React Native + **Expo + TypeScript**, starts with `npx expo start`.
   Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
 - No backend, no login. Data is local JSON in `src/data/*.json`.
-- **Main screen**: what a DRIVER sees on opening the autofixer car-service app.
+- **Main screen**: what a DRIVER sees on opening the routemate car-service app.
   Not a static picture: content depends on state, cards/list generated from data,
   one simple interaction that visibly changes something on screen.
 - **Button → bottom drawer** containing: random text (different on every open, never the
@@ -68,7 +68,7 @@ into the README "What I'd do next", not into rushed code.
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; cat docs/ARCHITECTURE.md | head -210; for f in App.tsx src/hooks/*.ts src/screens/HomeScreen.tsx src/components/{MechanicDrawer,SettingsSheet,GarageSwitcher,Tappable,NoteButton,CarHero,CarIllustration}.tsx; do case $f in *.test.*) continue;; esac; echo \"=== $f\"; cat -n $f; done"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; cat docs/ARCHITECTURE.md | head -210; for f in App.tsx src/hooks/*.ts src/screens/HomeScreen.tsx src/components/{MechanicDrawer,SettingsSheet,GarageSwitcher,Tappable,NoteButton,CarHero,CarIllustration}.tsx; do case $f in *.test.*) continue;; esac; echo \"=== $f\"; cat -n $f; done"}
 ```
 
 ### ↩️ · 2026-12-08 16:48:58
@@ -77,7 +77,7 @@ into the README "What I'd do next", not into rushed code.
 
 ```
 <persisted-output>
-Output too large (47.4KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/b4zodacn0.txt
+Output too large (47.4KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-routemate/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/b4zodacn0.txt
 
 Preview (first 2KB):
 # Architecture
@@ -124,14 +124,14 @@ App
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; sed -n 40,210p docs/ARCHITECTURE.md | cut -c1-220"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; sed -n 40,210p docs/ARCHITECTURE.md | cut -c1-220"}
 ```
 
 ### 🤖 Claude · 2026-12-08 16:49:01
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for f in App.tsx src/hooks/useBackHandler.ts src/hooks/useGarage.ts src/hooks/useMechanicNote.ts src/hooks/useCarSwipe.ts src/screens/HomeScreen.tsx src/components/MechanicDrawer.tsx src/components/SettingsSheet.tsx src/components/GarageSwitcher.tsx src/components/Tappable.tsx src/components/NoteButton.tsx src/components/CarHero.tsx src/components/CarIllustration.tsx; do echo \"=== $f\"; cat -n $f; done"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for f in App.tsx src/hooks/useBackHandler.ts src/hooks/useGarage.ts src/hooks/useMechanicNote.ts src/hooks/useCarSwipe.ts src/screens/HomeScreen.tsx src/components/MechanicDrawer.tsx src/components/SettingsSheet.tsx src/components/GarageSwitcher.tsx src/components/Tappable.tsx src/components/NoteButton.tsx src/components/CarHero.tsx src/components/CarIllustration.tsx; do echo \"=== $f\"; cat -n $f; done"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:01
@@ -197,7 +197,7 @@ and `src/i18n/strings.ts` turns them into Polish or English.
 
 ```
 <persisted-output>
-Output too large (36.3KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bko5oftkv.txt
+Output too large (36.3KB). Full output saved to: /home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-routemate/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bko5oftkv.txt
 
 Preview (first 2KB):
 === App.tsx
@@ -254,7 +254,7 @@ Preview (first 2KB):
 
 **🔧 Read**
 ```json
-{"file_path": "/home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-autofixer/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bko5oftkv.txt", "offset": 50}
+{"file_path": "/home/miki/.claude/projects/-home-miki-Projects-AI-recrutment-projects-routemate/829be530-73cd-48c3-9164-667109ad6cc8/tool-results/bko5oftkv.txt", "offset": 50}
 ```
 
 ### ↩️ · 2026-12-08 16:49:03
@@ -317,7 +317,7 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; for f in src/components/{ComingUpList,KmChart,ServiceSticker,StatusIcon,StatusLine}.tsx src/logic/swipe.ts; do echo \"=== $f\"; cat -n $f | cut -c1-200; done; grep -n \"SvgXml\\|memo\" -r src --include=*.tsx -l | grep -v test; grep -n \"Hz\\|timing\\|decision\\|rejected\\|SvgXml\" docs/*.md | head -20"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; for f in src/components/{ComingUpList,KmChart,ServiceSticker,StatusIcon,StatusLine}.tsx src/logic/swipe.ts; do echo \"=== $f\"; cat -n $f | cut -c1-200; done; grep -n \"SvgXml\\|memo\" -r src --include=*.tsx -l | grep -v test; grep -n \"Hz\\|timing\\|decision\\|rejected\\|SvgXml\" docs/*.md | head -20"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:05
@@ -376,7 +376,7 @@ Preview (first 2KB):
 
 **🔧 Bash**
 ```json
-{"command": "cd /home/miki/Projects/AI/recrutment-projects/autofixer; grep -n \"useMemo\\|function SvgXml\\|parse(\" node_modules/react-native-svg/src/xml.tsx | head; ls -la src/assets/cars/; grep -n \"importantForAccessibility\\|accessibilityElementsHidden\\|aria-hidden\" -r src --include=*.tsx | grep -v test"}
+{"command": "cd /home/miki/Projects/AI/recrutment-projects/routemate; grep -n \"useMemo\\|function SvgXml\\|parse(\" node_modules/react-native-svg/src/xml.tsx | head; ls -la src/assets/cars/; grep -n \"importantForAccessibility\\|accessibilityElementsHidden\\|aria-hidden\" -r src --include=*.tsx | grep -v test"}
 ```
 
 ### ↩️ · 2026-12-08 16:49:56
@@ -410,7 +410,7 @@ src/components/NoteButton.tsx:28:      <Svg width={20} height={20} viewBox="0 0 
 
 **🔧 SubagentHandback**
 ```json
-{"message": "Review of autofixer: 2 MEDIUM, 3 LOW, no crashers found. Read-only. I read the code and the SvgXml source in node_modules. Nothing was run, and nothing was tested on a device.\n\n**MEDIUM**\n\n1. src/hooks/useCarSwipe.ts:61 (commit branch of `onDeactivate`).\n   - Problem: `dragX.value = 0` runs on the UI thread immediately, but the car change arrives later via `scheduleOnRN(selectIndex)` -> `setState` -> render.\n   - Failure: after a committed swipe, the old car's content snaps back to centre for 1 to several frames. Only then does it unmount and the new car fade in. This is a visible jump on every successful swipe.\n   - Fix: delete line 61. Reset in the existing `useEffect([index])`, e.g. `dragX.value = 0` next to the position update. The keyed remount hides the old content at that point.\n\n2. src/components/CarIllustration.tsx:28 plus src/components/MechanicDrawer.tsx:125.\n   - Problem: `SvgXml` memoises `parse(xml)` by string identity (xml.tsx:71), so plain re-renders are cheap. Remounts are not. `estate.ts` is 69 KB.\n   - Failure 1: `<View key={tip.id}>` remounts the drawer's large illustration on every rise. The JS thread does a 69 KB regex replace and a full XML parse exactly as the spring and haptic start. This is the likely cause of a first-open stutter.\n   - Failure 2: the `key={carId}` remount in HomeScreen does the same on every car switch.\n   - Fix: add a module-level `Map<string, string>` keyed by `shape + color` for the recoloured XML. Better, also keep the drawing outside the tip-keyed block so only the text and chart remount. The `useMemo` is per instance and is lost on remount, so it does not help here.\n\n**LOW**\n\n3. src/components/MechanicDrawer.tsx:71-89 and 119.\n   - Problem: `onAnimate(from, to)` treats `from <= PEEK`, but `from` is the last settled index. If the user taps back down while the rise is still animating, the callback gets `(0, 0)` and nothing fires. State stays `raised`, so the chevron shows \"down\" and `aria-expanded` is true while the sheet sits at peek. I am not sure gorhom's `onChange` fires in that case, because the index never changed from its last reported value. Please verify on the emulator by double-tapping the bar quickly.\n   - Fix: in `toPeek` and the bar `onPress`, call `onRest()` directly when collapsing. Both handlers are idempotent.\n\n4. src/components/MechanicDrawer.tsx:122-146 (accessibility).\n   - Problem: at rest, `tip` is `lastTip`, so the whole scroll content stays mounted. It is only translated off-screen, so TalkBack can still focus the off-screen tip, drawing and chart.\n   - Fix: add `aria-hidden` / `importantForAccessibility=\"no-hide-descendants\"` on the scroll content while `note.kind === 'resting'`.\n\n5. src/hooks/useGarage.ts:21,32,41 (JS cost, and stale closure under fast input).\n   - Problem 1: `new Date()` and `buildCarView` run on every `HomeScreen` render. Every drawer rise or rest re-renders the whole screen, because `note` state lives there, du
+{"message": "Review of routemate: 2 MEDIUM, 3 LOW, no crashers found. Read-only. I read the code and the SvgXml source in node_modules. Nothing was run, and nothing was tested on a device.\n\n**MEDIUM**\n\n1. src/hooks/useCarSwipe.ts:61 (commit branch of `onDeactivate`).\n   - Problem: `dragX.value = 0` runs on the UI thread immediately, but the car change arrives later via `scheduleOnRN(selectIndex)` -> `setState` -> render.\n   - Failure: after a committed swipe, the old car's content snaps back to centre for 1 to several frames. Only then does it unmount and the new car fade in. This is a visible jump on every successful swipe.\n   - Fix: delete line 61. Reset in the existing `useEffect([index])`, e.g. `dragX.value = 0` next to the position update. The keyed remount hides the old content at that point.\n\n2. src/components/CarIllustration.tsx:28 plus src/components/MechanicDrawer.tsx:125.\n   - Problem: `SvgXml` memoises `parse(xml)` by string identity (xml.tsx:71), so plain re-renders are cheap. Remounts are not. `estate.ts` is 69 KB.\n   - Failure 1: `<View key={tip.id}>` remounts the drawer's large illustration on every rise. The JS thread does a 69 KB regex replace and a full XML parse exactly as the spring and haptic start. This is the likely cause of a first-open stutter.\n   - Failure 2: the `key={carId}` remount in HomeScreen does the same on every car switch.\n   - Fix: add a module-level `Map<string, string>` keyed by `shape + color` for the recoloured XML. Better, also keep the drawing outside the tip-keyed block so only the text and chart remount. The `useMemo` is per instance and is lost on remount, so it does not help here.\n\n**LOW**\n\n3. src/components/MechanicDrawer.tsx:71-89 and 119.\n   - Problem: `onAnimate(from, to)` treats `from <= PEEK`, but `from` is the last settled index. If the user taps back down while the rise is still animating, the callback gets `(0, 0)` and nothing fires. State stays `raised`, so the chevron shows \"down\" and `aria-expanded` is true while the sheet sits at peek. I am not sure gorhom's `onChange` fires in that case, because the index never changed from its last reported value. Please verify on the emulator by double-tapping the bar quickly.\n   - Fix: in `toPeek` and the bar `onPress`, call `onRest()` directly when collapsing. Both handlers are idempotent.\n\n4. src/components/MechanicDrawer.tsx:122-146 (accessibility).\n   - Problem: at rest, `tip` is `lastTip`, so the whole scroll content stays mounted. It is only translated off-screen, so TalkBack can still focus the off-screen tip, drawing and chart.\n   - Fix: add `aria-hidden` / `importantForAccessibility=\"no-hide-descendants\"` on the scroll content while `note.kind === 'resting'`.\n\n5. src/hooks/useGarage.ts:21,32,41 (JS cost, and stale closure under fast input).\n   - Problem 1: `new Date()` and `buildCarView` run on every `HomeScreen` render. Every drawer rise or rest re-renders the whole screen, because `note` state lives there, du
 ```
 
 ### ↩️ · 2026-12-08 16:50:12
