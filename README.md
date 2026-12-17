@@ -1,9 +1,6 @@
-# Prototyp aplikacji dla kierowcy
+# RouteMate — aplikacja dla kierowcy
 
-Ekran główny aplikacji serwisowej z perspektywy kierowcy: od razu widać, czy z autem jest coś nie tak,
-kiedy następny serwis i co nadchodzi. Dane są lokalne (`src/data/*.json`), bez backendu i logowania.
-Na dole stoi szuflada „Notatka mechanika”: losowa porada (nigdy ta sama dwa razy z rzędu),
-rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.
+Prototyp mobilny w stylu marki [RouteMate](https://pl.routemate.com): ekran główny serwisu z perspektywy kierowcy. Od razu widać, czy z autem jest coś nie tak, kiedy następny serwis i co nadchodzi. Dane są lokalne (`src/data/*.json`), bez backendu i logowania. Na dole stoi szuflada „Notatka mechanika”: losowa porada (nigdy ta sama dwa razy z rzędu), rysunek auta i wykres przejechanych kilometrów z wnioskiem, kiedy wypada serwis.
 
 ## Jak to wygląda
 
@@ -17,10 +14,17 @@ Zrzuty z emulatora Androida. Kierowca ma w garażu trzy auta i przełącza je za
 | <img src="docs/screens/3-notatka-mechanika.png" width="260" alt="Szuflada: porada, rysunek auta i wykres kilometrów"> | <img src="docs/screens/4-brak-historii.png" width="260" alt="Fabia: pusty stan bez historii serwisowej"> |
 | Pomarańczowy pasek na dole wysuwa się w górę. W środku jest nowa porada przy każdym otwarciu, rysunek auta i wykres: ile jeździsz miesięcznie i za ile miesięcy wypada serwis. Telefon delikatnie wibruje przy otwarciu i zamknięciu. | Gdy auto nie ma jeszcze żadnego serwisu, ekran nie jest pusty, tylko mówi, co się stanie: pierwsza wizyta ustawi przypomnienie. |
 
-Pełne nagranie działania jest w sekcji [Wideo](#wideo).
+### UI i detale
 
-Stos: Expo + React Native + TypeScript, Reanimated, Gesture Handler, @gorhom/bottom-sheet,
-expo-haptics, react-native-svg.
+| Ekran główny (PL) | Przejście między autami | Ustawienia języka |
+|---|---|---|
+| <img src="docs/rev3-home-pl.png" width="260" alt="Ekran główny po rebrandzie RouteMate"> | <img src="docs/rev3-tab-transition.png" width="260" alt="Animacja przełączania zakładek"> | <img src="docs/rev3-settings.png" width="260" alt="Wybór języka polski lub angielski"> |
+
+| Garaż trzech aut | Etap dopracowania UI |
+|---|---|
+| <img src="docs/rev3-cars.png" width="260" alt="Zakładki Octavia, Yaris, Fabia"> | <img src="docs/stage4.png" width="260" alt="Podsumowanie warstwy wizualnej i ruchu"> |
+
+Stos: Expo + React Native + TypeScript, Reanimated, Gesture Handler, @gorhom/bottom-sheet, expo-haptics, react-native-svg. Szczegóły projektu wizualnego: [docs/DESIGN.md](docs/DESIGN.md), architektura: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Uruchomienie (emulator Androida)
 
@@ -42,9 +46,7 @@ npm test            # testy jednostkowe: jest-expo + Testing Library (116)
 npm run test:e2e    # Playwright na buildzie web (9), wymaga zainstalowanego Google Chrome
 ```
 
-E2E sprawdza główny przepływ w przeglądarce: ekran z danymi, zmianę auta (tap i swipe),
-otwieranie i zamykanie szuflady z poradą, rysunkiem i wykresem oraz zmianę języka.
-Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
+E2E sprawdza główny przepływ w przeglądarce: ekran z danymi, zmianę auta (tap i swipe), otwieranie i zamykanie szuflady z poradą, rysunkiem i wykresem oraz zmianę języka. Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
 
 ## Decyzje
 
@@ -58,14 +60,6 @@ Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
 - **Opus planuje i decyduje:** projekt, architektura, ruch i haptyka, przegląd kodu. Praca szła etapami (projekt → logika → szkielet → UI), z moją akceptacją po każdym i sprawdzeniem na emulatorze.
 - **Subagenci Sonnet** robili lżejszą pracę: `test-writer` (testy jednostkowe), `e2e-runner` (Playwright), `quick-fixer` (drobne poprawki), reviewerzy React i TypeScript. Opus przeglądał ich wynik przed każdym commitem.
 - **Audyt i review Ponytail** na końcu. Znalazły realny błąd: wykres obiecywał serwis „za ~2 mies.” przy naklejce „po terminie”. Poprawka ma testy jednostkowe i E2E.
-- **Czas:** około 1 h aktywnej pracy agenta (policzone z transkryptu sesji).
-
-![Koniec sesji w Claude Code: czas agenta i statystyki sesji](docs/agent-session.png)
-
-## Wideo
-
-- [Demo na Androidzie](media/demo.mp4): zmiana auta, szuflada z poradą i wykres. Haptyki nie słychać na nagraniu.
-- [Prezentacja z polskim lektorem](media/presentation.mp4): zrobiłem ją sam, poza limitem 2 h, z pomocą Codex, Cursor i Grok Bot. Lektor to mój własny głos sklonowany w ElevenLabs.
 
 ## Co dalej
 
@@ -77,7 +71,3 @@ Natywne gesty i haptykę sprawdzałem ręcznie na emulatorze Androida.
   - odświeżanie „dzisiejszej” daty po powrocie aplikacji z tła;
   - E2E dla swipe'a od krawędzi i szybkiego rzutu;
   - na webie tap w pasek otwiera szufladę wyżej niż do połowy.
-
-## Eksport sesji AI
-
-Pełny zapis sesji Claude Code: [docs/ai-session](docs/ai-session/README.md).

@@ -1,10 +1,10 @@
-# routemate — driver home screen (recruitment task)
+# routemate — driver home screen
 
 AI-native pair session. The user directs and reviews; Claude proposes and builds.
-Budget: **2 hours total**. Less but polished beats more but raw. Anything that doesn't fit goes
-into the README "What I'd do next", not into rushed code.
+Less but polished beats more but raw. Anything that doesn't fit goes into the README
+"What I'd do next", not into rushed code.
 
-## 1. The task
+## 1. Scope
 
 - React Native + **Expo + TypeScript**, starts with `npx expo start`.
   Target: Android emulator, AVD `Pixel_8_API_35` (dev machine is Ubuntu).
@@ -19,10 +19,7 @@ into the README "What I'd do next", not into rushed code.
 - Allowed libs: react-native-reanimated (+ react-native-worklets), react-native-gesture-handler,
   @gorhom/bottom-sheet, expo-haptics, react-native-svg, @shopify/react-native-skia, victory-native.
   Install with `npx expo install`.
-- Evaluated on: taste & details (type, spacing, color, hierarchy), motion & haptics,
-  the main-screen idea, code (structure, types, data separated from views), AI workflow.
-- Deliverables: repo link, README (how to run + why), 3–5 key decisions, 30–60 s screen
-  recording, full session export, short AI-workflow note.
+- README: how to run, 3–5 key decisions, testing notes, short AI-workflow note.
 
 ## 2. Process rules
 

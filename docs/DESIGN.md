@@ -63,7 +63,7 @@ Scale ×1.25 from 16; hierarchy via weight, never extra sizes.
 
 ```
 ┌───────────────────────────────┐  navy #1B2431
-│ RouteMate                     │  "Auto" orange, Black 25
+│ RouteMate                     │  "Route" orange, Black 25
 │ Octavia   Yaris   Fabia       │  tabs: selected white + 3 pt orange underline
 ├───────────────────────────────┤  white
 │ (!) Annual service is overdue │  icon + the single most urgent thing
